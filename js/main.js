@@ -210,7 +210,7 @@
 
   /* ---------------- brief builder ---------------- */
   var PACKAGES = {
-    standard: { name: 'STANDARD', pieces: '1편', price: '9,900원', length: '30초 이내', days: '1일', rev: '1회', first: '24시간 이내' },
+    standard: { name: 'STANDARD', pieces: '1편', price: '9,000원', length: '30초 이내', days: '1일', rev: '1회', first: '24시간 이내' },
     deluxe: { name: 'DELUXE', pieces: '5편', price: '39,000원', length: '30초 이내', days: '3일', rev: '2회', first: '24시간 이내' },
     premium: { name: 'PREMIUM', pieces: '15편', price: '119,000원', length: '60초 이내', days: '7일', rev: '2회', first: '착수 후 우선 전달' }
   };
