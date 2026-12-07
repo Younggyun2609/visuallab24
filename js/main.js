@@ -1,5 +1,5 @@
 /* =========================================================
-   비주얼랩24 (VISUAL LAB 24) — site behaviour
+   VISUAL LAB 24 (비주얼랩24) — site behaviour
    ========================================================= */
 (function () {
   'use strict';
@@ -8,9 +8,9 @@
 
   /* ---------------- header ---------------- */
   var header = document.getElementById('siteHeader');
-  var onScroll = function () {
+  function onScroll() {
     header.classList.toggle('is-scrolled', window.scrollY > 12);
-  };
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -18,31 +18,30 @@
   var nav = document.getElementById('primaryNav');
   var menuToggle = document.getElementById('menuToggle');
 
-  function closeNav() {
-    nav.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', '메뉴 열기');
+  function setNav(open) {
+    nav.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    document.body.classList.toggle('is-locked', open);
   }
 
   menuToggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('is-open');
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    setNav(!nav.classList.contains('is-open'));
   });
 
   nav.addEventListener('click', function (e) {
-    if (e.target.closest('a')) closeNav();
+    if (e.target.closest('a')) setNav(false);
   });
 
   document.addEventListener('click', function (e) {
     if (!nav.classList.contains('is-open')) return;
     if (nav.contains(e.target) || menuToggle.contains(e.target)) return;
-    closeNav();
+    setNav(false);
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    closeNav();
+    setNav(false);
     closeLightbox();
   });
 
@@ -62,7 +61,7 @@
     soundBtn.classList.toggle('is-on', on);
     soundBtn.setAttribute('aria-pressed', String(on));
     soundBtn.setAttribute('aria-label', on ? '영상 소리 끄기' : '영상 소리 켜기');
-    soundLabel.textContent = on ? '소리 끄기' : '소리 켜기';
+    soundLabel.textContent = on ? 'SOUND ON' : 'SOUND';
   }
 
   soundBtn.addEventListener('click', function () {
@@ -72,11 +71,8 @@
   function tryPlay() {
     var p = video.play();
     if (p && p.then) {
-      p.then(function () {
-        playBtn.hidden = true;
-      }).catch(function () {
-        playBtn.hidden = false;
-      });
+      p.then(function () { playBtn.hidden = true; })
+       .catch(function () { playBtn.hidden = false; });
     }
   }
 
@@ -93,12 +89,22 @@
     tryPlay();
   }
 
-  video.addEventListener('playing', function () {
-    playBtn.hidden = true;
-  });
-  video.addEventListener('error', function () {
-    playBtn.hidden = true;
-  });
+  video.addEventListener('playing', function () { playBtn.hidden = true; });
+  video.addEventListener('error', function () { playBtn.hidden = true; });
+
+  /* pause the reel when it leaves the viewport */
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (!reduceMotion && video.paused) { tryPlay(); }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.15 });
+    vio.observe(video);
+  }
 
   /* ---------------- scroll reveal ---------------- */
   var reveals = document.querySelectorAll('.reveal');
@@ -109,7 +115,7 @@
         entry.target.classList.add('is-visible');
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
 
     reveals.forEach(function (el) { io.observe(el); });
   } else {
@@ -118,26 +124,51 @@
 
   /* ---------------- lightbox ---------------- */
   var lightbox = document.getElementById('lightbox');
+  var lbBody = document.getElementById('lightboxBody');
   var lightboxImg = document.getElementById('lightboxImg');
   var lightboxCaption = document.getElementById('lightboxCaption');
   var lightboxClose = document.getElementById('lightboxClose');
   var lastFocus = null;
 
-  function openLightbox(src, caption, alt) {
+  function clearMedia() {
+    var v = lbBody.querySelector('video');
+    if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
+    lightboxImg.removeAttribute('src');
+    if (!lightboxImg.isConnected) lbBody.appendChild(lightboxImg);
+  }
+
+  function openLightbox(opts) {
     lastFocus = document.activeElement;
-    lightboxImg.src = src;
-    lightboxImg.alt = alt || caption || '';
-    lightboxCaption.textContent = caption || '';
+    clearMedia();
+    lightboxCaption.textContent = opts.caption || '';
+
+    if (opts.video) {
+      lightboxImg.remove();
+      var v = document.createElement('video');
+      v.src = opts.video;
+      if (opts.poster) v.poster = opts.poster;
+      v.controls = true;
+      v.autoplay = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('aria-label', opts.caption || '샘플 영상');
+      lbBody.appendChild(v);
+    } else {
+      lightboxImg.src = opts.src;
+      lightboxImg.alt = opts.alt || opts.caption || '';
+    }
+
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
     lightboxClose.focus();
-    closeNav();
+    setNav(false);
   }
 
   function closeLightbox() {
     if (lightbox.hidden) return;
     lightbox.hidden = true;
-    lightboxImg.removeAttribute('src');
+    clearMedia();
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -145,24 +176,36 @@
   document.querySelectorAll('.shot').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var img = btn.querySelector('img');
-      openLightbox(btn.dataset.full, btn.dataset.caption, img ? img.alt : '');
+      if (btn.dataset.video) {
+        openLightbox({
+          video: btn.dataset.video,
+          poster: btn.dataset.poster || '',
+          caption: btn.dataset.caption
+        });
+      } else {
+        openLightbox({
+          src: btn.dataset.full,
+          caption: btn.dataset.caption,
+          alt: img ? img.alt : ''
+        });
+      }
     });
   });
 
   var contactSheetBtn = document.getElementById('openContactSheet');
   if (contactSheetBtn) {
     contactSheetBtn.addEventListener('click', function () {
-      openLightbox(
-        'assets/sample-preview.png',
-        '콘택트시트 · CUT 1–4 + ENDING (1080×1920, 18초)',
-        '비주얼랩24 콜드브루 CF 샘플 4컷과 엔딩을 모은 콘택트시트'
-      );
+      openLightbox({
+        src: 'assets/sample-preview.png',
+        caption: 'Contact sheet — cut 01–04 + ending · 1080×1920 · 18s',
+        alt: '비주얼랩24 콜드브루 CF 샘플 4컷과 엔딩을 모은 콘택트시트'
+      });
     });
   }
 
   lightboxClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) closeLightbox();
+    if (e.target === lightbox || e.target === lbBody) closeLightbox();
   });
 
   /* ---------------- brief builder ---------------- */
@@ -190,7 +233,7 @@
     var mood = picked('mood', '브랜드 CF 감성');
     var voice = picked('voice', '차분한 남성');
 
-    var lines = [
+    return [
       '[비주얼랩24 작업 의뢰서]',
       '',
       '■ 패키지 : ' + p.name + ' · ' + p.pieces + ' (' + p.price + ')',
@@ -206,9 +249,7 @@
       '· 전달물 : MP4 + 제목·태그 세트',
       '',
       '위 조건으로 제작 가능한지 확인 부탁드립니다.'
-    ];
-
-    return lines.join('\n');
+    ].join('\n');
   }
 
   function render() {
@@ -222,7 +263,7 @@
   var copyTimer = null;
   function flashCopied(ok) {
     copyBtn.classList.toggle('is-copied', ok);
-    copyLabel.textContent = ok ? '복사 완료!' : '복사 실패 — 직접 선택해 주세요';
+    copyLabel.textContent = ok ? '복사 완료' : '복사 실패 — 직접 선택해 주세요';
     clearTimeout(copyTimer);
     copyTimer = setTimeout(function () {
       copyBtn.classList.remove('is-copied');
