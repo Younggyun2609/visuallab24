@@ -313,6 +313,7 @@
 
   var MSG_OK_OPEN = '의뢰서가 복사되었습니다. 열린 크몽 프로필에서 [문의하기]를 누르고 대화창에 붙여넣어 보내주세요.';
   var MSG_FAIL_OPEN = '크몽 프로필은 열렸습니다. 복사가 막혀 있으니 왼쪽 의뢰서를 길게 눌러 직접 복사해 주세요.';
+  var MSG_POPUP_BLOCKED = '의뢰서는 복사되었습니다. 새 창이 열리지 않았다면 아래 [크몽 프로필 열기]를 눌러 주세요.';
   var MSG_OK_COPY = '의뢰서를 복사했습니다. 크몽 프로필에서 [문의하기] → 대화창에 붙여넣어 주세요.';
   var MSG_FAIL_COPY = '복사가 막혀 있습니다. 의뢰서를 길게 눌러 직접 선택해 주세요.';
 
@@ -320,10 +321,12 @@
   if (copyOpenBtn) {
     copyOpenBtn.addEventListener('click', function () {
       var text = buildBrief();
-      try { window.open(KMONG_URL, '_blank', 'noopener'); } catch (err) { /* 팝업 차단 시 복사만 진행 */ }
+      var win = null;
+      try { win = window.open(KMONG_URL, '_blank', 'noopener'); } catch (err) { win = null; }
       writeClipboard(text).then(function (ok) {
-        flashLabel(copyOpenBtn, copyLabel, ok, '복사 완료 · 크몽 열림', '복사 실패');
-        setStatus(ok ? MSG_OK_OPEN : MSG_FAIL_OPEN);
+        flashLabel(copyOpenBtn, copyLabel, ok, win ? '복사 완료 · 크몽 열림' : '복사 완료', '복사 실패');
+        if (!ok) { setStatus(MSG_FAIL_OPEN); return; }
+        setStatus(win ? MSG_OK_OPEN : MSG_POPUP_BLOCKED);
       });
     });
   }
