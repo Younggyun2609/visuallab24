@@ -833,3 +833,38 @@ h1 .dot{color:var(--gold);font-style:normal}
   .endcard figcaption{font-size:9px}
   .brief-box{font-size:11px}
 }
+
+/* ---------- 13 · pre-open notice (kmong 심사 중) ---------- */
+.status-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-right:12px;
+  padding:3px 8px 2px;
+  border:1px solid var(--line-3);
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+  color:var(--gold);vertical-align:2px;white-space:nowrap;
+}
+.status-chip i{width:4px;height:4px;border-radius:50%;background:var(--gold);animation:blink 2.6s ease-in-out infinite}
+
+.hero-note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+.hero-note .status-chip{flex:0 0 auto}
+.hero-note span + span{flex:1 1 240px}
+
+.closing-note{
+  margin-top:18px;max-width:54ch;
+  font-size:11px;line-height:1.95;color:var(--dim);
+}
+.closing-note .status-chip{margin-right:10px}
+
+.out-status{
+  margin-top:12px;min-height:1.7em;
+  font-size:10.5px;line-height:1.7;letter-spacing:.01em;
+  color:var(--gold-soft);
+}
+.out-hint b{font-weight:500;color:#8C8C93}
+.inline-link{border-bottom:1px solid var(--line-2);color:var(--paper)}
+.inline-link:hover{border-bottom-color:var(--gold)}
+
+@media (max-width:560px){
+  .hero-note{font-size:9.5px;letter-spacing:.1em}
+  .status-chip{font-size:8.5px;letter-spacing:.1em;padding:2px 6px 1px}
+}
