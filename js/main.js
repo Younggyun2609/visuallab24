@@ -219,11 +219,11 @@
   var briefBox = document.getElementById('briefBox');
   var topicInput = document.getElementById('topic');
   var copyBtn = document.getElementById('copyBrief');       /* 의뢰서만 복사 */
-  var copyOpenBtn = document.getElementById('copyAndOpen'); /* 복사 + 크몽 프로필 열기 */
+  var copyOpenBtn = document.getElementById('copyAndOpen'); /* 복사 + 크몽 서비스(주문 페이지) 열기 */
   var copyLabel = document.getElementById('copyLabel');
   var outStatus = document.getElementById('outStatus');
 
-  var KMONG_URL = 'https://kmong.com/@비주얼랩24';
+  var KMONG_URL = 'https://kmong.com/gig/899490';
   var DEFAULT_LABEL = copyLabel ? copyLabel.textContent : '의뢰서 복사하고 크몽 열기';
   var labelTimer = null;
   var statusTimer = null;
@@ -311,10 +311,10 @@
     return Promise.resolve(fallbackCopy(text));
   }
 
-  var MSG_OK_OPEN = '의뢰서가 복사되었습니다. 열린 크몽 프로필에서 [문의하기]를 누르고 대화창에 붙여넣어 보내주세요.';
-  var MSG_FAIL_OPEN = '크몽 프로필은 열렸습니다. 복사가 막혀 있으니 왼쪽 의뢰서를 길게 눌러 직접 복사해 주세요.';
-  var MSG_POPUP_BLOCKED = '의뢰서는 복사되었습니다. 새 창이 열리지 않았다면 아래 [크몽 프로필 열기]를 눌러 주세요.';
-  var MSG_OK_COPY = '의뢰서를 복사했습니다. 크몽 프로필에서 [문의하기] → 대화창에 붙여넣어 주세요.';
+  var MSG_OK_OPEN = '의뢰서가 복사되었습니다. 열린 크몽 서비스에서 [문의하기]를 누르고 대화창에 붙여넣어 보내주세요. 바로 주문하려면 구매하기를 누르세요.';
+  var MSG_FAIL_OPEN = '크몽 서비스는 열렸습니다. 복사가 막혀 있으니 왼쪽 의뢰서를 길게 눌러 직접 복사해 주세요.';
+  var MSG_POPUP_BLOCKED = '의뢰서는 복사되었습니다. 새 창이 열리지 않았다면 아래 [크몽 서비스 열기]를 눌러 주세요.';
+  var MSG_OK_COPY = '의뢰서를 복사했습니다. 크몽 서비스에서 [문의하기] → 대화창에 붙여넣어 주세요.';
   var MSG_FAIL_COPY = '복사가 막혀 있습니다. 의뢰서를 길게 눌러 직접 선택해 주세요.';
 
   /* 복사 + 크몽 열기 — 창을 먼저 열고(같은 클릭 안에서) 클립보드에 쓴다 */
