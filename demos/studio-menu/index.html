@@ -882,6 +882,7 @@ h2.sec-t em{font-style:normal;color:var(--plum)}
 
     live.textContent = canBook ? ('예상 금액 ' + won(t.final) + '원, 소요 시간 ' + fmtMin(t.min)) : '메뉴를 선택해 주세요';
     renderTimes();
+    syncBar();
   }
 
   /* ---------- dates & times ---------- */
@@ -1115,7 +1116,7 @@ h2.sec-t em{font-style:normal;color:var(--plum)}
     }, { threshold:0 }).observe(ctaEl);
   }
   function syncBar(){
-    var show = window.scrollY > 420 && !ctaVisible && !el.sheet.classList.contains('open');
+    var show = totals().types > 0 && window.scrollY > 420 && !ctaVisible && !el.sheet.classList.contains('open');
     el.bar.classList.toggle('show', show);
   }
   window.addEventListener('scroll', syncBar, { passive:true });
