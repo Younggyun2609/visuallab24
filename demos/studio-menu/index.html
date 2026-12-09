@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무드아뜰리에 — 네일·속눈썹·공방 예약 | 비주얼랩24 샘플</title>
+<meta name="description" content="망원동 네일·속눈썹·도자기 공방 무드아뜰리에. 메뉴를 고르면 예상 금액과 소요 시간이 자동으로 합산되고, 예약 양식을 한 번에 복사할 수 있습니다.">
+<meta name="theme-color" content="#3B1F2C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무드아뜰리에 — 네일·속눈썹·공방 예약">
+<meta property="og:description" content="메뉴 고르면 금액과 시간이 자동 합산. 예약 양식 복사 한 번이면 끝.">
+<meta property="og:image" content="../assets/studio-hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233B1F2C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E7CBB4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+/* =========================================================
+   MOOD ATELIER — 메뉴·예약 미니웹 (샘플 데모)
+   모바일 우선 · 단일 파일 · 외부 라이브러리 없음
+   ========================================================= */
+
+:root{
+  --ink:#241B21;
+  --ink-2:#3B2A33;
+  --paper:#FBF7F1;
+  --cream:#F3EBE0;
+  --cream-2:#EFE4D7;
+  --plum:#5A2F42;
+  --plum-deep:#3B1F2C;
+  --plum-soft:#F1E4E6;
+  --rose:#C0807A;
+  --gold:#B08A5A;
+  --line:#E7DCCF;
+  --line-2:#DCCDBB;
+  --mute:#8A7B72;
+  --mute-2:#A2938A;
+  --radius-l:24px;
+  --radius:16px;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow:0 20px 44px -30px rgba(59,31,44,.55);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px;background:var(--paper)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.6;font-weight:400;
+  letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-x:hidden;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+svg{display:block}
+::selection{background:rgba(90,47,66,.16)}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ribbon */
+.ribbon{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 18px;background:var(--plum-deep);color:#DCC7C4;
+  font-size:11.5px;letter-spacing:.02em;
+}
+.ribbon b{color:#fff;font-weight:600}
+.ribbon a{display:inline-flex;align-items:center;gap:5px;color:#E7C9A6;font-weight:600;white-space:nowrap}
+.ribbon a::after{content:"→";font-size:11px}
+
+.wrap{width:100%;max-width:520px;margin-inline:auto;padding-inline:20px}
+
+/* header */
+.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,247,241,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(231,220,207,.75);
+}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.who-av{
+  width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;
+  border:1px solid var(--line-2);background:var(--cream);
+}
+.who-av img{width:100%;height:100%;object-fit:cover}
+.who-txt{min-width:0;line-height:1.2}
+.who-txt b{display:block;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.01em}
+.who-txt span{display:block;font-size:10.5px;color:var(--mute-2);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.top-book{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:999px;
+  background:var(--plum);color:#FBF1E8;font-size:12.5px;font-weight:700;flex:none;
+}
+
+/* hero */
+.hero{position:relative}
+.hero-visual{position:relative;height:min(66vh,540px);min-height:420px;overflow:hidden;background:var(--plum-deep)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.02)}
+.hero-visual::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(59,31,44,.62) 0%,rgba(59,31,44,.12) 34%,rgba(59,31,44,.06) 52%,rgba(59,31,44,.78) 100%);
+}
+.hero-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:24px 24px 26px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#F6E9DC}
+.hero-kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,233,220,.86);white-space:nowrap}
+.hero-open{
+  display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;
+  background:rgba(251,247,241,.16);border:1px solid rgba(251,247,241,.26);
+  padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px);white-space:nowrap;
+}
+.hero-open i{width:5px;height:5px;border-radius:50%;background:#F0C88E;box-shadow:0 0 0 3px rgba(240,200,142,.22)}
+.hero-title{color:#FBF4EC}
+.hero-title h1{
+  font-family:var(--serif);font-weight:400;font-size:clamp(30px,8.4vw,38px);
+  line-height:1.42;letter-spacing:-.02em;text-shadow:0 2px 20px rgba(20,8,14,.35);
+}
+.hero-title h1 em{font-style:normal;color:#F0C88E}
+.hero-title p{margin-top:12px;font-size:12.5px;line-height:1.65;color:rgba(251,244,236,.78);letter-spacing:.01em}
+
+/* quick links */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:-1px;padding:16px 0 4px}
+.q-link{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:11px 4px 10px;border-radius:14px;background:var(--cream);
+  border:1px solid var(--line);font-size:10.5px;font-weight:600;color:var(--ink-2);
+  transition:transform .16s var(--ease),background .16s var(--ease);
+}
+.q-link:active{transform:scale(.97)}
+.q-link svg{width:17px;height:17px;color:var(--plum)}
+.q-link span{letter-spacing:-.01em}
+
+/* section frame */
+.sec{padding-top:44px}
+.sec-label{display:flex;align-items:center;gap:14px}
+.sec-label span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;white-space:nowrap}
+.sec-label::after{content:"";height:1px;flex:1;background:var(--line-2)}
+h2.sec-t{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:12px;line-height:1.4}
+h2.sec-t em{font-style:normal;color:var(--plum)}
+.sec-d{margin-top:7px;font-size:12.5px;color:var(--mute);line-height:1.65}
+
+/* tabs */
+.tabs{display:flex;gap:22px;margin-top:22px;border-bottom:1px solid var(--line);position:relative}
+.tab{
+  position:relative;padding:0 0 12px;font-size:13.5px;font-weight:600;color:var(--mute-2);
+  letter-spacing:-.01em;transition:color .2s var(--ease);
+}
+.tab b{font-weight:600}
+.tab small{font-size:10px;color:var(--mute-2);margin-left:3px;font-weight:500}
+.tab::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--plum);
+  transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease);
+}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+
+/* menu */
+.menu{margin-top:6px}
+.m-item{
+  border-bottom:1px solid var(--line);padding:16px 0 15px;
+}
+.m-row{display:flex;align-items:flex-start;gap:12px}
+.m-info{flex:1;min-width:0}
+.m-info h3{font-size:14.5px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.m-badge{
+  font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--plum);
+  background:var(--plum-soft);padding:2px 6px;border-radius:5px;
+}
+.m-info p{margin-top:4px;font-size:11.5px;color:var(--mute);line-height:1.5}
+.m-meta{display:flex;align-items:center;gap:9px;margin-top:7px;font-size:11px;color:var(--mute-2)}
+.m-meta em{font-style:normal;font-weight:600;color:var(--ink-2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.m-time{display:inline-flex;align-items:center;gap:3px}
+.m-time svg{width:11px;height:11px}
+.m-add{
+  flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);
+  display:grid;place-items:center;color:var(--plum);background:#fff;margin-top:1px;
+  transition:background .18s var(--ease),border-color .18s var(--ease),transform .16s var(--ease);
+}
+.m-add svg{width:15px;height:15px}
+.m-add:active{transform:scale(.94)}
+.m-stepper{
+  display:none;align-items:center;flex:none;height:40px;border-radius:999px;
+  border:1px solid var(--plum);background:var(--plum);color:#FBF1E8;margin-top:1px;
+}
+.m-item[data-on="true"] .m-add{display:none}
+.m-item[data-on="true"] .m-stepper{display:inline-flex}
+.m-item[data-on="true"] .m-info h3{color:var(--plum-deep)}
+.m-stepper button{width:34px;height:38px;display:grid;place-items:center;color:inherit;font-size:15px;font-weight:600}
+.m-stepper button:disabled{opacity:.35}
+.m-stepper output{min-width:16px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* summary */
+.summary{
+  margin-top:20px;border-radius:var(--radius-l);padding:18px;
+  background:linear-gradient(160deg,#FFFDF9,#F6EDE2);
+  border:1px solid var(--line-2);box-shadow:var(--shadow);
+}
+.summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.summary-head b{font-size:12px;letter-spacing:.06em;color:var(--mute);font-weight:600;text-transform:uppercase}
+.summary-empty{font-size:12px;color:var(--mute-2)}
+.summary[data-empty="true"] .sum-total,
+.summary[data-empty="true"] .sum-note{display:none}
+.summary[data-empty="true"]{padding-bottom:16px}
+.sum-lines{margin-top:10px;display:grid;gap:6px}
+.sum-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px}
+.sum-line span{color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sum-line em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;white-space:nowrap}
+.sum-line.small span,.sum-line.small em{font-size:11.5px;color:var(--mute)}
+.sum-total{
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+}
+.sum-total .t-label{font-size:11px;color:var(--mute)}
+.sum-total .t-val{text-align:right}
+.sum-total .t-val b{font-size:24px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--plum-deep)}
+.sum-total .t-val span{font-size:11px;color:var(--mute);display:block;margin-top:2px}
+.sum-note{margin-top:10px;font-size:10.5px;color:var(--mute-2);line-height:1.55}
+
+/* booking form */
+.slot-block{margin-top:22px}
+.slot-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.slot-label b{font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+.slot-label span{font-size:10.5px;color:var(--mute-2)}
+.dates{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.date{
+  flex:none;width:52px;padding:9px 0 8px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;text-align:center;transition:all .18s var(--ease);
+}
+.date i{display:block;font-style:normal;font-size:9.5px;color:var(--mute-2);letter-spacing:.02em}
+.date b{display:block;font-size:14px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.date[aria-pressed="true"]{background:var(--plum);border-color:var(--plum)}
+.date[aria-pressed="true"] i{color:rgba(251,241,232,.7)}
+.date[aria-pressed="true"] b{color:#FBF1E8}
+.date:disabled{opacity:.38;text-decoration:line-through}
+
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.time{
+  height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2);
+  transition:all .18s var(--ease);
+}
+.time[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#FBF1E8}
+.time:disabled{background:var(--cream);color:#C3B5AA;border-color:transparent;text-decoration:line-through}
+.time-note{margin-top:8px;font-size:10.5px;color:var(--mute-2);line-height:1.5}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.wide{grid-column:1 / -1}
+.field label{font-size:10.5px;color:var(--mute);letter-spacing:.01em}
+.field input,.field textarea{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;
+  padding:12px 13px;font:inherit;font-size:13px;color:var(--ink);letter-spacing:-.01em;
+  transition:border-color .18s var(--ease);
+}
+.field input::placeholder,.field textarea::placeholder{color:#BFB1A7}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--plum)}
+.field textarea{resize:none;min-height:64px;line-height:1.5}
+.form-note{grid-column:1 / -1;font-size:10px;color:var(--mute-2);line-height:1.5;margin-top:2px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:54px;padding:0 18px;border-radius:14px;
+  font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+  transition:transform .16s var(--ease),filter .16s var(--ease),opacity .2s var(--ease);
+}
+.btn:active{transform:scale(.985)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary{width:100%;background:var(--plum);color:#FBF1E8;box-shadow:0 12px 26px -16px rgba(90,47,66,.85)}
+.btn-primary:disabled{background:#D8C9C2;color:#fff;box-shadow:none;cursor:not-allowed}
+.book-cta{margin-top:16px}
+.book-cta .micro{margin-top:9px;font-size:10.5px;color:var(--mute-2);text-align:center;line-height:1.5}
+
+/* visit */
+.visit{margin-top:44px}
+.map{
+  position:relative;margin-top:16px;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:#F1E9DD;height:168px;
+}
+.map svg{width:100%;height:100%}
+.map-pin{
+  position:absolute;left:50%;top:47%;transform:translate(-50%,-100%);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.map-pin b{
+  background:var(--plum-deep);color:#FBF1E8;font-size:10.5px;font-weight:600;
+  padding:5px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(0,0,0,.6);
+}
+.map-pin svg{width:20px;height:20px;color:var(--plum-deep)}
+.visit-card{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.visit-card h3{font-size:13.5px;font-weight:700}
+.visit-card p{margin-top:5px;font-size:12px;color:var(--mute);line-height:1.6}
+.visit-rows{margin-top:12px;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.v-row{display:flex;gap:10px;font-size:11.5px;line-height:1.5}
+.v-row b{flex:none;width:44px;color:var(--plum);font-weight:600}
+.v-row span{color:var(--ink-2)}
+.visit-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.visit-acts a{
+  height:40px;display:flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:10px;border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--plum);
+}
+.visit-acts a svg{width:13px;height:13px}
+
+/* notice accordion */
+.faq{margin-top:16px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;
+  font-size:12.5px;font-weight:600;cursor:pointer;list-style:none;letter-spacing:-.01em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";width:8px;height:8px;flex:none;border-right:1.5px solid var(--mute);
+  border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform .25s var(--ease);margin-top:-3px;
+}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:2px}
+.faq p{padding:0 0 15px;font-size:11.5px;line-height:1.75;color:#5E5047}
+.faq p b{color:var(--ink);font-weight:600}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
+.gallery figure{position:relative;overflow:hidden;border-radius:12px;background:var(--cream)}
+.gallery figure:first-child{grid-column:1 / -1;aspect-ratio:16/10}
+.gallery figure:not(:first-child){aspect-ratio:1/1}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{
+  position:absolute;left:10px;bottom:9px;font-size:10px;color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,.45);letter-spacing:.02em;
+}
+.handle{margin-top:10px;text-align:center;font-size:11px;color:var(--mute)}
+.handle b{color:var(--plum);font-weight:600}
+
+/* quote */
+.quote{margin-top:44px;text-align:center;padding:0 6px}
+.quote blockquote{
+  font-family:var(--serif);font-size:18px;line-height:1.75;letter-spacing:-.01em;color:var(--ink-2);
+}
+.quote blockquote em{font-style:normal;color:var(--plum)}
+.quote figcaption{margin-top:12px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-2)}
+
+/* footer */
+.foot{margin-top:44px;padding:26px 0 34px;border-top:1px solid var(--line)}
+.foot-brand{display:flex;align-items:center;gap:8px}
+.foot-brand b{font-family:var(--serif);font-size:14px;letter-spacing:.01em}
+.foot p{margin-top:10px;font-size:11px;line-height:1.7;color:var(--mute-2)}
+.foot .demo-note{
+  margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--cream);
+  font-size:11px;line-height:1.65;color:#5E5047;
+}
+.foot .demo-note b{color:var(--ink)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.foot-links a{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;
+  border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink-2);
+}
+
+/* sticky bar */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(251,247,241,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 30px -24px rgba(59,31,44,.55);
+  transform:translateY(110%);transition:transform .35s var(--ease);
+}
+.bar.show{transform:translateY(0)}
+.bar-in{max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:12px}
+.bar-price{min-width:0;flex:1}
+.bar-price > span{display:block;font-size:10.5px;color:var(--mute-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-price b{display:block;font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-price b i{font-style:normal;font-size:11px;font-weight:500;color:var(--mute-2);margin-left:5px}
+.bar .btn{height:48px;padding:0 16px;font-size:13px;border-radius:12px;flex:none;width:auto}
+
+/* sheet */
+.sheet-scrim{position:fixed;inset:0;z-index:60;background:rgba(36,20,28,.52);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);backdrop-filter:blur(2px)}
+.sheet-scrim.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--paper);
+  border-radius:24px 24px 0 0;padding:8px 20px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .38s var(--ease);max-height:88vh;overflow-y:auto;
+}
+.sheet.open{transform:translateY(0)}
+.sheet-grip{width:38px;height:4px;border-radius:99px;background:var(--line-2);margin:6px auto 14px}
+.sheet h3{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.01em}
+.sheet-sub{margin-top:5px;font-size:11.5px;color:var(--mute);line-height:1.6}
+.sheet-text{
+  margin-top:14px;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);
+  font-size:11.5px;line-height:1.8;color:#3B2A33;white-space:pre-wrap;word-break:break-all;
+  max-height:290px;overflow:auto;letter-spacing:-.01em;
+}
+.sheet-acts{display:grid;gap:8px;margin-top:14px}
+.sheet-acts .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet-acts .btn{height:48px;font-size:13px;border-radius:12px}
+.btn-kakao{background:#FEE500;color:#3A1D1D}
+.btn-line-2{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-close{background:transparent;color:var(--mute);font-size:12px;height:40px;font-weight:500}
+.toast{
+  position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top));z-index:70;
+  transform:translate(-50%,-10px);opacity:0;pointer-events:none;
+  background:var(--plum-deep);color:#FBF1E8;font-size:12px;font-weight:600;
+  padding:10px 15px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  transition:opacity .25s var(--ease),transform .25s var(--ease);
+}
+.toast svg{width:13px;height:13px;color:#F0C88E}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon">
+  <span><b>SAMPLE</b> · 비주얼랩24 제작 샘플 페이지</span>
+  <a href="../index.html">다른 데모</a>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="who" href="#top" aria-label="무드아뜰리에 홈">
+      <span class="who-av"><img src="../assets/studio-nail.jpg" alt=""></span>
+      <span class="who-txt"><b>무드아뜰리에</b><span>Mangwon · Seoul</span></span>
+    </a>
+    <a class="top-book" href="#booking">예약하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-visual">
+      <img src="../assets/studio-hero.jpg" alt="따뜻한 조명의 네일 아뜰리에" width="1080" height="1440" fetchpriority="high">
+      <div class="hero-copy">
+        <div class="hero-top">
+          <span class="hero-kicker">Mood Atelier</span>
+          <span class="hero-open"><i></i>영업 중 · 18:00까지</span>
+        </div>
+        <div class="hero-title">
+          <h1>손끝에서 시작되는<br><em>나의 2주</em></h1>
+          <p>네일 · 속눈썹 · 도자기 클래스<br>한 사람만을 위한 조용한 작업실, 망원동</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="quick" aria-label="빠른 링크">
+        <a class="q-link" href="https://www.instagram.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>인스타 DM</span>
+        </a>
+        <a class="q-link" href="kakaotalk://" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.4L4 20l1.2-4.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+          <span>카톡 채널</span>
+        </a>
+        <a class="q-link" href="tel:010-0000-0000">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.6 3h2.2l1.5 3.7-1.9 1.2a12 12 0 0 0 5.6 5.6l1.2-1.9L19 13.1v2.2a2.7 2.7 0 0 1-3 2.7A14.8 14.8 0 0 1 3.9 6a2.7 2.7 0 0 1 2.7-3Z"/></svg>
+          <span>전화</span>
+        </a>
+        <a class="q-link" href="#visit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span>오시는 길</span>
+        </a>
+      </nav>
+
+      <!-- BOOKING -->
+      <section class="sec" id="booking">
+        <div class="sec-label"><span>Menu &amp; Booking</span></div>
+        <h2 class="sec-t">메뉴 고르고, <em>시간까지</em> 한 번에</h2>
+        <p class="sec-d">시술을 고르면 예상 금액과 소요 시간이 자동으로 합산됩니다.<br>서로 다른 메뉴 2개 이상은 <b>5% 할인</b>.</p>
+
+        <div class="tabs" role="tablist" aria-label="메뉴 카테고리">
+          <button class="tab" type="button" role="tab" id="tab-nail" aria-selected="true" aria-controls="panel-nail" data-tab="nail"><b>네일</b><small>4</small></button>
+          <button class="tab" type="button" role="tab" id="tab-lash" aria-selected="false" aria-controls="panel-lash" data-tab="lash"><b>속눈썹</b><small>3</small></button>
+          <button class="tab" type="button" role="tab" id="tab-class" aria-selected="false" aria-controls="panel-class" data-tab="class"><b>공방 클래스</b><small>3</small></button>
+        </div>
+
+        <div class="menu" id="menu" role="tabpanel" aria-labelledby="tab-nail"></div>
+
+        <!-- 멀티 선택 요약 -->
+        <div class="summary" aria-live="polite">
+          <div class="summary-head">
+            <b>선택한 메뉴</b>
+            <span class="summary-empty" id="sumEmpty">아직 선택하지 않았어요</span>
+          </div>
+          <div class="sum-lines" id="sumLines"></div>
+          <div class="sum-total">
+            <div class="t-label">총 소요 시간<br><b id="sumTime">0분</b></div>
+            <div class="t-val"><b id="sumPrice">0원</b><span id="sumSub">메뉴를 선택해 주세요</span></div>
+          </div>
+          <p class="sum-note" id="sumNote">표시 금액은 예상 금액입니다. 연장·제거·디자인 추가에 따라 달라질 수 있어요.</p>
+        </div>
+
+        <!-- 날짜/시간 -->
+        <div class="slot-block">
+          <div class="slot-label"><b>방문 날짜</b><span>월요일 휴무</span></div>
+          <div class="dates" id="dates" role="group" aria-label="방문 날짜 선택"></div>
+        </div>
+
+        <div class="slot-block">
+          <div class="slot-label"><b>시작 시간</b><span id="timeHint">오늘 기준 예약 가능 시간</span></div>
+          <div class="times" id="times" role="group" aria-label="시작 시간 선택"></div>
+          <p class="time-note" id="timeNote">선택한 메뉴의 소요 시간까지 계산해 예약 가능한 시간만 열어 드립니다.</p>
+        </div>
+
+        <!-- 예약 정보 -->
+        <div class="fields">
+          <div class="field">
+            <label for="name">성함</label>
+            <input id="name" type="text" placeholder="홍길동" autocomplete="name" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="phone">연락처</label>
+            <input id="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="20">
+          </div>
+          <div class="field wide">
+            <label for="memo">요청사항 (선택)</label>
+            <textarea id="memo" placeholder="원하는 컬러, 처음 방문 여부, 주차 필요 여부 등" maxlength="200"></textarea>
+          </div>
+          <p class="form-note">입력한 내용은 이 화면 밖으로 전송되지 않습니다. 예약 양식을 복사해 DM으로 보내 주세요.</p>
+        </div>
+
+        <div class="book-cta">
+          <button class="btn btn-primary" type="button" id="bookBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>
+            예약 양식 복사하기
+          </button>
+          <p class="micro" id="bookMicro">메뉴를 1개 이상 선택하면 예약 양식이 만들어집니다.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit wrap" id="visit">
+    <div class="sec-label"><span>Visit</span></div>
+    <h2 class="sec-t">오시는 길</h2>
+    <p class="sec-d">망원역 1번 출구에서 5분, 골목 안쪽 2층입니다.</p>
+
+    <div class="map" aria-label="위치 약도">
+      <svg viewBox="0 0 390 168" role="img" aria-hidden="true">
+        <rect width="390" height="168" fill="#F1E9DD"/>
+        <path d="M-10 44h410" stroke="#E0D3C2" stroke-width="16"/>
+        <path d="M-10 44h410" stroke="#FBF7F1" stroke-width="2" stroke-dasharray="10 8"/>
+        <path d="M92 -10v190" stroke="#E0D3C2" stroke-width="12"/>
+        <path d="M92 -10v190" stroke="#FBF7F1" stroke-width="2" stroke-dasharray="10 8"/>
+        <path d="M268 -10v190" stroke="#E0D3C2" stroke-width="8"/>
+        <path d="M-10 122h410" stroke="#E0D3C2" stroke-width="10"/>
+        <rect x="112" y="58" width="52" height="44" rx="4" fill="#E8DCCB"/>
+        <rect x="180" y="58" width="70" height="44" rx="4" fill="#EFE4D6"/>
+        <rect x="112" y="130" width="64" height="30" rx="4" fill="#EFE4D6"/>
+        <rect x="196" y="130" width="54" height="30" rx="4" fill="#E8DCCB"/>
+        <circle cx="312" cy="88" r="4" fill="#C0807A"/>
+        <text x="304" y="91" text-anchor="end" font-family="Pretendard,sans-serif" font-size="9" fill="#A2938A">망원역 1번 출구</text>
+        <text x="20" y="38" font-family="Pretendard,sans-serif" font-size="9" fill="#B0A093">월드컵로</text>
+        <text x="98" y="160" font-family="Pretendard,sans-serif" font-size="9" fill="#B0A093">동교로</text>
+      </svg>
+      <div class="map-pin">
+        <b>무드아뜰리에</b>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s7.4-6.1 7.4-12A7.4 7.4 0 0 0 4.6 10c0 5.9 7.4 12 7.4 12Z"/><circle cx="12" cy="10" r="2.6" fill="#FBF7F1"/></svg>
+      </div>
+    </div>
+
+    <div class="visit-card">
+      <h3>서울 마포구 월드컵로 00, 2층</h3>
+      <p>‘무드아뜰리에’ 간판이 있는 건물 2층 · 초록 대문이에요.</p>
+      <div class="visit-rows">
+        <div class="v-row"><b>지하철</b><span>6호선 망원역 1번 출구 도보 5분</span></div>
+        <div class="v-row"><b>주차</b><span>건물 뒤 주차 1대 가능 (예약 시 미리 말씀해 주세요)</span></div>
+        <div class="v-row"><b>운영</b><span>화–일 10:00–19:00 · 월요일 휴무</span></div>
+      </div>
+      <div class="visit-acts">
+        <a href="https://map.naver.com/p/search/%EB%A7%9D%EC%9B%90%EC%97%AD" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          네이버 지도
+        </a>
+        <a href="https://map.kakao.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          카카오맵
+        </a>
+      </div>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>예약금이 있나요?</summary>
+        <p>예약 확정을 위해 <b>10,000원</b>을 계좌로 받고 있어요. 시술 당일 총 금액에서 차감되고, 24시간 전까지 취소하면 전액 환불됩니다.</p>
+      </details>
+      <details>
+        <summary>시술 전에 준비할 게 있나요?</summary>
+        <p>손톱에 컬러가 남아 있다면 제거 시간이 20분 정도 추가돼요. 처음이시라면 <b>10분 일찍</b> 도착해 주시면 컬러를 천천히 고를 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>당일 예약도 되나요?</summary>
+        <p>가능한 시간이 남아 있으면 됩니다. 다만 주말은 보통 3~4일 전에 마감돼요. 예약 양식을 DM으로 보내 주시면 가장 빠른 시간으로 안내드립니다.</p>
+      </details>
+      <details>
+        <summary>공방 클래스는 언제 받을 수 있나요?</summary>
+        <p>도자기 클래스는 화·목·토 14:00, 캔들 클래스는 수·금 16:00에 열려요. 완성품은 건조·유약 후 <b>2주 뒤</b>에 수령하실 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>반려동물과 함께 가도 되나요?</summary>
+        <p>공간이 좁아 반려동물 동반은 어려워요. 대신 시술 중에는 조용히 쉬실 수 있도록 좌석을 한 자리만 운영하고 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="wrap sec">
+    <div class="sec-label"><span>Atelier</span></div>
+    <h2 class="sec-t">작업실 <em>구경</em></h2>
+    <div class="gallery">
+      <figure><img src="../assets/studio-hero.jpg" alt="무드아뜰리에 작업실" loading="lazy"><figcaption>작업실 · 창가 자리</figcaption></figure>
+      <figure><img src="../assets/studio-nail.jpg" alt="플럼 컬러 네일" loading="lazy"><figcaption>시그니처 플럼</figcaption></figure>
+      <figure><img src="../assets/studio-ceramic.jpg" alt="도자기 클래스" loading="lazy"><figcaption>도자기 클래스</figcaption></figure>
+    </div>
+    <p class="handle">인스타그램 <b>@mood.atelier</b> 에서 새 작업을 가장 먼저 볼 수 있어요.</p>
+  </section>
+
+  <section class="wrap quote">
+    <figure>
+      <blockquote>“급하게 고른 컬러보다,<br><em>오래 남는 손끝</em> 하나.”</blockquote>
+      <figcaption>Mood Atelier</figcaption>
+    </figure>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-brand"><b>무드아뜰리에</b></div>
+      <p>서울 마포구 월드컵로 00, 2층 · 010-0000-0000<br>화–일 10:00–19:00 · 월요일 휴무 · 주차 1대</p>
+      <div class="demo-note">
+        <b>이 페이지는 샘플입니다.</b> ‘무드아뜰리에’는 예시로 만든 가상의 스튜디오이고, 실제 예약·결제는 이루어지지 않습니다. 사진·메뉴·가격만 바꿔 사장님 가게 페이지로 하루 안에 제작해 드립니다.
+      </div>
+      <div class="foot-links">
+        <a href="../index.html">← 데모 목록</a>
+        <a href="../quote-calc/index.html">청소 견적 데모 보기 →</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-price">
+      <span id="barLabel">선택한 메뉴 없음</span>
+      <b><span id="barPrice">0</span>원<i id="barTime">0분</i></b>
+    </div>
+    <button class="btn btn-primary" type="button" id="barBtn" disabled>예약 양식 복사</button>
+  </div>
+</div>
+
+<div class="sheet-scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grip"></div>
+  <h3 id="sheetTitle">예약 양식이 복사됐어요</h3>
+  <p class="sheet-sub">인스타 DM이나 카카오톡에 그대로 붙여넣어 주세요. 아래에서 바로 열 수도 있어요.</p>
+  <pre class="sheet-text" id="sheetText"></pre>
+  <div class="sheet-acts">
+    <div class="row">
+      <a class="btn btn-kakao" href="kakaotalk://">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.4L4 20l1.2-4.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+        카카오톡 열기
+      </a>
+      <a class="btn btn-line-2" href="sms:?&body=" id="smsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.4L4 20l1.2-4.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+        문자 앱 열기
+      </a>
+    </div>
+    <button class="btn btn-line-2" type="button" id="recopy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>
+      다시 복사하기
+    </button>
+    <button class="btn btn-close" type="button" id="sheetClose">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>
+  <span>복사됐어요. DM에 붙여넣기 하세요.</span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MENUS = {
+    nail: [
+      { id:'gel',      name:'시그니처 젤 네일', desc:'원컬러 + 큐티클 정리', min:60,  price:45000, badge:'베스트' },
+      { id:'french',   name:'프렌치·그라데이션', desc:'끝선 디자인 + 보강', min:75,  price:55000 },
+      { id:'art',      name:'아트 3개', desc:'손 거울·오브제 아트', min:90,  price:65000 },
+      { id:'care',     name:'손 케어 리페어', desc:'큐티클·손톱 보강', min:40,  price:30000 }
+    ],
+    lash: [
+      { id:'natural',  name:'내추럴 래쉬', desc:'자연스러운 1:1 연장', min:90,  price:55000 },
+      { id:'volume',   name:'볼륨 래쉬', desc:'풍성한 3:1 연장', min:120, price:70000, badge:'추천' },
+      { id:'retouch',  name:'래쉬 리터치', desc:'2~3주 후 부분 보수', min:45,  price:35000 }
+    ],
+    class: [
+      { id:'wheel',    name:'도자기 물레 원데이', desc:'컵 1개 · 물레 체험', min:120, price:60000 },
+      { id:'hand',     name:'도자기 핸드빌딩', desc:'접시 2개 · 손 성형', min:90,  price:45000 },
+      { id:'candle',   name:'캔들·디퓨저 클래스', desc:'소이캔들 2개 만들기', min:100, price:55000 }
+    ]
+  };
+
+  var state = {
+    tab: 'nail',
+    cart: {},          // id -> qty
+    date: null,        // Date
+    time: null         // 'HH:MM'
+  };
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var won = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+  var WEEK = ['일','월','화','수','목','금','토'];
+
+  var el = {
+    menu: $('#menu'),
+    sumLines: $('#sumLines'),
+    sumEmpty: $('#sumEmpty'),
+    sumTime: $('#sumTime'),
+    sumPrice: $('#sumPrice'),
+    sumSub: $('#sumSub'),
+    sumNote: $('#sumNote'),
+    dates: $('#dates'),
+    times: $('#times'),
+    timeHint: $('#timeHint'),
+    timeNote: $('#timeNote'),
+    name: $('#name'),
+    phone: $('#phone'),
+    memo: $('#memo'),
+    bookBtn: $('#bookBtn'),
+    bookMicro: $('#bookMicro'),
+    bar: $('#bar'),
+    barLabel: $('#barLabel'),
+    barPrice: $('#barPrice'),
+    barTime: $('#barTime'),
+    barBtn: $('#barBtn'),
+    sheet: $('#sheet'),
+    scrim: $('#scrim'),
+    sheetText: $('#sheetText'),
+    sms: $('#smsBtn'),
+    toast: $('#toast')
+  };
+
+  var live = document.createElement('div');
+  live.className = 'sr';
+  live.setAttribute('aria-live','polite');
+  document.body.appendChild(live);
+
+  /* ---------- money / time ---------- */
+  function cartItems(){
+    var out = [];
+    Object.keys(state.cart).forEach(function(id){
+      if (state.cart[id] > 0){
+        var m = findMenu(id);
+        if (m) out.push({ m:m, qty:state.cart[id] });
+      }
+    });
+    return out;
+  }
+  function findMenu(id){
+    var found = null;
+    Object.keys(MENUS).forEach(function(k){
+      MENUS[k].forEach(function(m){ if (m.id === id) found = m; });
+    });
+    return found;
+  }
+  function totals(){
+    var items = cartItems();
+    var price = 0, min = 0, qty = 0;
+    items.forEach(function(it){ price += it.m.price * it.qty; min += it.m.min * it.qty; qty += it.qty; });
+    var types = items.length;
+    var discount = types >= 2 ? Math.round(price * 0.05 / 1000) * 1000 : 0;
+    return { items:items, price:price, discount:discount, final:price - discount, min:min, qty:qty, types:types };
+  }
+  function fmtMin(m){
+    if (!m) return '0분';
+    var h = Math.floor(m / 60), r = m % 60;
+    if (h && r) return h + '시간 ' + r + '분';
+    if (h) return h + '시간';
+    return r + '분';
+  }
+
+  /* ---------- menu render ---------- */
+  function renderMenu(){
+    el.menu.innerHTML = '';
+    MENUS[state.tab].forEach(function(m){
+      var item = document.createElement('article');
+      item.className = 'm-item';
+      item.setAttribute('data-item', m.id);
+      item.setAttribute('data-on', state.cart[m.id] > 0 ? 'true' : 'false');
+      item.innerHTML =
+        '<div class="m-row">' +
+          '<div class="m-info">' +
+            '<h3>' + m.name + (m.badge ? '<span class="m-badge">' + m.badge + '</span>' : '') + '</h3>' +
+            '<p>' + m.desc + '</p>' +
+            '<div class="m-meta">' +
+              '<span class="m-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2" stroke-linecap="round"/></svg>' + fmtMin(m.min) + '</span>' +
+              '<em>' + won(m.price) + '원</em>' +
+            '</div>' +
+          '</div>' +
+          '<button class="m-add" type="button" aria-label="' + m.name + ' 추가" data-plus>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
+          '</button>' +
+          '<span class="m-stepper">' +
+            '<button type="button" data-minus aria-label="' + m.name + ' 수량 줄이기">−</button>' +
+            '<output>' + (state.cart[m.id] || 1) + '</output>' +
+            '<button type="button" data-plus2 aria-label="' + m.name + ' 수량 늘리기">+</button>' +
+          '</span>' +
+        '</div>';
+      el.menu.appendChild(item);
+    });
+  }
+
+  function renderCart(){
+    var t = totals();
+    var card = $('.summary');
+    if (card) card.setAttribute('data-empty', t.items.length ? 'false' : 'true');
+    el.sumLines.innerHTML = '';
+    if (!t.items.length){
+      el.sumEmpty.style.display = '';
+      el.sumEmpty.textContent = '아직 선택하지 않았어요';
+    } else {
+      el.sumEmpty.style.display = 'none';
+      t.items.forEach(function(it){
+        var row = document.createElement('div');
+        row.className = 'sum-line';
+        row.innerHTML = '<span>' + it.m.name + (it.qty > 1 ? ' × ' + it.qty : '') + ' <small style="color:var(--mute-2)">· ' + fmtMin(it.m.min * it.qty) + '</small></span>' +
+                        '<em>' + won(it.m.price * it.qty) + '원</em>';
+        el.sumLines.appendChild(row);
+      });
+      if (t.discount > 0){
+        var d = document.createElement('div');
+        d.className = 'sum-line small';
+        d.innerHTML = '<span>2개 이상 5% 할인</span><em>−' + won(t.discount) + '원</em>';
+        el.sumLines.appendChild(d);
+      }
+    }
+
+    el.sumTime.textContent = fmtMin(t.min);
+    el.sumPrice.textContent = won(t.final) + '원';
+    el.sumSub.textContent = t.types ? (t.types + '개 메뉴 · ' + fmtMin(t.min) + ' 예상') : '메뉴를 선택해 주세요';
+    el.sumNote.textContent = t.min > 180
+      ? '3시간이 넘어가는 구성이에요. 두 번으로 나눠 예약하시면 더 편해요.'
+      : '표시 금액은 예상 금액입니다. 연장·제거·디자인 추가에 따라 달라질 수 있어요.';
+
+    el.barLabel.textContent = t.types ? (t.types + '개 메뉴 선택') : '선택한 메뉴 없음';
+    el.barPrice.textContent = won(t.final);
+    el.barTime.textContent = fmtMin(t.min);
+
+    var canBook = t.types > 0;
+    el.bookBtn.disabled = !canBook;
+    el.barBtn.disabled = !canBook;
+    el.bookMicro.textContent = canBook
+      ? '날짜·시간을 비워 두어도 괜찮아요. DM에서 함께 조율해요.'
+      : '메뉴를 1개 이상 선택하면 예약 양식이 만들어집니다.';
+
+    $$('[data-item]', el.menu).forEach(function(node){
+      var id = node.getAttribute('data-item');
+      var on = state.cart[id] > 0;
+      node.setAttribute('data-on', on ? 'true' : 'false');
+      var out = $('output', node);
+      if (out) out.textContent = state.cart[id] || 1;
+    });
+
+    live.textContent = canBook ? ('예상 금액 ' + won(t.final) + '원, 소요 시간 ' + fmtMin(t.min)) : '메뉴를 선택해 주세요';
+    renderTimes();
+  }
+
+  /* ---------- dates & times ---------- */
+  function dateKey(d){ return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+
+  function buildDates(){
+    el.dates.innerHTML = '';
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    var firstOpen = null;
+    for (var i = 0; i < 8; i++){
+      var d = new Date(today.getTime() + i * 86400000);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'date';
+      b.setAttribute('data-date', dateKey(d));
+      var closed = d.getDay() === 1;
+      b.disabled = closed;
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<i>' + (i === 0 ? '오늘' : WEEK[d.getDay()] + '요일') + '</i><b>' + (d.getMonth()+1) + '/' + d.getDate() + '</b>';
+      if (closed) b.title = '휴무';
+      el.dates.appendChild(b);
+      if (!closed && !firstOpen) firstOpen = d;
+    }
+    if (!state.date && firstOpen){
+      state.date = firstOpen;
+      var sel = $('[data-date="' + dateKey(firstOpen) + '"]', el.dates);
+      if (sel) sel.setAttribute('aria-pressed','true');
+    }
+  }
+
+  function selectedDate(){
+    if (!state.date) return null;
+    var y = state.date.getFullYear(), m = state.date.getMonth() + 1, d = state.date.getDate();
+    return { y:y, m:m, d:d, w:WEEK[state.date.getDay()] };
+  }
+
+  function durationForTime(){ return totals().min || 60; }
+
+  function renderTimes(){
+    var dateStr = state.date ? dateKey(state.date) : '';
+    var busy = { 0:[11,15], 1:[10,14,17], 2:[13], 3:[11,12,18], 4:[15,16], 5:[10,13], 6:[12,16] };
+    var dayIdx = state.date ? state.date.getDay() : new Date().getDay();
+    var busyHours = busy[dayIdx] || [];
+    var dur = durationForTime();
+    var now = new Date();
+    var isToday = state.date && dateKey(state.date) === dateKey(now);
+
+    el.times.innerHTML = '';
+    for (var h = 10; h <= 18; h++){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'time';
+      btn.textContent = (h < 10 ? '0' : '') + h + ':00';
+      btn.setAttribute('data-time', h + ':00');
+      var disabled = false;
+
+      if (busyHours.indexOf(h) >= 0) disabled = true;
+      if (h * 60 + dur > 19 * 60) disabled = true;          // 영업시간 초과
+      if (isToday && (h * 60) < (now.getHours() * 60 + now.getMinutes() + 60)) disabled = true;
+
+      btn.disabled = disabled;
+      btn.setAttribute('aria-pressed', state.time === h + ':00' ? 'true' : 'false');
+      if (state.time === h + ':00' && disabled){ state.time = null; }
+      el.times.appendChild(btn);
+    }
+    if (state.time){
+      var cur = $('[data-time="' + state.time + '"]', el.times);
+      if (cur) cur.setAttribute('aria-pressed','true');
+    }
+
+    el.timeHint.textContent = state.date
+      ? ((state.date.getMonth()+1) + '/' + state.date.getDate() + ' (' + WEEK[state.date.getDay()] + ') 예약 가능')
+      : '오늘 기준 예약 가능 시간';
+    el.timeNote.textContent = dur >= 120
+      ? '소요 시간 ' + fmtMin(dur) + ' 기준으로, 마감 시간(19:00)을 넘는 시작 시간은 닫아 두었어요.'
+      : '선택한 메뉴의 소요 시간까지 계산해 예약 가능한 시간만 열어 드립니다.';
+  }
+
+  /* ---------- message ---------- */
+  function message(){
+    var t = totals();
+    var lines = ['[무드아뜰리에 예약 문의]'];
+    lines.push('· 성함 : ' + (el.name.value.trim() || '(미입력)'));
+    lines.push('· 연락처 : ' + (el.phone.value.trim() || '(미입력)'));
+    var d = selectedDate();
+    lines.push('· 희망일 : ' + (d ? (d.m + '/' + d.d + ' (' + d.w + ')') : '조율 가능'));
+    lines.push('· 시작 시간 : ' + (state.time || '조율 가능'));
+    lines.push('· 메뉴 :');
+    t.items.forEach(function(it){
+      lines.push('   - ' + it.m.name + (it.qty > 1 ? ' × ' + it.qty : '') + ' (' + fmtMin(it.m.min * it.qty) + ') ' + won(it.m.price * it.qty) + '원');
+    });
+    lines.push('· 소요 시간 : ' + fmtMin(t.min));
+    lines.push('· 예상 금액 : ' + won(t.final) + '원' + (t.discount ? ' (2개 이상 5% 할인 −' + won(t.discount) + '원)' : ''));
+    lines.push('· 요청사항 : ' + (el.memo.value.trim() || '없음'));
+    lines.push('');
+    lines.push('※ 예약금 10,000원 입금 후 확정됩니다.');
+    return lines.join('\n');
+  }
+
+  /* ---------- copy ---------- */
+  function copyText(text){
+    return new Promise(function(resolve){
+      if (navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(fallback(text)); });
+      } else {
+        resolve(fallback(text));
+      }
+    });
+  }
+  function fallback(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(err){ return false; }
+  }
+
+  var lastFocus = null;
+  function openSheet(){
+    if (!totals().types) return;
+    var msg = message();
+    el.sheetText.textContent = msg;
+    el.sms.setAttribute('href', 'sms:?&body=' + encodeURIComponent(msg));
+    lastFocus = document.activeElement;
+    el.sheet.classList.add('open');
+    el.scrim.classList.add('open');
+    el.sheet.setAttribute('tabindex','-1');
+    el.sheet.focus({ preventScroll:true });
+    document.body.style.overflow = 'hidden';
+    el.bar.classList.remove('show');
+  }
+  function closeSheet(){
+    el.sheet.classList.remove('open');
+    el.scrim.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus({ preventScroll:true });
+    syncBar();
+  }
+  var toastTimer = null;
+  function showToast(){
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- events ---------- */
+  $$('[data-tab]').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      state.tab = tab.getAttribute('data-tab');
+      $$('[data-tab]').forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      el.menu.setAttribute('aria-labelledby', 'tab-' + state.tab);
+      renderMenu();
+    });
+  });
+
+  el.menu.addEventListener('click', function(e){
+    var item = e.target.closest('[data-item]');
+    if (!item) return;
+    var id = item.getAttribute('data-item');
+    var m = findMenu(id);
+    if (!m) return;
+    if (e.target.closest('[data-plus]')){
+      state.cart[id] = 1;
+    } else if (e.target.closest('[data-plus2]')){
+      state.cart[id] = Math.min(3, (state.cart[id] || 1) + 1);
+    } else if (e.target.closest('[data-minus]')){
+      var cur = state.cart[id] || 1;
+      state.cart[id] = cur > 1 ? cur - 1 : 0;
+    } else {
+      return;
+    }
+    renderCart();
+  });
+
+  el.dates.addEventListener('click', function(e){
+    var btn = e.target.closest('.date');
+    if (!btn || btn.disabled) return;
+    var parts = btn.getAttribute('data-date').split('-').map(Number);
+    state.date = new Date(parts[0], parts[1] - 1, parts[2]);
+    state.time = null;
+    $$('.date', el.dates).forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    renderTimes();
+  });
+
+  el.times.addEventListener('click', function(e){
+    var btn = e.target.closest('.time');
+    if (!btn || btn.disabled) return;
+    state.time = btn.getAttribute('data-time');
+    $$('.time', el.times).forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+  });
+
+  function doCopy(feedback){
+    var t = totals();
+    if (!t.types) return;
+    copyText(message()).then(function(ok){
+      openSheet();
+      if (ok && feedback) showToast();
+    });
+  }
+  el.bookBtn.addEventListener('click', function(){ doCopy(true); });
+  el.barBtn.addEventListener('click', function(){ doCopy(true); });
+  $('#recopy').addEventListener('click', function(){ copyText(message()).then(function(ok){ if (ok) showToast(); }); });
+  el.scrim.addEventListener('click', closeSheet);
+  $('#sheetClose').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && el.sheet.classList.contains('open')) closeSheet();
+  });
+
+  /* ---------- sticky bar ---------- */
+  var ctaEl = $('.book-cta');
+  var ctaVisible = false;
+  if (ctaEl && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ ctaVisible = en.isIntersecting; syncBar(); });
+    }, { threshold:0 }).observe(ctaEl);
+  }
+  function syncBar(){
+    var show = window.scrollY > 420 && !ctaVisible && !el.sheet.classList.contains('open');
+    el.bar.classList.toggle('show', show);
+  }
+  window.addEventListener('scroll', syncBar, { passive:true });
+  window.addEventListener('resize', syncBar);
+
+  /* ---------- reveal ---------- */
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:.05 });
+    $$('.reveal').forEach(function(n){ io.observe(n); });
+  } else {
+    $$('.reveal').forEach(function(n){ n.classList.add('in'); });
+  }
+
+  buildDates();
+  renderMenu();
+  renderCart();
+  syncBar();
+})();
+</script>
+</body>
+</html>
