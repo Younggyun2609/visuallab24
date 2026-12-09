@@ -23,6 +23,16 @@ demos/
 
 ## 바꾸는 곳
 
+### 판매 채널 스위치 (`demos/index.html` 하단 스크립트)
+
+```js
+var LIVE = false;   // 크몽·재능넷 정식 승인 전
+```
+
+- `LIVE = false` — 주 버튼은 **크몽 프로필**(`https://kmong.com/@비주얼랩24`)로 연결하고, 승인 전에는 404인 크몽 서비스(`/gig/903241`)와 재능넷(`jaenung.net/view/129474`) 버튼은 숨깁니다.
+- `LIVE = true` — 승인 후. 크몽 서비스 페이지로 연결되고 재능넷 버튼도 다시 나타납니다. **이 한 줄만 바꾸면 됩니다.**
+- 문의 양식 문구는 같은 스크립트의 `INQUIRY_FORM`에서 고칩니다.
+
 ### 공통
 - `<title>`, `<meta name="description">`, `og:` 태그 → 업체명·소개
 - 상단 `.ribbon`(샘플 표기) → 실제 납품 시 삭제
@@ -36,7 +46,7 @@ demos/
 | 주거 형태별 추가금 | `TYPES` 객체 |
 | 청소 종류별 배율 | `SERVICES` 객체 (`mult`) |
 | 옵션 이름·가격 | `OPT_META` 객체 |
-| 할인 규칙 | `compute()` 안 `discount` 계산부 |
+| 할인 규칙 | `compute()` 안 `items` / `disc` 계산부 (항목별 천원 단위 반올림) |
 | 문의 문구 양식 | `message()` 함수 |
 | 후기·FAQ | HTML `<!-- REVIEWS -->`, `<!-- FAQ -->` 영역 |
 

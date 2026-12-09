@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>매장 자동견적·예약 웹페이지 제작 | 비주얼랩24</title>
-<meta name="description" content="평수만 넣으면 견적이 나오는 청소업 계산기, 시술 고르면 금액과 시간이 합산되는 뷰티·공방 예약 미니웹. 소상공인용으로 하루 만에 만드는 웹페이지 샘플 2종, 5만 원부터.">
+<meta name="description" content="평수만 넣으면 견적이 나오는 청소업 계산기, 시술 고르면 금액과 시간이 합산되는 뷰티·공방 예약 미니웹. 소상공인용으로 빠르면 하루 만에 만드는 웹페이지 샘플 2종, 5만 원부터.">
 <meta name="theme-color" content="#070709">
 <meta property="og:type" content="website">
 <meta property="og:title" content="매장 자동견적·예약 웹페이지 제작 | 비주얼랩24">
@@ -43,7 +43,7 @@ ul{padding:0;list-style:none}
 .wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
 .mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 
-header.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(7,7,9,.82);backdrop-filter:blur(14px)}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:#08080B;background:rgba(8,8,11,.97);backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%)}
 .top-in{display:flex;align-items:center;justify-content:space-between;height:64px}
 .wordmark{display:flex;align-items:baseline;gap:10px}
 .wordmark b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;letter-spacing:.01em}
@@ -76,6 +76,13 @@ header.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
 .case-media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s var(--ease)}
 .case:hover .case-media img{transform:scale(1.025)}
 .case-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,7,9,.55))}
+.case-badge{
+  position:absolute;right:12px;bottom:12px;z-index:3;
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  font-size:10px;font-weight:600;letter-spacing:.02em;color:#F6E7BC;
+  background:rgba(7,7,9,.84);border:1px solid rgba(229,193,88,.45);backdrop-filter:blur(6px);
+}
+.case-badge i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
 .case-no{
   position:absolute;left:16px;top:14px;z-index:2;
   font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--paper);
@@ -111,12 +118,28 @@ header.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
 .plan .price small{font-size:11.5px;font-weight:400;color:var(--mute);margin-left:6px}
 .plan p{margin-top:10px;font-size:12px;line-height:1.65;color:var(--mute)}
 
-.contact{margin-top:48px;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:18px}
+.contact-sec{padding-top:0}
+.contact{margin-top:48px;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:18px}
 .contact h2{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.035em;line-height:1.35}
 .contact p{font-size:13px;color:var(--mute);line-height:1.7}
 .contact-acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:600px){
+  .contact-acts{flex-direction:column;align-items:stretch}
+  .contact-acts .go{justify-content:space-between}
+  .contact-acts .btn-ghost{justify-content:center}
+}
 .btn-ghost{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line-2);font-size:13px;font-weight:600;color:var(--paper);transition:border-color .3s var(--ease),color .3s var(--ease)}
 .btn-ghost:hover{border-color:var(--gold-soft);color:var(--gold)}
+.btn-ghost[hidden]{display:none}
+.btn-ghost svg{width:13px;height:13px;opacity:.8}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:60;
+  max-width:min(340px,calc(100% - 40px));padding:12px 18px;border-radius:14px;
+  background:rgba(245,245,247,.97);color:#070709;font-size:12.5px;font-weight:600;line-height:1.5;text-align:center;letter-spacing:-.01em;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;pointer-events:none;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .contact-note{margin-top:12px;font-size:12px;line-height:1.7;color:var(--dim)}
 .status-chip{display:inline-flex;align-items:center;gap:6px;margin-right:7px;padding:3px 9px;border:1px solid var(--line-2);border-radius:999px;font-size:10px;letter-spacing:.02em;color:var(--gold);vertical-align:1px}
 .status-chip i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
@@ -151,12 +174,12 @@ footer b{color:var(--mute);font-weight:600}
 <main>
   <section class="hero wrap">
     <p class="mono">Sample 01 — 02 / Small Business Web</p>
-    <h1>사장님 가게의 <em>계산과 예약</em>을<br>홈페이지가 대신하게.</h1>
+    <h1>사장님 가게의 <em>계산과 예약</em>을<br>홈페이지가 대신합니다.</h1>
     <p>전화로 평수를 묻고, 금액을 다시 계산하고, 카톡으로 답하던 일. 두 개의 샘플 페이지는 그 과정을 손님 손에 맡깁니다. 모바일에서 직접 눌러 확인해 보세요.</p>
     <div class="hero-meta">
-      <span class="pill"><i></i>모바일 퍼스트 390px 기준</span>
-      <span class="pill"><i></i>서버·결제 없이 단일 HTML</span>
-      <span class="pill"><i></i>제작 1일</span>
+      <span class="pill"><i></i>폰에서 바로 확인</span>
+      <span class="pill"><i></i>서버·호스팅 비용 0원</span>
+      <span class="pill"><i></i>빠르면 하루, 프리미엄은 2~3일</span>
       <span class="pill"><i></i>5만 원부터</span>
       <span class="pill"><i></i>문의 문구 원클릭 복사</span>
     </div>
@@ -166,7 +189,8 @@ footer b{color:var(--mute);font-weight:600}
 
     <article class="case">
       <div class="case-media">
-        <img src="assets/preview-quote.jpg" alt="하루클린 견적 계산기 화면" loading="lazy">
+        <img src="assets/preview-quote.jpg" alt="하루클린 견적 계산기 샘플 화면" loading="lazy">
+        <span class="case-badge"><i aria-hidden="true"></i>샘플 · 가상 업체</span>
       </div>
       <div class="case-body">
         <p class="case-tag">Demo 01 · Cleaning · Interior</p>
@@ -191,7 +215,8 @@ footer b{color:var(--mute);font-weight:600}
 
     <article class="case">
       <div class="case-media">
-        <img src="assets/preview-studio.jpg" alt="무드아뜰리에 메뉴·예약 화면" loading="lazy">
+        <img src="assets/preview-studio.jpg" alt="무드아뜰리에 메뉴·예약 샘플 화면" loading="lazy">
+        <span class="case-badge"><i aria-hidden="true"></i>샘플 · 가상 업체</span>
       </div>
       <div class="case-body">
         <p class="case-tag">Demo 02 · Beauty · Nail · Craft</p>
@@ -224,7 +249,7 @@ footer b{color:var(--mute);font-weight:600}
         <b>LIGHT · 50,000원</b>
         <h3>한 페이지 견적·메뉴</h3>
         <p>섹션 4개 이내, 계산기 또는 메뉴 선택 1종, 문의 문구 복사, 모바일 검수.</p>
-        <div class="price">5만 원<small>1일</small></div>
+        <div class="price">5만 원<small>빠르면 1일</small></div>
       </div>
       <div class="plan">
         <b>STANDARD · 90,000원</b>
@@ -241,19 +266,27 @@ footer b{color:var(--mute);font-weight:600}
     </div>
   </section>
 
-  <section class="contact wrap">
-    <div>
-      <h2>이 두 페이지, 사장님 가게 버전으로 하루 만에.</h2>
-      <p>업체명·메뉴·가격·사진만 주시면 됩니다. 계산 규칙이 복잡하면 그 규칙대로 만들어 드립니다.</p>
-      <p class="contact-note"><span class="status-chip"><i aria-hidden="true"></i>승인 심사 중</span>크몽·재능넷에 서비스를 등록했고 지금은 승인을 기다리고 있습니다. 심사가 끝나면 아래 버튼에서 바로 주문·문의하실 수 있어요.</p>
-    </div>
-    <div class="contact-acts">
-      <a class="go" href="https://kmong.com/gig/903241" target="_blank" rel="noopener noreferrer">크몽에서 견적 받기 ↗</a>
-      <a class="btn-ghost" href="https://www.jaenung.net/view/129474" target="_blank" rel="noopener noreferrer">재능넷에서 보기 ↗</a>
-    </div>
-  </section>
+  <div class="contact-sec wrap">
+    <section class="contact">
+      <div>
+        <h2>이 두 페이지, 사장님 가게 버전으로 빠르면 하루 만에.</h2>
+        <p>업체명·메뉴·가격·사진만 주시면 됩니다. 계산 규칙이 복잡하면 그 규칙대로 만들어 드립니다.</p>
+        <p class="contact-note"><span class="status-chip"><i aria-hidden="true"></i>정식 등록 심사 중</span>지금은 크몽 프로필 메시지로 먼저 견적 받아 보세요. 아래 ‘문의 양식 복사’를 눌러 크몽 프로필 대화창에 붙여넣으면 됩니다.</p>
+      </div>
+      <div class="contact-acts">
+        <a class="go" id="ctaPrimary" href="https://kmong.com/@비주얼랩24" target="_blank" rel="noopener noreferrer"><span id="ctaPrimaryLabel">크몽 프로필에서 견적 문의 ↗</span></a>
+        <button class="btn-ghost" type="button" id="copyInquiry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>
+          문의 양식 복사
+        </button>
+        <a class="btn-ghost" id="ctaJaenung" href="https://www.jaenung.net/view/129474" target="_blank" rel="noopener noreferrer" hidden>재능넷에서 보기 ↗</a>
+      </div>
+    </section>
+  </div>
 
-  <footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
     <div class="wrap">
       <p class="foot-link"><a href="../index.html">숏폼 영상 제작도 함께 하고 있어요 → 비주얼랩24 숏폼 포트폴리오 ↗</a></p>
       <p><b>비주얼랩24 · VISUAL LAB 24</b> — 브랜드 숏폼과 소상공인 웹페이지를 만듭니다.</p>
@@ -261,6 +294,82 @@ footer b{color:var(--mute);font-weight:600}
     </div>
   </footer>
 </main>
+
+<script>
+/* ============================================================
+   판매 채널 스위치
+   ------------------------------------------------------------------
+   LIVE = false : 크몽 서비스(#903241)·재능넷 등록 승인 전 상태.
+                  → 주 버튼은 이미 열려 있는 크몽 프로필로 연결하고,
+                    아직 열리지 않는 서비스/재능넷 버튼은 숨깁니다.
+   LIVE = true  : 승인 후. 아래 한 줄만 true로 바꾸면 원래 링크로 돕니다.
+   ============================================================ */
+var LIVE = false;
+
+var LINKS = {
+  kmongProfile: 'https://kmong.com/@비주얼랩24',
+  kmongGig:     'https://kmong.com/gig/903241',
+  jaenungGig:   'https://www.jaenung.net/view/129474'
+};
+
+var INQUIRY_FORM = [
+  '[웹페이지 제작 문의]',
+  '- 업종/가게명:',
+  '- 희망 패키지(5만/9만/15만):',
+  '- 참고한 데모(입주청소 견적 / 뷰티·공방 예약):'
+].join('\n');
+
+(function(){
+  var primary = document.getElementById('ctaPrimary');
+  var primaryLabel = document.getElementById('ctaPrimaryLabel');
+  var jaenung = document.getElementById('ctaJaenung');
+
+  if (LIVE){
+    primary.href = LINKS.kmongGig;
+    primaryLabel.textContent = '크몽에서 견적 받기 ↗';
+    jaenung.hidden = false;
+    jaenung.href = LINKS.jaenungGig;
+  } else {
+    primary.href = LINKS.kmongProfile;
+    primaryLabel.textContent = '크몽 프로필에서 견적 문의 ↗';
+    jaenung.hidden = true;
+  }
+
+  /* 문의 양식 복사 */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2400);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById('copyInquiry').addEventListener('click', function(){
+    function done(){ showToast('문의 양식을 복사했어요. 크몽 프로필 대화창에 붙여넣어 주세요.'); }
+    function fail(){ showToast('복사가 안 되면 길게 눌러 직접 복사해 주세요.'); }
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(INQUIRY_FORM).then(done, function(){ fallbackCopy(INQUIRY_FORM) ? done() : fail(); });
+    } else {
+      fallbackCopy(INQUIRY_FORM) ? done() : fail();
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
