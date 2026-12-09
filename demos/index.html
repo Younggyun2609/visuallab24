@@ -51,7 +51,7 @@ header.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
 .top-back{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:6px;transition:color .2s}
 .top-back:hover{color:var(--gold)}
 
-.hero{padding:clamp(48px,8vw,92px) 0 44px;border-bottom:1px solid var(--line)}
+.hero{padding-block:clamp(48px,8vw,92px) 44px;border-bottom:1px solid var(--line)}
 .hero .mono{color:var(--gold)}
 .hero h1{
   margin-top:18px;font-size:clamp(30px,5.6vw,54px);line-height:1.16;letter-spacing:-.045em;font-weight:700;
@@ -65,7 +65,7 @@ header.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
 }
 .pill i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
 
-.list{display:grid;gap:22px;padding:44px 0 10px}
+.list{display:grid;gap:22px;padding-block:44px 10px}
 .case{
   display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:20px;
   overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008));
@@ -82,6 +82,7 @@ header.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
   background:rgba(7,7,9,.62);border:1px solid rgba(255,255,255,.16);
   padding:5px 9px;border-radius:6px;backdrop-filter:blur(6px);
 }
+.case-no{display:none}
 .case-body{padding:clamp(22px,3.4vw,34px)}
 .case-tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .case h2{margin-top:10px;font-size:clamp(21px,2.6vw,27px);line-height:1.3;letter-spacing:-.035em;font-weight:700}
@@ -119,8 +120,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 50px;font
 footer b{color:var(--mute);font-weight:600}
 
 @media (min-width:820px){
-  .case{grid-template-columns:1.05fr 1fr;align-items:stretch}
-  .case-media{aspect-ratio:auto;min-height:420px}
+  .case{grid-template-columns:1fr 1fr;align-items:center}
+  .case-media{aspect-ratio:16/10;min-height:0}
   .case:nth-child(even) .case-media{order:2}
   .plan-grid{grid-template-columns:repeat(3,1fr)}
   .contact{flex-direction:row;align-items:center;justify-content:space-between}
@@ -157,11 +158,10 @@ footer b{color:var(--mute);font-weight:600}
 
     <article class="case">
       <div class="case-media">
-        <span class="case-no">DEMO 01</span>
         <img src="assets/preview-quote.jpg" alt="하루클린 견적 계산기 화면" loading="lazy">
       </div>
       <div class="case-body">
-        <p class="case-tag">Cleaning · Interior</p>
+        <p class="case-tag">Demo 01 · Cleaning · Interior</p>
         <h2>입주청소·인테리어 자동 견적 계산기
           <small>평수·주거형태·옵션을 고르면 예상 견적과 할인 범위가 바로 계산됩니다.</small>
         </h2>
@@ -183,11 +183,10 @@ footer b{color:var(--mute);font-weight:600}
 
     <article class="case">
       <div class="case-media">
-        <span class="case-no">DEMO 02</span>
         <img src="assets/preview-studio.jpg" alt="무드아뜰리에 메뉴·예약 화면" loading="lazy">
       </div>
       <div class="case-body">
-        <p class="case-tag">Beauty · Nail · Craft</p>
+        <p class="case-tag">Demo 02 · Beauty · Nail · Craft</p>
         <h2>뷰티·네일·공방 인스타 링크용 메뉴·예약 미니웹
           <small>프로필 링크 하나로 메뉴·가격·소요 시간·예약까지 끝내는 페이지.</small>
         </h2>
