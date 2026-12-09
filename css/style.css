@@ -682,6 +682,14 @@ h1 .dot{color:var(--gold);font-style:normal}
   font-size:10px;letter-spacing:.02em;color:#4E4E54;
 }
 .foot-fine .mono{font-size:9.5px;letter-spacing:.08em}
+.foot-demo{flex:1 0 100%;margin-bottom:2px}
+.foot-demo a{
+  display:inline-block;font-size:10.5px;letter-spacing:-.005em;line-height:1.6;color:#7B7B82;
+  transition:color .35s var(--ease),border-color .35s var(--ease);border-bottom:1px solid transparent;
+}
+.foot-demo a b{font-weight:600;color:#9C9CA4}
+.foot-demo a:hover{color:var(--gold);border-color:var(--gold-soft)}
+.foot-demo a:hover b{color:var(--gold)}
 
 /* ---------- 14 · lightbox ---------- */
 .lightbox{
