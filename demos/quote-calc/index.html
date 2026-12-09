@@ -314,6 +314,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:2.5px solid va
 .break-row dt{color:#9DB8AB}
 .break-row dd{margin:0;font-variant-numeric:tabular-nums;color:#E4EFE9;font-weight:600}
 .break-row.accent dd{color:#9CE3C2}
+.break-row .disc-parts{display:block;margin-top:2px;font-size:10px;color:#7C9E8E;letter-spacing:0;font-weight:500}
 .break-row.total{padding-top:7px;border-top:1px dashed rgba(255,255,255,.14);margin-top:2px}
 .break-row.total dt{color:#fff;font-weight:700;font-size:13px}
 .break-row.total dd{color:#fff;font-weight:800;font-size:14.5px}
@@ -682,7 +683,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:2.5px solid va
           <dl class="break">
             <div class="break-row"><dt id="baseLabel">기본 청소 (24평 · 아파트)</dt><dd id="baseOut">0원</dd></div>
             <div class="break-row"><dt>추가 옵션 <span id="optBreak">0개</span></dt><dd id="optOut">0원</dd></div>
-            <div class="break-row accent"><dt id="discLabel">할인</dt><dd id="discOut">−0원</dd></div>
+            <div class="break-row accent"><dt>할인 <span class="disc-parts" id="discLabel"></span></dt><dd id="discOut">−0원</dd></div>
             <div class="break-row total"><dt>최종 예상 견적</dt><dd id="totalOut">0원</dd></div>
           </dl>
         </div>
@@ -974,15 +975,15 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:2.5px solid va
     var saved = list - final;
     var parts = [];
     if (state.weekday) parts.push('평일 7%');
-    if (opt.types >= 2) parts.push('옵션 2개 5%');
-    parts.push('신규 10,000원');
+    if (opt.types >= 2) parts.push('옵션 5%');
+    parts.push('신규 1만원');
 
     return {
       list: list, final: final, saved: saved,
       opt: opt,
       baseLabel: '기본 청소 (' + state.pyeong + '평 · ' + TYPES[state.type].label + ')',
       baseAmount: Math.round((base + typeAdd) * mult / 1000) * 1000,
-      discountParts: parts.join(' + ')
+      discountParts: parts.join(' · ')
     };
   }
 
@@ -1036,7 +1037,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:2.5px solid va
     el.optOut.textContent = r.opt.sum > 0 ? '+' + won(r.opt.sum) + '원' : '0원';
     el.optBreak.textContent = r.opt.types + '개';
     el.discOut.textContent = '−' + won(r.saved) + '원';
-    el.discLabel.textContent = r.saved > 0 ? '할인 (' + r.discountParts + ')' : '할인 없음';
+    el.discLabel.textContent = r.discountParts;
     el.totalOut.textContent = won(r.final) + '원';
 
     el.optCount.textContent = r.opt.types + '개 선택';
