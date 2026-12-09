@@ -250,6 +250,7 @@ h2.sec-t em{font-style:normal;color:var(--plum)}
 .time[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#FBF1E8}
 .time:disabled{background:var(--cream);color:#C3B5AA;border-color:transparent;text-decoration:line-through}
 .time-note{margin-top:8px;font-size:10.5px;color:var(--mute-2);line-height:1.5}
+.time-note.warn{color:var(--plum);font-weight:600}
 
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .field{display:flex;flex-direction:column;gap:5px}
@@ -930,6 +931,7 @@ h2.sec-t em{font-style:normal;color:var(--plum)}
     var isToday = state.date && dateKey(state.date) === dateKey(now);
 
     el.times.innerHTML = '';
+    var anyOpen = false;
     for (var h = 10; h <= 18; h++){
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -943,6 +945,7 @@ h2.sec-t em{font-style:normal;color:var(--plum)}
       if (isToday && (h * 60) < (now.getHours() * 60 + now.getMinutes() + 60)) disabled = true;
 
       btn.disabled = disabled;
+      if (!disabled) anyOpen = true;
       btn.setAttribute('aria-pressed', state.time === h + ':00' ? 'true' : 'false');
       if (state.time === h + ':00' && disabled){ state.time = null; }
       el.times.appendChild(btn);
@@ -955,9 +958,12 @@ h2.sec-t em{font-style:normal;color:var(--plum)}
     el.timeHint.textContent = state.date
       ? ((state.date.getMonth()+1) + '/' + state.date.getDate() + ' (' + WEEK[state.date.getDay()] + ') 예약 가능')
       : '오늘 기준 예약 가능 시간';
-    el.timeNote.textContent = dur >= 120
-      ? '소요 시간 ' + fmtMin(dur) + ' 기준으로, 마감 시간(19:00)을 넘는 시작 시간은 닫아 두었어요.'
-      : '선택한 메뉴의 소요 시간까지 계산해 예약 가능한 시간만 열어 드립니다.';
+    el.timeNote.classList.toggle('warn', !anyOpen);
+    el.timeNote.textContent = !anyOpen
+      ? '이 날은 선택한 메뉴(' + fmtMin(dur) + ')가 들어갈 시간이 없어요. 다른 날짜를 선택해 주세요.'
+      : (dur >= 120
+        ? '소요 시간 ' + fmtMin(dur) + ' 기준으로, 마감 시간(19:00)을 넘는 시작 시간은 닫아 두었어요.'
+        : '선택한 메뉴의 소요 시간까지 계산해 예약 가능한 시간만 열어 드립니다.');
   }
 
   /* ---------- message ---------- */
