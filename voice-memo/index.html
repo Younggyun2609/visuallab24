@@ -557,6 +557,7 @@ button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:trans
       if(/있어요?$/.test(s)) return s.replace(/있어요?$/, '있습니까');
       if(/없어요?$/.test(s)) return s.replace(/없어요?$/, '없습니까');
       if(/돼요?$/.test(s)) return s.replace(/돼요?$/, '가능할까요');
+      if(/가능해요?$/.test(s)) return s.replace(/가능해요?$/, '가능할까요');
       if(/어때요?$/.test(s)) return s.replace(/어때요?$/, '어떠실까요');
       if(/맞아요?$/.test(s)) return s.replace(/맞아요?$/, '맞습니까');
     }
@@ -590,6 +591,8 @@ button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:trans
       [/같아요?$/, '같습니다'],
       [/같아$/, '같습니다'],
       [/어때요?$/, '괜찮습니다'],
+      [/가능해요$/, '가능합니다'],
+      [/가능해$/, '가능합니다'],
       [/만나요?$/, '만나겠습니다'],
       [/줘$/, '주세요'],
       [/주세요$/, '부탁드립니다'],
