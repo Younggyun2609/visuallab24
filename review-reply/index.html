@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3초 맞춤 리뷰 답글 — 네이버·배민 리뷰·악성리뷰 방어 | 비주얼랩24 리뷰세이프</title>
+<meta name="description" content="네이버·배민 리뷰 답글을 3초 만에. 업종과 가게 포인트만 정해두면 칭찬부터 악성·허위 리뷰까지 A·B·C 세 가지 맞춤 답글을 동시에 만들어 드립니다. 오늘 3건 무료 체험, 가입·결제 없음.">
+<meta name="theme-color" content="#08080B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3초 맞춤 리뷰 답글 — 네이버·배민 리뷰·악성리뷰 방어 | 비주얼랩24">
+<meta property="og:description" content="리뷰 답글, 3초 만에 사장님 말투로 끝. 칭찬·아쉬움·악성·허위 리뷰까지 A·B·C 답글 3종을 무료로 만들어 보세요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* =========================================================
+   비주얼랩24 리뷰세이프 — 3초 맞춤 리뷰 답글 + 악성리뷰 방어
+   · 서버 없음, 단일 파일 브라우저 MVP
+   · 무료 체험 하루 3건(localStorage) → 정식 플랜 월 19,000원 안내
+   ========================================================= */
+:root{
+  --bg:#08080B;--bg-2:#0C0C11;--panel:#111116;--panel-2:#15151C;
+  --line:rgba(255,255,255,.10);--line-2:rgba(255,255,255,.19);
+  --text:#F7F4EC;--text-2:#D8D5CC;--mute:#A5A3A0;--dim:#73737C;
+  --gold:#F2C45A;--gold-2:#D8A63C;--gold-soft:rgba(242,196,90,.12);
+  --rose:#FF9384;--rose-soft:rgba(255,147,132,.10);
+  --mint:#7AD7A8;--mint-soft:rgba(122,215,168,.10);
+  --sky:#8AB9FF;--sky-soft:rgba(138,185,255,.10);
+  --danger:#FF8D7C;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Instrument Serif",Garamond,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:74px;background:var(--bg)}
+body{
+  margin:0;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;letter-spacing:-.014em;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip;
+  background:
+    radial-gradient(900px 520px at 86% -8%,rgba(242,196,90,.10),transparent 62%),
+    radial-gradient(700px 420px at 2% 18%,rgba(255,147,132,.055),transparent 68%),
+    var(--bg);
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,li{margin:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none!important}
+::selection{background:rgba(242,196,90,.26);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:7px}
+.r-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.r-wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:clamp(16px,3vw,36px)}
+.r-skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--gold);color:#1B1505;font-weight:800;padding:10px 14px;border-radius:10px;transition:top .15s}
+.r-skip:focus{top:10px}
+
+/* ---------- ribbon ---------- */
+.r-ribbon{background:linear-gradient(90deg,#F2C45A,#F6D98B 55%,#EFC25E);color:#231B07;border-bottom:1px solid #C99C35;font-size:12px;font-weight:600}
+.r-ribbon-in{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-height:36px;padding-block:5px;max-width:1280px;margin-inline:auto;padding-inline:clamp(16px,3vw,36px);text-align:center}
+.r-ribbon-tag{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 9px;border-radius:999px;background:#1C1606;color:#FFE49E;font-size:10.5px;font-weight:800;letter-spacing:.01em;flex:none}
+.r-ribbon-txt{color:#33270A;letter-spacing:-.01em}
+.r-ribbon-txt b{font-weight:800;color:#171204}
+.r-ribbon-link{font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;color:#171204}
+.r-ribbon-link:hover{opacity:.72}
+
+/* ---------- header ---------- */
+.r-head{position:sticky;top:0;z-index:70;background:rgba(8,8,11,.86);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);border-bottom:1px solid var(--line)}
+.r-head-in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px}
+.r-brand{display:flex;flex-direction:column;gap:2px;line-height:1.05;flex:none}
+.r-brand b{display:flex;align-items:baseline;gap:6px;font-size:17px;font-weight:800;letter-spacing:-.035em;color:#fff}
+.r-brand b i{font-style:normal;font-weight:700;font-size:12px;color:var(--gold);letter-spacing:-.01em}
+.r-brand span{font-family:var(--mono);font-size:8.5px;letter-spacing:.17em;color:var(--dim)}
+.r-nav{display:flex;align-items:center;gap:22px}
+.r-nav a{font-size:12.5px;color:#BDBBC2;font-weight:500;transition:color .18s}
+.r-nav a:hover{color:#fff}
+.r-nav-cta{display:inline-flex!important;align-items:center;height:34px;padding:0 13px;border:1px solid rgba(242,196,90,.42);border-radius:9px;color:#F5D98E!important;font-weight:700!important;background:rgba(242,196,90,.07);transition:background .18s,border-color .18s}
+.r-nav-cta:hover{background:rgba(242,196,90,.15);border-color:var(--gold)}
+
+/* ---------- hero ---------- */
+.r-hero{padding:28px 0 20px;border-bottom:1px solid rgba(255,255,255,.055)}
+.r-hero-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:34px;align-items:center}
+.r-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:8px}
+.r-eyebrow::before{content:"";width:18px;height:1px;background:currentColor;flex:none}
+.r-hero h1{margin-top:10px;font-size:clamp(32px,4.15vw,54px);line-height:1.1;letter-spacing:-.052em;font-weight:800;color:#FAF8F2}
+.r-hero h1 em{font-style:normal;color:var(--gold);position:relative;display:inline-block;padding-inline:.02em}
+.r-hero h1 em::after{content:"";position:absolute;left:2px;right:2px;bottom:1px;height:8px;border-radius:2px;background:rgba(242,196,90,.22);z-index:-1;transform:skewX(-8deg)}
+.r-sub{margin-top:12px;max-width:64ch;font-size:14px;line-height:1.72;color:var(--mute)}
+.r-sub b{color:#EDE3C8;font-weight:700}
+.r-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.r-pills li{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;font-size:11px;color:#D8D4C8;background:rgba(255,255,255,.018)}
+.r-pills i{width:4px;height:4px;border-radius:50%;background:var(--gold);flex:none}
+
+/* hero visual */
+.r-hero-visual{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0;box-shadow:0 30px 60px -36px rgba(0,0,0,.8)}
+.r-mini-review{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.r-mini-stars{font-size:11px;letter-spacing:1.5px;color:var(--gold)}
+.r-mini-stars small{font-family:var(--mono);font-size:9px;letter-spacing:.07em;color:var(--dim);margin-left:6px}
+.r-mini-review p{margin-top:5px;font-size:13.5px;line-height:1.5;color:#ECE9DF;font-weight:600;letter-spacing:-.02em}
+.r-mini-source{margin-top:5px;font-size:10px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+.r-mini-arrow{display:flex;align-items:center;justify-content:center;gap:8px;height:30px;color:var(--gold);font-size:10.5px;font-weight:800;letter-spacing:.03em}
+.r-mini-arrow::before,.r-mini-arrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(242,196,90,.45))}
+.r-mini-arrow::after{background:linear-gradient(90deg,rgba(242,196,90,.45),transparent)}
+.r-mini-replies{display:grid;gap:6px}
+.r-mini-row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);min-width:0}
+.r-mini-row b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;font-size:11px;font-weight:800;flex:none}
+.r-mini-row span{font-size:11.5px;color:#D9D6CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:500}
+.r-mini-row.is-a{border-color:rgba(255,147,132,.25)}
+.r-mini-row.is-a b{background:var(--rose-soft);color:#FFB3A7}
+.r-mini-row.is-b{border-color:rgba(242,196,90,.25)}
+.r-mini-row.is-b b{background:var(--gold-soft);color:#F4D685}
+.r-mini-row.is-c{border-color:rgba(138,185,255,.25)}
+.r-mini-row.is-c b{background:var(--sky-soft);color:#B5D3FF}
+.r-mini-badge{position:absolute;right:14px;top:-11px;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#1B170C;border:1px solid rgba(242,196,90,.45);color:var(--gold);font-family:var(--mono);font-size:9px;letter-spacing:.06em;font-weight:600}
+
+/* ---------- studio ---------- */
+.r-studio{padding-top:22px}
+.r-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.r-editor-col{display:grid;gap:13px;min-width:0}
+.r-card{background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:19px;padding:17px 18px 18px;min-width:0}
+.r-card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.r-card-head h2{font-size:15px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#F4F1E9}
+.r-card-head h2 span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;color:var(--gold);border:1px solid rgba(242,196,90,.38);padding:2px 6px;border-radius:5px;font-weight:600}
+.r-card-head p{font-size:10.5px;color:var(--dim);margin-left:auto;text-align:right;line-height:1.45}
+
+/* fields */
+.r-label{font-size:11.5px;font-weight:700;color:#DAD7CD;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.r-label small{font-weight:500;font-size:10px;color:var(--dim)}
+.r-field{display:grid;gap:5px;min-width:0}
+.r-in{width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:11px;background:rgba(255,255,255,.035);color:#F5F2E9;font-size:13.5px;letter-spacing:-.01em;transition:border-color .18s,background .18s}
+.r-in::placeholder{color:#666871}
+.r-in:hover{border-color:rgba(255,255,255,.28)}
+.r-in:focus{outline:none;border-color:var(--gold);background:rgba(242,196,90,.055)}
+.r-two{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:10px}
+
+/* industry grid */
+.r-industry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.r-ind{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:92px;padding:10px 9px 9px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.022);text-align:left;transition:border-color .18s,background .18s,transform .12s;min-width:0}
+.r-ind:hover{border-color:var(--line-2);background:rgba(255,255,255,.038)}
+.r-ind:active{transform:translateY(1px)}
+.r-ind-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.055);font-size:16px;line-height:1;flex:none}
+.r-ind b{font-size:11.5px;font-weight:800;line-height:1.25;letter-spacing:-.03em;color:#E5E1D7}
+.r-ind small{font-size:9.5px;line-height:1.35;color:var(--dim);letter-spacing:-.01em}
+.r-ind.is-on{border-color:var(--gold);background:linear-gradient(180deg,rgba(242,196,90,.15),rgba(242,196,90,.045));box-shadow:0 0 0 1px rgba(242,196,90,.16)}
+.r-ind.is-on .r-ind-icon{background:rgba(242,196,90,.18)}
+.r-ind.is-on b{color:#FFF8E5}
+.r-ind.is-on::after{content:"✓";position:absolute;right:8px;top:7px;font-size:10px;font-weight:800;color:var(--gold)}
+.r-gap{margin-top:11px}
+
+/* point chips */
+.r-pointchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.r-pointchip{display:inline-flex;align-items:center;min-height:27px;padding:0 9px;border:1px dashed rgba(255,255,255,.19);border-radius:999px;font-size:10.5px;font-weight:600;color:#A9A7A0;background:rgba(255,255,255,.012);transition:border-color .15s,color .15s,background .15s;text-align:left;letter-spacing:-.02em}
+.r-pointchip:hover{border-color:var(--line-2);color:#DCD9D0}
+.r-pointchip.is-on{border-style:solid;border-color:rgba(242,196,90,.50);color:#F5D889;background:rgba(242,196,90,.10)}
+
+/* tone */
+.r-tone{margin-top:12px}
+.r-tone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:6px}
+.r-tone-btn{position:relative;display:flex;flex-direction:column;gap:2px;align-items:flex-start;justify-content:center;min-height:58px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.022);text-align:left;transition:border-color .18s,background .18s;min-width:0}
+.r-tone-btn b{font-size:11.5px;font-weight:800;letter-spacing:-.03em;color:#DDD9CF;line-height:1.25;word-break:keep-all}
+.r-tone-btn small{font-size:9.5px;color:var(--dim);line-height:1.3}
+.r-tone-btn:hover{border-color:var(--line-2)}
+.r-tone-btn.is-on{border-color:rgba(242,196,90,.75);background:linear-gradient(180deg,rgba(242,196,90,.13),rgba(242,196,90,.035))}
+.r-tone-btn.is-on b{color:#FFF7E2}
+.r-tone-btn.is-on::after{content:"✓";position:absolute;right:8px;top:6px;font-size:9px;font-weight:800;color:var(--gold)}
+
+/* presets */
+.r-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:11px}
+.r-preset{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 11px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.022);text-align:left;transition:border-color .18s,background .18s,transform .12s;min-width:0}
+.r-preset:hover{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.r-preset:active{transform:translateY(1px)}
+.r-preset-stars{font-size:10px;letter-spacing:1.2px;color:var(--gold);line-height:1.1}
+.r-preset b{font-size:12px;font-weight:800;letter-spacing:-.025em;color:#E8E4DA;display:flex;align-items:center;gap:5px}
+.r-preset b em{font-style:normal;font-family:var(--mono);font-size:8.5px;font-weight:600;color:var(--dim);letter-spacing:.04em}
+.r-preset small{font-size:10.5px;color:var(--mute);line-height:1.42;letter-spacing:-.015em;display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-preset.is-on{border-color:var(--gold);background:linear-gradient(180deg,rgba(242,196,90,.13),rgba(242,196,90,.035));box-shadow:0 0 0 1px rgba(242,196,90,.12)}
+.r-preset.is-on b{color:#FFF8E6}
+.r-preset.is-on small{color:#D8CBAA}
+
+/* review box */
+.r-reviewbox{border:1px solid var(--line-2);border-radius:14px;background:rgba(255,255,255,.028);overflow:hidden;transition:border-color .18s}
+.r-reviewbox:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,196,90,.09)}
+.r-reviewtop{display:flex;align-items:center;gap:8px;padding:8px 10px 7px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.r-reviewtop label{font-size:11.5px;font-weight:700;color:#DAD7CD}
+.r-reviewtools{display:flex;align-items:center;gap:6px;margin-left:auto;min-width:0}
+.r-select{appearance:none;-webkit-appearance:none;height:29px;max-width:132px;padding:0 24px 0 9px;border:1px solid var(--line-2);border-radius:8px;background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F2C45A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center;color:#EFE8D4;font-size:10.5px;font-weight:700;letter-spacing:-.02em;cursor:pointer}
+.r-select:focus{outline:none;border-color:var(--gold)}
+.r-clear{display:inline-flex;align-items:center;justify-content:center;height:29px;padding:0 9px;border:1px solid var(--line);border-radius:8px;font-size:10px;font-weight:600;color:var(--mute);background:transparent}
+.r-clear:hover{color:#fff;border-color:var(--line-2)}
+.r-textarea{display:block;width:100%;min-height:112px;padding:12px 13px;border:0;background:transparent;color:#F4F1E8;font-size:14.5px;line-height:1.68;letter-spacing:-.018em;resize:vertical}
+.r-textarea::placeholder{color:#696B74;font-size:13px}
+.r-textarea:focus{outline:none}
+.r-reviewfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px 8px;border-top:1px solid var(--line);font-size:9.5px;color:var(--dim);line-height:1.4}
+.r-reviewfoot span:first-child{min-width:0}
+.r-reviewfoot span:last-child{font-family:var(--mono);color:var(--mute);white-space:nowrap;flex:none}
+
+/* generate bar */
+.r-genbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(150deg,rgba(242,196,90,.11),rgba(255,255,255,.022));border:1px solid rgba(242,196,90,.28);border-radius:17px;padding:12px 13px 12px 16px}
+.r-genmeta{display:grid;gap:2px;min-width:0}
+.r-genmeta b{font-size:12px;font-weight:800;color:#F0E5C8;letter-spacing:-.02em}
+.r-genmeta b span{color:var(--gold)}
+.r-genmeta small{font-size:9.5px;color:var(--dim);line-height:1.4}
+.r-genbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 17px;border-radius:12px;background:linear-gradient(180deg,#F6D16F,#E9B949);color:#1A1405;font-size:13.5px;font-weight:800;letter-spacing:-.025em;box-shadow:0 10px 24px -14px rgba(242,196,90,.65),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s,filter .15s,box-shadow .15s;white-space:nowrap}
+.r-genbtn:hover{filter:brightness(1.05)}
+.r-genbtn:active{transform:translateY(1px);box-shadow:0 4px 12px -10px rgba(242,196,90,.65)}
+.r-genbtn small{font-size:9.5px;font-weight:700;opacity:.68;letter-spacing:-.01em}
+.r-genbtn.is-out{background:linear-gradient(180deg,#78736A,#5E5A52);color:#F2EFE7;box-shadow:none}
+.r-genbtn.is-out small{opacity:.76}
+.r-genbtn.is-busy{pointer-events:none;filter:saturate(.7) brightness(.95)}
+
+/* ---------- results ---------- */
+.r-result-col{display:grid;gap:10px;min-width:0}
+.r-res-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 2px}
+.r-res-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--gold);font-weight:600}
+.r-res-head h2{margin-top:3px;font-size:22px;line-height:1.2;letter-spacing:-.04em;font-weight:800;color:#FAF8F2}
+.r-res-head h2 span{color:var(--gold)}
+.r-res-mode{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 10px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.025);font-size:10.5px;font-weight:700;color:#CFCCC2;white-space:nowrap}
+.r-res-mode::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.r-res-mode.is-done{border-color:rgba(122,215,168,.42);background:rgba(122,215,168,.08);color:#BDEBCF}
+.r-res-mode.is-done::before{background:var(--mint)}
+.r-res-mode.is-stale{border-color:rgba(255,147,132,.42);background:rgba(255,147,132,.08);color:#FFB8AD}
+.r-res-mode.is-stale::before{background:var(--rose)}
+.r-context{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:10.5px;color:var(--mute);padding:0 2px}
+.r-context b{font-weight:700;color:#D7D4CA}
+.r-context i{width:3px;height:3px;border-radius:50%;background:#5B5B64;font-style:normal}
+.r-focus{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);font-size:11px;color:#C8C5BC;line-height:1.4}
+.r-focus span{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(242,196,90,.35);border-radius:5px;padding:2px 6px;font-weight:600;flex:none}
+.r-focus b{color:#F1EAD7;font-weight:700}
+.r-stale{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(255,147,132,.35);border-radius:10px;background:rgba(255,147,132,.07);font-size:10.5px;font-weight:600;color:#FFB8AD;line-height:1.45}
+.r-stale::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:rgba(255,147,132,.2);font-size:9px;font-weight:800;flex:none}
+.r-replies{display:grid;gap:10px}
+.r-reply{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.013));padding:14px 15px 13px;min-width:0;transition:border-color .2s,transform .2s}
+.r-reply::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
+.r-reply-a{--accent:var(--rose);--accent-soft:var(--rose-soft);--accent-text:#FFB6AB}
+.r-reply-b{--accent:var(--gold);--accent-soft:var(--gold-soft);--accent-text:#F5D98D}
+.r-reply-c{--accent:var(--sky);--accent-soft:var(--sky-soft);--accent-text:#B9D5FF}
+.r-reply-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.r-reply-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.r-reply-tag{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent-text);font-size:10.5px;font-weight:800;letter-spacing:.01em;flex:none}
+.r-reply-tag b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:16px;line-height:1;margin-right:1px;transform:translateY(-.5px)}
+.r-reply-title h3{font-size:12.5px;font-weight:800;letter-spacing:-.025em;color:#F0ECE2}
+.r-char{font-family:var(--mono);font-size:9.5px;color:var(--dim);white-space:nowrap;flex:none}
+.r-reply-desc{margin-top:4px;font-size:10px;color:var(--dim);line-height:1.45}
+.r-reply-body{margin:9px 0 11px;padding:12px 13px;border-radius:11px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.055);font-size:13.5px;line-height:1.72;color:#F2EFE7;letter-spacing:-.015em;white-space:pre-wrap;word-break:break-word;min-height:74px}
+.r-reply-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.r-reply-use{font-size:10px;color:#8E8C95;line-height:1.4;min-width:0}
+.r-reply-use b{color:#C9C5B9;font-weight:700}
+.r-copy{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 13px;border-radius:9px;background:var(--gold);color:#1A1405;font-size:11.5px;font-weight:800;letter-spacing:-.01em;transition:filter .15s,background .15s,transform .12s;white-space:nowrap;flex:none}
+.r-copy:hover{filter:brightness(1.06)}
+.r-copy:active{transform:translateY(1px)}
+.r-copy.is-done{background:var(--mint);color:#0D2A1C}
+.r-reply-warn{display:flex;gap:6px;margin-top:8px;padding:7px 9px;border:1px dashed rgba(255,147,132,.35);border-radius:9px;font-size:9.5px;line-height:1.45;color:#FFB8AD;background:rgba(255,147,132,.055)}
+.r-reply-warn::before{content:"⚠";flex:none}
+
+/* caution */
+.r-caution{border:1px solid rgba(255,147,132,.22);border-radius:16px;background:linear-gradient(180deg,rgba(255,147,132,.065),rgba(255,255,255,.015));padding:14px 15px 14px}
+.r-caution-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.r-caution-head > span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:rgba(255,147,132,.13);font-size:14px;flex:none}
+.r-caution-head h2{font-size:13px;font-weight:800;letter-spacing:-.025em;color:#FFE6E0}
+.r-caution-head p{font-size:9.5px;color:#A9928D;margin-top:1px;line-height:1.3}
+.r-checks{display:grid;gap:8px}
+.r-checks li{display:flex;gap:9px;align-items:flex-start;min-width:0}
+.r-checks li > span{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,147,132,.32);background:rgba(255,147,132,.09);color:#FFC1B7;font-family:var(--mono);font-size:8.5px;font-weight:700;flex:none;margin-top:1px}
+.r-checks b{display:block;font-size:10.5px;font-weight:700;color:#EEE7DE;line-height:1.45}
+.r-checks p{margin-top:1px;font-size:9.5px;line-height:1.52;color:#A7A19E;letter-spacing:-.005em}
+
+/* ---------- pricing ---------- */
+.r-plans{padding-top:36px}
+.r-plans-head{max-width:760px}
+.r-plans-head .r-eyebrow{display:inline-flex}
+.r-plans-head h2{margin-top:10px;font-size:clamp(24px,3vw,36px);line-height:1.22;letter-spacing:-.045em;font-weight:800;color:#FAF8F2}
+.r-plans-head h2 em{font-style:normal;color:var(--gold)}
+.r-plans-head > p{margin-top:10px;font-size:13px;line-height:1.7;color:var(--mute);max-width:70ch}
+.r-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.r-plan{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.036),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:20px;padding:19px 19px 17px;min-width:0}
+.r-plan-main{border-color:rgba(242,196,90,.32);background:linear-gradient(180deg,rgba(242,196,90,.075),rgba(255,255,255,.014) 55%)}
+.r-plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.r-plan-tag{display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#D9D5CB;font-size:10px;font-weight:700;letter-spacing:-.01em}
+.r-plan-main .r-plan-tag{background:var(--gold);color:#1C1605}
+.r-plan-soon{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:999px;border:1px dashed rgba(255,255,255,.28);color:#A9A7A0;font-size:9px;font-weight:600}
+.r-plan h3{margin-top:13px;font-size:17px;line-height:1.32;letter-spacing:-.035em;font-weight:800;color:#F7F4EC}
+.r-plan-price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:9px}
+.r-plan-price b{font-size:28px;line-height:1;letter-spacing:-.045em;font-weight:800;color:#FFF5D9}
+.r-plan:not(.r-plan-main) .r-plan-price b{color:#F7F4EC}
+.r-plan-price span{font-size:10.5px;color:var(--dim);line-height:1.4}
+.r-plan-list{display:grid;gap:7px;margin:15px 0 17px;flex:1}
+.r-plan-list li{position:relative;padding-left:18px;font-size:12px;line-height:1.55;color:#C4C1B9;letter-spacing:-.012em}
+.r-plan-list li::before{content:"✓";position:absolute;left:0;top:0;font-size:11px;font-weight:800;color:var(--gold)}
+.r-plan-list b{color:#EFE9D8;font-weight:700}
+.r-plan-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:11px;font-size:12.5px;font-weight:800;letter-spacing:-.02em;transition:filter .15s,background .15s,border-color .15s;text-align:center}
+.r-plan-btn-gold{background:var(--gold);color:#1A1405}
+.r-plan-btn-gold:hover{filter:brightness(1.06)}
+.r-plan-btn-line{border:1px solid var(--line-2);color:#EFE8D6;background:rgba(255,255,255,.02)}
+.r-plan-btn-line:hover{border-color:var(--gold);color:#FFF5D9;background:rgba(242,196,90,.07)}
+.r-plan-note{margin-top:9px;font-size:9.5px;line-height:1.55;color:var(--dim)}
+
+/* ---------- footer ---------- */
+.r-foot{margin-top:34px;border-top:1px solid var(--line);padding:17px 0 30px;font-size:11px;line-height:1.65;color:var(--dim)}
+.r-foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.r-foot a{color:#C1BDB2;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.r-foot a:hover{color:#fff}
+.r-foot-note{max-width:88ch;margin-top:7px;line-height:1.68}
+.r-reset{display:inline-flex;align-items:center;margin-top:8px;padding:0;border:0;background:none;color:#8F8C85;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.r-reset:hover{color:#E9E2CE}
+
+/* ---------- mobile bar ---------- */
+.r-mobilebar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:65;background:rgba(10,10,14,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:10px}
+.r-mobilebar div{display:grid;gap:1px;min-width:0}
+.r-mobilebar b{font-size:11px;font-weight:800;color:#EEE4C9}
+.r-mobilebar b span{color:var(--gold)}
+.r-mobilebar small{font-size:9px;color:var(--dim)}
+.r-mb-main{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border-radius:11px;background:linear-gradient(180deg,#F6D16F,#E9B949);color:#1A1405;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;flex:none}
+.r-mb-main.is-out{background:#6E6A62;color:#F2EFE7}
+
+/* ---------- toast / modal ---------- */
+.r-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:160;background:#F5F1E7;color:#1A1710;font-size:12.5px;font-weight:700;padding:11px 17px;border-radius:999px;box-shadow:0 18px 40px -14px rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 24px);text-align:center;line-height:1.4}
+.r-toast.is-on{opacity:1;transform:translate(-50%,0)}
+.r-modal{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;padding:18px}
+.r-modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.r-modal-card{position:relative;width:100%;max-width:430px;max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(180deg,#1A1820,#111116);border:1px solid rgba(242,196,90,.30);border-radius:20px;padding:23px 21px 20px;box-shadow:0 30px 80px -25px rgba(0,0,0,.9)}
+.r-modal-close{position:absolute;right:13px;top:12px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);color:#BFBCC2;font-size:20px;line-height:1}
+.r-modal-close:hover{color:#fff;border-color:var(--line-2)}
+.r-modal-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.11em;color:var(--gold);font-weight:600}
+.r-modal-card h2{margin-top:7px;font-size:22px;line-height:1.25;letter-spacing:-.04em;font-weight:800;color:#FAF7EE}
+.r-modal-card > p{margin-top:9px;font-size:12px;line-height:1.65;color:var(--mute)}
+.r-modal-plan{margin-top:13px;padding:12px 13px;border:1px solid rgba(242,196,90,.27);border-radius:12px;background:rgba(242,196,90,.07);display:grid;gap:3px}
+.r-modal-plan b{font-size:12.5px;color:#F8E8BC;font-weight:800}
+.r-modal-plan span{font-size:10.5px;color:#B8AE94;line-height:1.45}
+.r-modal-note{font-size:10px!important;color:var(--dim)!important;margin-top:8px!important}
+.r-modal-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.r-modal-acts .r-plan-btn{min-height:44px}
+.r-no-scroll{overflow:hidden}
+
+/* ---------- animations ---------- */
+@keyframes r-pop{0%{opacity:.45;transform:translateY(5px)}100%{opacity:1;transform:none}}
+.r-result-col.is-fresh .r-reply{animation:r-pop .26s ease both}
+.r-result-col.is-fresh .r-reply:nth-child(2){animation-delay:.04s}
+.r-result-col.is-fresh .r-reply:nth-child(3){animation-delay:.08s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .r-hero-in{grid-template-columns:minmax(0,1fr) minmax(310px,.82fr);gap:24px}
+  .r-grid{grid-template-columns:1fr}
+  .r-result-col{margin-top:2px}
+  .r-editor-col{max-width:none}
+}
+@media (max-width:860px){
+  .r-hero-in{grid-template-columns:1fr}
+  .r-hero-visual{display:none}
+  .r-hero{padding:22px 0 17px}
+  .r-hero h1{font-size:clamp(31px,7.4vw,44px)}
+}
+@media (max-width:720px){
+  .r-nav{display:none}
+  .r-head-in{height:54px}
+  .r-ribbon-in{justify-content:flex-start;gap:7px;padding-block:6px;font-size:11px}
+  .r-ribbon-txt{flex:1;min-width:0}
+  .r-ribbon-link{font-size:10.5px}
+  .r-hide-sm{display:none}
+  .r-industry{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r-ind{min-height:76px;flex-direction:row;align-items:center;padding:9px 10px;gap:8px}
+  .r-ind b{font-size:12px}
+  .r-ind small{display:none}
+  .r-ind-icon{width:30px;height:30px}
+  .r-two{grid-template-columns:1fr}
+  .r-tone-grid{grid-template-columns:1fr}
+  .r-tone-btn{min-height:50px;padding:9px 12px}
+  .r-tone-btn small{font-size:10px}
+  .r-tone-btn.is-on::after{top:50%;transform:translateY(-50%)}
+  .r-plan-grid{grid-template-columns:1fr}
+  .r-mobilebar{display:flex}
+  body{padding-bottom:62px}
+  .r-toast{bottom:78px}
+  .r-res-head h2{font-size:20px}
+  .r-reply-body{font-size:14px}
+  .r-genbar{align-items:stretch}
+  .r-genbtn{width:100%}
+  .r-card{padding:15px 14px 15px;border-radius:17px}
+  .r-card-head p{margin-left:0;text-align:left;flex-basis:100%}
+  .r-pills li{font-size:10.5px}
+  .r-foot{padding-bottom:26px}
+}
+@media (max-width:430px){
+  .r-wrap{padding-inline:14px}
+  .r-ribbon-in{padding-inline:14px}
+  .r-hero h1{font-size:31px;letter-spacing:-.05em}
+  .r-sub{font-size:13px}
+  .r-presets{gap:6px}
+  .r-preset{padding:8px 9px 9px}
+  .r-preset small{font-size:9.5px}
+  .r-reply{padding:13px 12px 12px 13px}
+  .r-reply-body{font-size:13.5px;padding:11px 12px}
+  .r-reply-use{font-size:9.5px}
+  .r-reviewtop label{display:none}
+  .r-reviewtools{margin-left:0;width:100%;justify-content:space-between}
+  .r-select{max-width:none;flex:1}
+  .r-clear{flex:none}
+  .r-modal-card{padding:21px 17px 17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="r-skip" href="#studio">답글 만들기로 건너뛰기</a>
+
+<!-- 상단 리본 -->
+<div class="r-ribbon" role="note" aria-label="무료 체험 및 요금 안내">
+  <div class="r-ribbon-in">
+    <span class="r-ribbon-tag">오늘 무료 <b id="ribbonRemain">3</b>건</span>
+    <span class="r-ribbon-txt"><b>가입 없이 3초 만에 A·B·C 답글 3종</b><span class="r-hide-sm"> · 정식 플랜 월 19,000원 (결제 미연결 MVP)</span></span>
+    <a class="r-ribbon-link" href="#plans">요금 보기 ↓</a>
+  </div>
+</div>
+
+<!-- 헤더 -->
+<header class="r-head">
+  <div class="r-wrap r-head-in">
+    <a class="r-brand" href="../index.html" aria-label="비주얼랩24 홈으로">
+      <b>비주얼랩24 <i>리뷰세이프</i></b>
+      <span>REVIEW REPLY STUDIO</span>
+    </a>
+    <nav class="r-nav" aria-label="페이지 바로가기">
+      <a href="#studio">답글 만들기</a>
+      <a href="#tips">악성리뷰 대응</a>
+      <a href="#plans">요금</a>
+      <a href="#studio" class="r-nav-cta">무료로 만들기</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 히어로 -->
+<section class="r-hero">
+  <div class="r-wrap r-hero-in">
+    <div>
+      <p class="r-eyebrow">NAVER · BAEMIN REVIEW REPLY</p>
+      <h1>리뷰 답글, <em>3초</em> 만에<br>사장님 말투로 끝.</h1>
+      <p class="r-sub">네이버·배민 리뷰 하나에 30분씩 쓰지 마세요. 업종과 가게 포인트만 정해두면 칭찬부터 악성·허위 리뷰까지 <b>A·B·C 세 가지 답글</b>을 동시에 뽑아 드립니다.</p>
+      <ul class="r-pills" aria-label="주요 특징">
+        <li><i aria-hidden="true"></i>서버 없이 브라우저에서 바로</li>
+        <li><i aria-hidden="true"></i>업종 4종 × 말투 3종</li>
+        <li><i aria-hidden="true"></i>악성 리뷰 방어 체크리스트</li>
+        <li><i aria-hidden="true"></i>복사해서 바로 등록</li>
+      </ul>
+    </div>
+
+    <div class="r-hero-visual" aria-hidden="true">
+      <span class="r-mini-badge">3 SEC REPLY</span>
+      <div class="r-mini-review">
+        <div class="r-mini-stars">★★★☆☆ <small>배민 리뷰 예시</small></div>
+        <p>“맛은 있는데 배달이 15분 늦었어요”</p>
+        <div class="r-mini-source"><span>리뷰 원문</span><span>★3 · 아쉬움 리뷰</span></div>
+      </div>
+      <div class="r-mini-arrow">3초 뒤, 세 가지 답글</div>
+      <div class="r-mini-replies">
+        <div class="r-mini-row is-a"><b>A</b><span>공감 · 부드러운 방어형</span></div>
+        <div class="r-mini-row is-b"><b>B</b><span>단골 유도 · 장점 녹이기형</span></div>
+        <div class="r-mini-row is-c"><b>C</b><span>짧고 단호한 사실 정정형</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="r-wrap">
+  <!-- 스튜디오 -->
+  <section class="r-studio" id="studio" aria-label="리뷰 답글 만들기">
+    <div class="r-grid">
+
+      <!-- 편집 영역 -->
+      <div class="r-editor-col">
+
+        <!-- STEP 1 -->
+        <section class="r-card" aria-labelledby="step1Title">
+          <div class="r-card-head">
+            <h2 id="step1Title"><span>STEP 1</span> 업종 &amp; 가게 세팅</h2>
+            <p>한 번만 정해두면 모든 답글에 반영돼요</p>
+          </div>
+
+          <div class="r-industry" id="industryGrid" role="group" aria-label="업종 선택">
+            <button type="button" class="r-ind is-on" data-industry="food" aria-pressed="true">
+              <span class="r-ind-icon" aria-hidden="true">🍽️</span>
+              <b>음식점·카페</b>
+              <small>배민·네이버 주문 후기</small>
+            </button>
+            <button type="button" class="r-ind" data-industry="clinic" aria-pressed="false">
+              <span class="r-ind-icon" aria-hidden="true">🏥</span>
+              <b>병원·치과·한의원</b>
+              <small>예약·진료 후기</small>
+            </button>
+            <button type="button" class="r-ind" data-industry="beauty" aria-pressed="false">
+              <span class="r-ind-icon" aria-hidden="true">💇</span>
+              <b>미용실·네일</b>
+              <small>시술·방문 후기</small>
+            </button>
+            <button type="button" class="r-ind" data-industry="service" aria-pressed="false">
+              <span class="r-ind-icon" aria-hidden="true">🛠️</span>
+              <b>인테리어·생활서비스</b>
+              <small>방문 견적·시공 후기</small>
+            </button>
+          </div>
+
+          <div class="r-two r-gap">
+            <div class="r-field">
+              <label class="r-label" for="storeName">가게 이름 <small>답글 서명에 들어가요</small></label>
+              <input id="storeName" class="r-in" type="text" maxlength="24" value="마곡 온기식당" placeholder="예: 마곡 온기식당" autocomplete="organization">
+            </div>
+            <div class="r-field">
+              <label class="r-label" for="pointsInput">자주 강조할 포인트 <small>쉼표로 구분 · 최대 3개</small></label>
+              <input id="pointsInput" class="r-in" type="text" maxlength="90" value="당일 재료 소진 시 마감, 주차 2시간 무료" placeholder="예: 1:1 원장님 직접 상담, 주차 2시간 무료" autocomplete="off">
+            </div>
+          </div>
+          <div class="r-pointchips" id="pointChips" role="group" aria-label="자주 강조할 포인트 빠른 선택"></div>
+
+          <div class="r-tone">
+            <span class="r-label" id="toneLabel">사장님 말투</span>
+            <div class="r-tone-grid" id="toneTabs" role="group" aria-labelledby="toneLabel">
+              <button type="button" class="r-tone-btn is-on" data-tone="warm" aria-pressed="true">
+                <b>따뜻한 동네 사장님</b>
+                <small>다정하고 편안하게</small>
+              </button>
+              <button type="button" class="r-tone-btn" data-tone="formal" aria-pressed="false">
+                <b>정중한 병원·전문직</b>
+                <small>차분하고 격식 있게</small>
+              </button>
+              <button type="button" class="r-tone-btn" data-tone="clean" aria-pressed="false">
+                <b>담백·깔끔형</b>
+                <small>짧고 군더더기 없이</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="r-card" aria-labelledby="step2Title">
+          <div class="r-card-head">
+            <h2 id="step2Title"><span>STEP 2</span> 리뷰 붙여넣기</h2>
+            <p>유형을 누르면 예시가 채워져요 · 직접 써도 돼요</p>
+          </div>
+
+          <div class="r-presets" id="presetGrid" role="group" aria-label="리뷰 유형별 예시">
+            <button type="button" class="r-preset is-on" data-scenario="praise" data-star="5" aria-pressed="true">
+              <span class="r-preset-stars" aria-hidden="true">★★★★★</span>
+              <b>칭찬 리뷰 <em>5점</em></b>
+              <small>“음식이 진짜 맛있고 양도 많아요!”</small>
+            </button>
+            <button type="button" class="r-preset" data-scenario="disappoint" data-star="3" aria-pressed="false">
+              <span class="r-preset-stars" aria-hidden="true">★★★☆☆</span>
+              <b>아쉬움 리뷰 <em>3점</em></b>
+              <small>“맛은 있는데 배달이 15분 늦었어요”</small>
+            </button>
+            <button type="button" class="r-preset" data-scenario="hostile" data-star="1" aria-pressed="false">
+              <span class="r-preset-stars" aria-hidden="true">★☆☆☆☆</span>
+              <b>악성·감정 리뷰 <em>1~2점</em></b>
+              <small>“다신 안 시킴 최악, 직원 불친절”</small>
+            </button>
+            <button type="button" class="r-preset" data-scenario="defend" data-star="1" aria-pressed="false">
+              <span class="r-preset-stars" aria-hidden="true">★☆☆☆☆</span>
+              <b>오해·허위 방어 <em>1점</em></b>
+              <small>“머리카락 나왔는데 환불도 안 해줌”</small>
+            </button>
+          </div>
+
+          <div class="r-reviewbox">
+            <div class="r-reviewtop">
+              <label for="reviewText">리뷰 원문</label>
+              <div class="r-reviewtools">
+                <label class="r-sr" for="scenarioSelect">리뷰 유형</label>
+                <select id="scenarioSelect" class="r-select">
+                  <option value="praise">★5 칭찬 리뷰</option>
+                  <option value="disappoint">★3 아쉬움 리뷰</option>
+                  <option value="hostile">★1~2 악성·감정 리뷰</option>
+                  <option value="defend">★1 오해·허위 방어</option>
+                </select>
+                <button type="button" class="r-clear" id="clearReview">지우기</button>
+              </div>
+            </div>
+            <label class="r-sr" for="reviewText">리뷰 원문 입력</label>
+            <textarea id="reviewText" class="r-textarea" rows="4" maxlength="500" placeholder="고객 리뷰를 그대로 붙여넣어 주세요. 예: 음식이 진짜 맛있고 양도 많아요!" aria-describedby="reviewHint">음식이 진짜 맛있고 양도 많아요!</textarea>
+            <div class="r-reviewfoot">
+              <span id="reviewHint">리뷰 문장은 저장되지 않고 지금 화면에서만 쓰여요.</span>
+              <span id="reviewLen">0자</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 생성 버튼 -->
+        <div class="r-genbar">
+          <div class="r-genmeta">
+            <b>오늘 무료 체험 <span id="remainNum">3</span>건 남음</b>
+            <small>하루 3건 · 이 브라우저에만 기록 · 서버 전송 없음</small>
+          </div>
+          <button type="button" class="r-genbtn" id="generateBtn">
+            <span aria-hidden="true">✦</span> 3초 만에 3가지 답글 만들기 <small>무료 1건 사용</small>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 결과 영역 -->
+      <aside class="r-result-col" id="resultCol" aria-label="생성된 맞춤 답글 3종">
+        <div class="r-res-head">
+          <div>
+            <p class="r-res-eyebrow">RESULT</p>
+            <h2>사장님 말투로 뽑은 <span>답글 3종</span></h2>
+          </div>
+          <span class="r-res-mode" id="resultMode">예시 미리보기</span>
+        </div>
+
+        <div class="r-context" id="contextLine" aria-live="polite"></div>
+        <div class="r-focus"><span>리뷰 핵심</span><b id="focusText">—</b></div>
+        <div class="r-stale" id="staleNote" hidden>입력이 바뀌었어요. <b>3가지 답글 만들기</b>를 누르면 최신 내용으로 다시 만들어 드려요.</div>
+
+        <div class="r-replies" id="replies">
+
+          <article class="r-reply r-reply-a" data-reply="a" aria-labelledby="titleA">
+            <div class="r-reply-head">
+              <div class="r-reply-title">
+                <span class="r-reply-tag"><b>A</b>안</span>
+                <h3 id="titleA">공감 · 부드러운 방어형</h3>
+              </div>
+              <span class="r-char" id="charA">0자</span>
+            </div>
+            <p class="r-reply-desc">예비 손님이 봤을 때 “사장님 대응 진짜 깔끔하네”라는 인상을 주는 톤</p>
+            <p class="r-reply-body" id="replyA"></p>
+            <div class="r-reply-foot">
+              <span class="r-reply-use" id="useA">추천: <b>아쉬움·감정 리뷰</b></span>
+              <button type="button" class="r-copy" data-copy="a">답글 복사</button>
+            </div>
+          </article>
+
+          <article class="r-reply r-reply-b" data-reply="b" aria-labelledby="titleB">
+            <div class="r-reply-head">
+              <div class="r-reply-title">
+                <span class="r-reply-tag"><b>B</b>안</span>
+                <h3 id="titleB">단골 유도 · 장점 녹이기형</h3>
+              </div>
+              <span class="r-char" id="charB">0자</span>
+            </div>
+            <p class="r-reply-desc">우리 가게의 핵심 포인트와 재방문 안내를 자연스럽게 녹인 톤</p>
+            <p class="r-reply-body" id="replyB"></p>
+            <div class="r-reply-foot">
+              <span class="r-reply-use" id="useB">추천: <b>칭찬·아쉬움 리뷰</b></span>
+              <button type="button" class="r-copy" data-copy="b">답글 복사</button>
+            </div>
+          </article>
+
+          <article class="r-reply r-reply-c" data-reply="c" aria-labelledby="titleC">
+            <div class="r-reply-head">
+              <div class="r-reply-title">
+                <span class="r-reply-tag"><b>C</b>안</span>
+                <h3 id="titleC">짧고 단호한 사실 정정형</h3>
+              </div>
+              <span class="r-char" id="charC">0자</span>
+            </div>
+            <p class="r-reply-desc">악성·허위 리뷰에 감정 싸움 없이 팩트만 차분히 짚어 오해를 막는 톤</p>
+            <p class="r-reply-body" id="replyC"></p>
+            <div class="r-reply-foot">
+              <span class="r-reply-use" id="useC">추천: <b>악성·허위 리뷰</b></span>
+              <button type="button" class="r-copy" data-copy="c">답글 복사</button>
+            </div>
+            <p class="r-reply-warn" id="defendWarn" hidden>사실 확인 후에만 사용하세요. “확인되지 않았습니다”는 실제로 기록을 확인한 경우에 맞는 문장이에요.</p>
+          </article>
+
+        </div>
+
+        <!-- 주의 팁 -->
+        <section class="r-caution" id="tips" aria-labelledby="tipsTitle">
+          <div class="r-caution-head">
+            <span aria-hidden="true">⚠</span>
+            <div>
+              <h2 id="tipsTitle">악성 리뷰 응대 주의팁</h2>
+              <p>답글을 붙여넣기 전, 3초만 확인하세요</p>
+            </div>
+          </div>
+          <ul class="r-checks">
+            <li>
+              <span aria-hidden="true">1</span>
+              <div>
+                <b>감정 대응·맞고소는 금지</b>
+                <p>“허위 사실 유포”, “법적 대응” 같은 표현은 오히려 불씨를 키워요. 사실만 차분히 짚어 주세요.</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">2</span>
+              <div>
+                <b>손님 개인정보는 절대 노출하지 않기</b>
+                <p>실명, 연락처, 주문번호, 방문 시간·좌석 등 특정할 수 있는 정보는 답글에 쓰지 마세요.</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">3</span>
+              <div>
+                <b>확인 전에는 단정하지 않기</b>
+                <p>C안은 실제로 기록을 확인한 뒤에만 그대로 등록하고, 사실과 다르면 문장을 꼭 고쳐 주세요.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </aside>
+    </div>
+  </section>
+
+  <!-- 요금 -->
+  <section class="r-plans" id="plans" aria-labelledby="plansTitle">
+    <div class="r-plans-head">
+      <p class="r-eyebrow">PRICING</p>
+      <h2 id="plansTitle">무료 체험은 오늘 3건, 매장에는 <em>월 19,000원</em> 정식 플랜.</h2>
+      <p>지금 이 페이지는 가입·결제 없는 무료 체험(MVP)입니다. 아래 정식 플랜은 리뷰 자동 수집부터 원클릭 등록까지 붙은 유료 플랜으로, 아직 준비 중이며 결제도 연결되어 있지 않습니다.</p>
+    </div>
+    <div class="r-plan-grid">
+
+      <div class="r-plan">
+        <div class="r-plan-top">
+          <span class="r-plan-tag">무료 체험 · 지금 이 페이지</span>
+          <span class="r-plan-soon">0원 · 결제 없음</span>
+        </div>
+        <h3>가입 없이 바로 쓰는 리뷰 답글 스튜디오</h3>
+        <p class="r-plan-price"><b>0원</b><span>하루 3건 · 가입·결제 없이</span></p>
+        <ul class="r-plan-list">
+          <li>업종 4종 × 사장님 말투 3종 <b>맞춤 세팅</b></li>
+          <li>리뷰 유형 예시 4종 + <b>직접 붙여넣기</b></li>
+          <li><b>A·B·C 답글 3종</b> 동시 생성 · 글자수 표시 · 원클릭 복사</li>
+          <li>악성 리뷰 응대 <b>주의팁 체크리스트</b></li>
+          <li>서버 저장 없음 — 입력 내용은 이 브라우저에서만 처리</li>
+        </ul>
+        <a class="r-plan-btn r-plan-btn-gold" href="#studio">위에서 무료로 답글 만들기 ↑</a>
+        <p class="r-plan-note">* 무료 체험 3건은 이 브라우저에만 기록되며 자정에 다시 채워집니다.</p>
+      </div>
+
+      <div class="r-plan r-plan-main">
+        <div class="r-plan-top">
+          <span class="r-plan-tag">정식 플랜 · 준비 중</span>
+          <span class="r-plan-soon">결제 미연결</span>
+        </div>
+        <h3>리뷰 수집부터 답글 등록까지 자동으로</h3>
+        <p class="r-plan-price"><b>월 19,000원</b><span>정식 출시 시 · 지금은 결제되지 않아요</span></p>
+        <ul class="r-plan-list">
+          <li><b>배민·네이버 플레이스 리뷰 자동 수집</b></li>
+          <li>마음에 드는 답글 <b>원클릭 등록</b></li>
+          <li><b>AI 무제한</b> 맞춤 답글 생성</li>
+          <li>매장·계정별 가게 설정 저장</li>
+          <li>새 리뷰·악성 리뷰 알림 (출시 시 제공)</li>
+        </ul>
+        <a class="r-plan-btn r-plan-btn-line" href="../demos/">도입 문의 · 비주얼랩24 웹스튜디오 ↗</a>
+        <p class="r-plan-note">* 자동 수집·원클릭 등록·무제한 AI는 아직 구현 전인 정식 플랜 기능입니다. 현재 페이지에서는 결제나 외부 계정 연동이 일어나지 않습니다.</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="r-foot">
+  <div class="r-wrap r-foot-in">
+    <p>© 2026 비주얼랩24 · <a href="../index.html">홈</a> · <a href="../demos/">데모 허브</a> · <a href="#plans">요금</a></p>
+    <p class="r-foot-note">이 페이지는 서버 없이 브라우저에서만 동작하는 무료 체험 MVP입니다. 입력한 리뷰와 가게 정보는 서버로 전송되거나 저장되지 않습니다. 정식 플랜의 자동 수집·원클릭 등록·AI 무제한은 준비 중이며 결제는 연결되어 있지 않습니다.</p>
+  </div>
+  <div class="r-wrap">
+    <button type="button" class="r-reset" id="resetTrial">MVP 데모 · 체험 횟수 초기화</button>
+  </div>
+</footer>
+
+<!-- 모바일 하단 바 -->
+<div class="r-mobilebar" aria-label="빠른 답글 만들기">
+  <div>
+    <b>오늘 무료 <span id="remainMobile">3</span>건</b>
+    <small>A·B·C 3종 답글 3초 생성</small>
+  </div>
+  <button type="button" class="r-mb-main" id="mbGenerate">3초 답글 만들기</button>
+</div>
+
+<!-- 무료 체험 소진 모달 -->
+<div class="r-modal" id="payModal" hidden>
+  <div class="r-modal-bg" data-close-modal></div>
+  <div class="r-modal-card" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <button type="button" class="r-modal-close" data-close-modal aria-label="닫기">×</button>
+    <span class="r-modal-kicker">FREE TRIAL COMPLETE</span>
+    <h2 id="payTitle">오늘 3건을 모두 사용했어요.</h2>
+    <p>무료 체험은 내일 자정에 다시 3건 충전됩니다. 매장에서 매일 여러 리뷰를 관리하시려면 정식 플랜이 필요해요.</p>
+    <div class="r-modal-plan">
+      <b>정식 플랜 · 월 19,000원</b>
+      <span>배민·네이버 플레이스 자동 수집 · 원클릭 등록 · AI 무제한</span>
+    </div>
+    <p class="r-modal-note">정식 플랜은 아직 준비 중이며 지금은 결제가 연결되어 있지 않습니다. 이 MVP를 다시 테스트해야 한다면 페이지 아래 ‘체험 횟수 초기화’를 눌러 주세요.</p>
+    <div class="r-modal-acts">
+      <button type="button" class="r-plan-btn r-plan-btn-line" data-close-modal>내일 다시 쓰기</button>
+      <a class="r-plan-btn r-plan-btn-gold" href="#plans" data-close-modal>요금 안내 보기 ↓</a>
+    </div>
+  </div>
+</div>
+
+<div class="r-toast" id="toast" role="status" aria-live="polite"></div>
+<div class="r-sr" id="liveStatus" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* =========================================================
+     데이터
+     ========================================================= */
+  var LIMIT = 3;
+  var TRIAL_KEY = 'vl24_review_reply_trial_v1';
+
+  var STAR_BY_SCENARIO = { praise: 5, disappoint: 3, hostile: 1, defend: 1 };
+  var SCENARIO_LABEL = {
+    praise: '칭찬 리뷰',
+    disappoint: '아쉬움 리뷰',
+    hostile: '악성·감정 리뷰',
+    defend: '오해·허위 방어'
+  };
+  var TONE_LABEL = {
+    warm: '따뜻한 동네 사장님',
+    formal: '정중한 병원·전문직',
+    clean: '담백·깔끔형'
+  };
+
+  var EXAMPLES = {
+    food: {
+      praise: '음식이 진짜 맛있고 양도 많아요!',
+      disappoint: '맛은 있는데 배달이 15분 늦었어요',
+      hostile: '다신 안 시킴 최악, 직원 불친절',
+      defend: '머리카락 나왔는데 환불도 안 해줌'
+    },
+    clinic: {
+      praise: '원장님이 친절하게 설명해 주시고 진료도 꼼꼼해요!',
+      disappoint: '진료는 괜찮았는데 예약하고 30분 넘게 기다렸어요',
+      hostile: '다신 안 감 최악, 접수 직원 불친절',
+      defend: '주사 맞고 염증 났는데 과실 아니라고 환불도 안 해줌'
+    },
+    beauty: {
+      praise: '원장님이 친절하시고 시술 결과도 너무 예뻐요!',
+      disappoint: '시술은 괜찮았는데 예약 시간보다 30분 넘게 기다렸어요',
+      hostile: '다신 안 감 최악, 원장님이 불친절하고 말투가 별로예요',
+      defend: '시술하다 다쳤는데 환불도 안 해줌'
+    },
+    service: {
+      praise: '대표님이 꼼꼼하게 시공해 주시고 마감도 깔끔해요!',
+      disappoint: '시공은 괜찮았는데 연락이 늦고 일정 안내가 부족했어요',
+      hostile: '사기꾼 같아요 다신 안 씀, 돈만 받고 연락 두절',
+      defend: '시공 후 마감이 부실한데 환불도 안 해줌'
+    }
+  };
+
+  function exampleFor(industryKey, scenario){
+    var set = EXAMPLES[industryKey] || EXAMPLES.food;
+    return set[scenario] || EXAMPLES.food[scenario] || '';
+  }
+
+  var INDUSTRY = {
+    food: {
+      key: 'food', label: '음식점·카페', short: '음식',
+      noun: '음식', prepared: '정성껏 준비한 음식', owner: '사장',
+      quality: '음식 맛과 위생',
+      actionService: '직원 응대와 주문 안내',
+      actionContact: '주문·예약 연락과 안내',
+      actionDelay: '조리·출고 시간과 포장 온도',
+      actionQuality: '음식 맛과 위생',
+      record: '주문 기록과 조리·포장 과정',
+      visitTime: '주문', timeWord: '주문 시간',
+      promise: '다음에 오실 때도 당일 재료로 정성껏 준비해 두겠습니다.',
+      suggestions: ['당일 재료 소진 시 마감', '주차 2시간 무료', '포장·단체 예약 가능'],
+      defaults: '당일 재료 소진 시 마감, 주차 2시간 무료'
+    },
+    clinic: {
+      key: 'clinic', label: '병원·치과·한의원', short: '병원',
+      noun: '진료', prepared: '정성껏 진행한 진료', owner: '원장',
+      quality: '진료와 설명',
+      actionService: '접수·진료 안내',
+      actionContact: '예약·진료 연락과 안내',
+      actionDelay: '예약 간격과 대기 안내',
+      actionQuality: '진료와 설명',
+      record: '예약·진료 기록과 안내 과정',
+      visitTime: '방문', timeWord: '방문 시간',
+      promise: '다음 내원 때도 꼼꼼하게 살펴보고 자세히 설명드리겠습니다.',
+      suggestions: ['1:1 원장님 직접 상담', '야간 진료 화·목', '주차 2시간 무료'],
+      defaults: '1:1 원장님 직접 상담, 야간 진료 화·목'
+    },
+    beauty: {
+      key: 'beauty', label: '미용실·네일', short: '미용',
+      noun: '시술', prepared: '정성껏 진행한 시술', owner: '원장',
+      quality: '시술과 위생',
+      actionService: '예약·시술 안내',
+      actionContact: '예약·시술 연락과 안내',
+      actionDelay: '예약 시간과 시술 중 안내',
+      actionQuality: '시술과 위생',
+      record: '예약·시술 기록과 안내 과정',
+      visitTime: '방문', timeWord: '방문 시간',
+      promise: '다음 방문 때도 원하시는 스타일을 꼼꼼하게 맞춰 드리겠습니다.',
+      suggestions: ['예약 고객 우선', '첫 방문 10% 할인', '주차 2시간 무료'],
+      defaults: '예약 고객 우선, 첫 방문 10% 할인'
+    },
+    service: {
+      key: 'service', label: '인테리어·생활서비스', short: '서비스',
+      noun: '작업', prepared: '정성껏 진행한 작업', owner: '대표',
+      quality: '시공 품질과 일정 안내',
+      actionService: '상담과 진행 상황 안내',
+      actionContact: '연락과 진행 상황 공유',
+      actionDelay: '방문 일정과 진행 상황 공유',
+      actionQuality: '시공 품질과 일정 안내',
+      record: '상담·작업 기록과 진행 과정',
+      visitTime: '상담', timeWord: '상담 시간',
+      promise: '다음 상담 때도 필요한 부분만 정확하게 안내드리겠습니다.',
+      suggestions: ['방문 견적 무료', 'AS 1년 보장', '주말 상담 가능'],
+      defaults: '방문 견적 무료, AS 1년 보장'
+    }
+  };
+
+  var PRAISE_MAP = [
+    { re: /맛있|맛은|맛도|맛이|맛\s*좋|진짜\s*맛/, phrase: '음식 맛', short: '맛' },
+    { re: /양(?:도|이|은|을)?\s*(?:많|넉넉|푸짐)|양\s*많|푸짐|넉넉/, phrase: '넉넉한 양', short: '양' },
+    { re: /친절|다정|상냥|사장님도|직원도\s*좋/, phrase: '친절한 응대', short: '친절' },
+    { re: /빠르|빨리|신속|금방/, phrase: '빠른 응대', short: '빠름' },
+    { re: /깔끔|청결|위생적/, phrase: '깔끔한 환경', short: '청결' },
+    { re: /분위기|인테리어|조명|감성/, phrase: '좋은 분위기', short: '분위기' },
+    { re: /신선|재료/, phrase: '신선한 재료', short: '재료' },
+    { re: /주차/, phrase: '편한 주차', short: '주차' },
+    { re: /가성비|가격|저렴|합리적/, phrase: '합리적인 가격', short: '가성비' },
+    { re: /설명|상담/, phrase: '자세한 설명', short: '설명' },
+    { re: /예약/, phrase: '편한 예약', short: '예약' },
+    { re: /결과|만족|예쁘|마음에/, phrase: '만족스러운 결과', short: '결과' },
+    { re: /시술/, phrase: '꼼꼼한 시술', short: '시술' },
+    { re: /진료|치료/, phrase: '꼼꼼한 진료', short: '진료' },
+    { re: /시공|설치|마감/, phrase: '깔끔한 시공', short: '시공' }
+  ];
+
+  var ISSUE_MAP = [
+    { key: '배달 지연', short: '배달 지연', re: /배달.*(?:늦|지연|오래|기다)|(?:늦|지연|오래).*배달|배달이?\s*(?:\d+\s*분|\d+\s*시간)?\s*(?:늦|지연)/ },
+    { key: '음식 온도', short: '음식 온도', re: /식었|차가|미지근|온도|식은\s*채/ },
+    { key: '대기·응대 지연', short: '대기 지연', re: /오래\s*기다|기다리.*오래|대기.*(?:길|오래)|한참\s*기다|대기\s*시간|(?:분|시간)\s*(?:넘게\s*)?기다|기다렸|연락.*늦|일정.*안내.*부족|안내.*(?:늦|부족)/ },
+    { key: '연락·소통', short: '연락·소통', re: /연락.*(?:두절|안\s*됨|안됨|끊)|소통.*(?:안|부족)|답장.*(?:없|안)/ },
+    { key: '직원 응대', short: '응대 불만', re: /불친절|태도|무시|말투|짜증|화를|대충|사장님.*(?:불|안\s*친절)/ },
+    { key: '위생·이물', short: '위생', re: /머리카락|머리칼|이물|벌레|곰팡|상했|변질|위생|더럽/ },
+    { key: '진료·시술 문제', short: '진료·시술 문제', re: /부작용|과실|염증|다쳤|화상|흉터|치료.*문제|시술.*문제/ },
+    { key: '시공·작업 문제', short: '시공·작업 문제', re: /부실|망가|누수|금\s*이?\s*갔|깨졌|하자가?\s*(?:있|발생|생|보|많)|시공.*문제|작업.*문제/ },
+    { key: '환불 응대', short: '환불', re: /환불|취소|보상|안\s*해\s*줌|안해줌/ },
+    { key: '예약 응대', short: '예약', re: /예약.*(?:안|취소|못)|노쇼/ },
+    { key: '가격', short: '가격', re: /비싸|바가지|가성비.*없|가격.*(?:아쉽|불만)/ },
+    { key: '강한 불만', short: '강한 불만', re: /최악|다신|다시는|절대.*안|사기|거짓|허위|별로|실망|아쉽|돈\s*아까|후회|쓰레기/ }
+  ];
+
+  /* =========================================================
+     유틸
+     ========================================================= */
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function josa(word, withBatchim, withoutBatchim){
+    var s = String(word || '').trim();
+    if(!s) return withoutBatchim;
+    var c = s.charCodeAt(s.length - 1);
+    if(c < 0xAC00 || c > 0xD7A3) return withoutBatchim;
+    return ((c - 0xAC00) % 28) > 0 ? withBatchim : withoutBatchim;
+  }
+
+  function joinList(arr){
+    var a = (arr || []).filter(Boolean);
+    if(!a.length) return '';
+    if(a.length === 1) return a[0];
+    return a.slice(0, -1).join(', ') + ', ' + a[a.length - 1];
+  }
+
+  function parsePoints(str){
+    return String(str || '').split(/[,\n;]+/).map(function(s){ return s.trim().replace(/\s+/g, ' '); })
+      .filter(Boolean).slice(0, 3);
+  }
+
+  function parsePointsExact(str){
+    return String(str || '').split(/[,\n;]+/).map(function(s){ return s.trim().replace(/\s+/g, ' '); }).filter(Boolean);
+  }
+
+  function todayKey(){
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){
+      return false;
+    }
+  }
+
+  var toastTimer = 0;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('is-on'); }, 2400);
+  }
+
+  /* =========================================================
+     상태 / 무료 체험
+     ========================================================= */
+  var state = {
+    industry: 'food',
+    tone: 'warm',
+    scenario: 'praise',
+    business: '마곡 온기식당',
+    points: '당일 재료 소진 시 마감, 주차 2시간 무료',
+    review: exampleFor('food', 'praise'),
+    activePreset: 'praise',
+    typeManual: false,
+    pointsTouched: false,
+    preview: true,
+    generated: { a: '', b: '', c: '' }
+  };
+
+  var trial = { date: todayKey(), used: 0 };
+
+  function loadTrial(){
+    try{
+      var raw = localStorage.getItem(TRIAL_KEY);
+      if(!raw) return { date: todayKey(), used: 0 };
+      var obj = JSON.parse(raw);
+      if(!obj || obj.date !== todayKey()) return { date: todayKey(), used: 0 };
+      var used = Math.max(0, Math.min(LIMIT, parseInt(obj.used, 10) || 0));
+      return { date: todayKey(), used: used };
+    }catch(e){
+      return { date: todayKey(), used: 0 };
+    }
+  }
+
+  function saveTrial(){
+    try{ localStorage.setItem(TRIAL_KEY, JSON.stringify(trial)); }catch(e){}
+  }
+
+  function remaining(){ return Math.max(0, LIMIT - trial.used); }
+
+  /* =========================================================
+     리뷰 분석
+     ========================================================= */
+  function detectPraise(text){
+    var out = [];
+    PRAISE_MAP.forEach(function(m){
+      if(m.re.test(text) && out.indexOf(m.phrase) < 0) out.push(m.phrase);
+    });
+    return out.slice(0, 3);
+  }
+
+  function detectIssues(text){
+    var out = [];
+    ISSUE_MAP.forEach(function(m){
+      if(m.re.test(text) && out.indexOf(m.key) < 0) out.push(m.key);
+    });
+    return out;
+  }
+
+  function detectScenario(text){
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if(!t) return state.scenario;
+    var harm = /(머리카락|머리칼|이물|벌레|곰팡|변질|상했|위생|염증|부작용|과실|다쳤|화상|흉터|부실|망가|하자가?\s*(?:있|발생|생|보|많)|금\s*이?\s*갔)/.test(t);
+    var strongComplaint = /(환불|안\s*해|안\s*줌|못\s*받|최악|다신|책임.*안|과실.*아니)/.test(t);
+    if(harm && strongComplaint) return 'defend';
+    if(/허위|거짓|오해/.test(t)) return 'defend';
+    if(/최악|다신|다시는\s*안|절대\s*안|불친절|사기|후회|화나|짜증|돈\s*아까|쓰레기|개판|사기꾼/.test(t)) return 'hostile';
+    if(/늦|지연|식었|차가|오래\s*기다|기다렸|넘게\s*기다|불편|아쉽|실망|부족|별로|기대.*못|안\s*좋|그저/.test(t)) return 'disappoint';
+    if(/맛있|친절|좋아|좋았|만족|예쁘|최고|추천|감사|꼼꼼|깔끔|빠르|푸짐|괜찮/.test(t)) return 'praise';
+    return state.scenario;
+  }
+
+  function issueLabel(ctx, key){
+    if(key === '진료·시술 문제'){
+      if(ctx.industry.key === 'clinic') return '진료 문제';
+      if(ctx.industry.key === 'beauty') return '시술 문제';
+    }
+    return key;
+  }
+
+  function focusTerms(ctx){
+    if(ctx.scenario === 'praise'){
+      return ctx.posFull.length ? ctx.posFull : ['전반적으로 만족한 리뷰'];
+    }
+    var issues = ctx.issues.filter(function(x){ return x !== '강한 불만'; }).map(function(x){ return issueLabel(ctx, x); });
+    if(ctx.issues.indexOf('강한 불만') >= 0 && !issues.length) return ['강한 불만 표현'];
+    if(ctx.issues.indexOf('강한 불만') >= 0) issues.push('강한 불만');
+    return issues.length ? issues : ['세부 내용 확인 필요'];
+  }
+
+  /* =========================================================
+     답글 빌더
+     ========================================================= */
+  function sig(tone, i, business){
+    if(!business) return '';
+    if(tone === 'warm') return '\n\n— ' + business + ' ' + i.owner + ' 드림';
+    if(tone === 'formal') return '\n\n— ' + business + ' 드림';
+    return '\n\n— ' + business;
+  }
+
+  function problemClause(ctx){
+    var i = ctx.industry, has = function(k){ return ctx.issues.indexOf(k) >= 0; };
+    var delay = has('배달 지연'), cold = has('음식 온도'), service = has('직원 응대');
+    var wait = has('대기·응대 지연'), reserve = has('예약 응대'), price = has('가격');
+    var contact = has('연락·소통');
+    var hygiene = has('위생·이물'), refund = has('환불 응대');
+    if(i.key === 'food' && delay && cold) return '배달이 늦어 음식이 식은 채 도착한 점';
+    if(i.key === 'food' && delay) return '배달이 늦어 오래 기다리게 해드린 점';
+    if(i.key === 'food' && cold) return '음식이 식은 채 도착한 점';
+    if(service) return '응대가 불편하셨던 점';
+    if(contact) return '연락과 진행 안내가 원활하지 않았던 점';
+    if(wait) return '오래 기다리게 해드린 점';
+    if(reserve) return '예약 응대가 원활하지 않았던 점';
+    if(price) return '가격 안내가 기대와 달랐던 점';
+    if(has('진료·시술 문제')) return i.key === 'clinic' ? '진료 과정에서 불편을 드린 점' : '시술 과정에서 불편을 드린 점';
+    if(has('시공·작업 문제')) return '시공·작업 과정에서 불편을 드린 점';
+    if(hygiene) return '위생 문제로 불편을 드린 점';
+    if(refund) return '환불 응대가 늦어진 점';
+    return '이용 중 불편을 드린 점';
+  }
+
+  function actionFor(ctx){
+    var i = ctx.industry, has = function(k){ return ctx.issues.indexOf(k) >= 0; };
+    if(i.key === 'food' && (has('배달 지연') || has('음식 온도'))){
+      return '조리 완료 후 출고까지 걸리는 시간과 포장 온도 관리를 다시 점검하겠습니다.';
+    }
+    if(has('직원 응대')){
+      return i.actionService + josa(i.actionService, '을', '를') + ' 다시 살피겠습니다.';
+    }
+    if(has('연락·소통')){
+      return i.actionContact + josa(i.actionContact, '을', '를') + ' 다시 살피겠습니다.';
+    }
+    if(has('대기·응대 지연') || has('예약 응대')){
+      return i.actionDelay + josa(i.actionDelay, '을', '를') + ' 다시 점검하겠습니다.';
+    }
+    return i.actionQuality + josa(i.actionQuality, '을', '를') + ' 다시 꼼꼼히 챙기겠습니다.';
+  }
+
+  function defendTopic(ctx){
+    var issues = ctx.issues.filter(function(x){ return x !== '강한 불만'; });
+    var hasRefund = issues.indexOf('환불 응대') >= 0;
+    var claims = [];
+    if(issues.indexOf('위생·이물') >= 0) claims.push('위생 문제');
+    if(issues.indexOf('진료·시술 문제') >= 0) claims.push(issueLabel(ctx, '진료·시술 문제'));
+    if(issues.indexOf('시공·작업 문제') >= 0) claims.push('시공·작업 문제');
+    var others = issues.filter(function(x){
+      return ['위생·이물', '진료·시술 문제', '시공·작업 문제', '환불 응대'].indexOf(x) < 0;
+    }).map(function(x){ return issueLabel(ctx, x); });
+    claims = claims.concat(others);
+    var claim = claims.length ? joinList(claims.slice(0, 2)) : '말씀하신 내용';
+    var parts = claims.slice(0, 2);
+    if(hasRefund) parts.push('환불 응대');
+    if(!parts.length) parts = ['말씀하신 내용'];
+    var full = parts.length === 2 ? parts[0] + josa(parts[0], '과', '와') + ' ' + parts[1] : joinList(parts);
+    return { full: full, claim: claim, refund: hasRefund };
+  }
+
+  function buildPraise(ctx){
+    var i = ctx.industry, tone = ctx.tone, points = ctx.points;
+    var pt = points.join(' · ');
+    var hasPos = ctx.posFull.length > 0;
+    var list = joinList(ctx.posFull);
+    var praiseWarm = hasPos ? list + '까지 좋게 봐 주셔서 정말 기쁩니다.' : i.prepared + josa(i.prepared, '이', '가') + ' 마음에 드셨다니 정말 기쁩니다.';
+    var praiseFormal = hasPos ? list + '까지 좋게 봐 주셔서 진심으로 감사드립니다.' : i.noun + '에 만족해 주셔서 감사드립니다.';
+    var praiseClean = hasPos ? list + '까지 좋게 봐 주셔서 감사합니다.' : i.noun + josa(i.noun, '이', '가') + ' 마음에 드셨다니 다행입니다.';
+
+    var A, B, C;
+    if(tone === 'warm'){
+      A = '후기 남겨 주셔서 정말 감사합니다! ' + praiseWarm + ' 다음에 들러 주실 때도 기분 좋게 모실 수 있도록 정성껏 준비해 두겠습니다 😊';
+      B = praiseWarm + (points.length
+        ? ' 저희 가게의 약속은 ' + pt + '입니다. 다음에 오실 때도 그 약속 그대로 지키며 반갑게 맞이하겠습니다. 또 뵙기를 기다리겠습니다!'
+        : ' ' + i.promise + ' 또 뵙기를 기다리겠습니다!');
+      C = (hasPos ? list + ' 칭찬 감사합니다.' : '소중한 후기 감사합니다.')
+        + (points.length ? ' 저희 약속은 ' + pt + '입니다.' : '')
+        + ' 다음에 오실 때도 정성껏 모시겠습니다.';
+    }else if(tone === 'formal'){
+      A = '찾아 주시고 소중한 후기를 남겨 주셔서 감사드립니다. ' + praiseFormal + ' 앞으로도 한 분 한 분 정성껏 모시겠습니다.';
+      B = praiseFormal + (points.length
+        ? ' 저희 가게의 약속은 ' + pt + '입니다. 다음에 다시 찾아 주시면 그 약속을 변함없이 지키겠습니다. 다시 뵙기를 기대하겠습니다.'
+        : ' ' + i.promise + ' 다시 뵙기를 기대하겠습니다.');
+      C = (hasPos ? list + ' 칭찬 감사합니다.' : '소중한 후기 감사합니다.')
+        + (points.length ? ' 저희 약속은 ' + pt + '입니다.' : '')
+        + ' 다음에도 정성껏 모시겠습니다.';
+    }else{
+      A = '찾아 주셔서 감사합니다. ' + praiseClean + ' 다음에도 같은 마음으로 준비하겠습니다.';
+      B = praiseClean + (points.length
+        ? ' 저희 약속은 ' + pt + '입니다. 다음에도 그대로 지키겠습니다. 다시 찾아 주시면 반갑게 맞이하겠습니다.'
+        : ' ' + i.promise + ' 다시 찾아 주시면 반갑게 맞이하겠습니다.');
+      C = (hasPos ? list + ' 칭찬 감사합니다.' : '소중한 후기 감사합니다.')
+        + (points.length ? ' ' + pt + ' 약속도 계속 지키겠습니다.' : '')
+        + ' 다음에도 정성껏 준비하겠습니다.';
+    }
+    return { a: A, b: B, c: C };
+  }
+
+  function buildDisappoint(ctx){
+    var i = ctx.industry, tone = ctx.tone, points = ctx.points;
+    var pt = points.join(' · ');
+    var problem = problemClause(ctx);
+    var action = actionFor(ctx);
+    var taste = /맛있|맛은\s*있|맛도\s*있|맛이\s*좋/.test(ctx.review);
+    var A, B, C;
+    if(tone === 'warm'){
+      A = (taste ? '맛있게 봐 주셨는데, ' : '') + problem + ', 정말 죄송합니다. ' + action + ' 다음에는 더 나은 모습으로 찾아뵙겠습니다.';
+      B = problem + ' 정말 죄송합니다. '
+        + (points.length
+          ? '저희 가게의 약속은 ' + pt + '입니다. 이번 일을 계기로 그 약속을 더 꼼꼼히 지키겠습니다. '
+          : '부족했던 부분을 다시 돌아보겠습니다. ')
+        + action + ' 다음에는 더 만족스러운 모습으로 보답하겠습니다.';
+      C = problem + ' 죄송합니다. ' + action + ' 소중한 의견 감사합니다.';
+    }else if(tone === 'formal'){
+      A = (taste ? '맛은 좋게 봐 주셨으나, ' : '') + problem + ' 불편을 드려 송구스럽습니다. ' + action + ' 다음에는 기대에 걸맞은 모습으로 보답드리겠습니다.';
+      B = problem + ' 불편을 드려 송구스럽습니다. '
+        + (points.length
+          ? '저희 가게의 약속은 ' + pt + '입니다. 이번 일을 계기로 그 약속을 더 꼼꼼히 지키겠습니다. '
+          : '부족했던 부분을 다시 점검하겠습니다. ')
+        + action + ' 다음에는 기대에 걸맞은 모습으로 보답드리겠습니다.';
+      C = problem + ' 송구스럽습니다. ' + action + ' 소중한 의견 감사드립니다.';
+    }else{
+      A = problem + ' 죄송합니다. ' + action + ' 다음에는 더 나은 모습으로 찾아뵙겠습니다.';
+      B = problem + ' 죄송합니다. '
+        + (points.length
+          ? '저희 약속은 ' + pt + '입니다. 이번 일을 계기로 더 꼼꼼히 지키겠습니다. '
+          : '부족했던 부분을 다시 점검하겠습니다. ')
+        + action + ' 다음에는 더 나은 모습으로 보답하겠습니다.';
+      C = problem + ' 죄송합니다. ' + action + ' 감사합니다.';
+    }
+    return { a: A, b: B, c: C };
+  }
+
+  function buildHostile(ctx){
+    var i = ctx.industry, tone = ctx.tone, points = ctx.points;
+    var pt = points.join(' · ');
+    var problem = problemClause(ctx);
+    var action = actionFor(ctx);
+    var has = function(k){ return ctx.issues.indexOf(k) >= 0; };
+    var service = has('직원 응대');
+    var deliveryIssue = has('배달 지연') || has('음식 온도');
+    var reserveIssue = has('예약 응대') || has('대기·응대 지연');
+    var contactIssue = has('연락·소통');
+    var apologyFormal = '불편을 드려 사과드립니다.';
+    var apologyWarm = '불편을 드려 죄송합니다.';
+    var C;
+    if(deliveryIssue){
+      C = apologyWarm + ' ' + problem + ' 사과드리며, ' + i.actionDelay + josa(i.actionDelay, '을', '를') + ' 확인하겠습니다. ' + i.timeWord + josa(i.timeWord, '을', '를') + ' 알려 주시면 더 정확히 확인할 수 있습니다.';
+    }else if(contactIssue){
+      C = apologyWarm + ' 연락과 진행 안내가 원활하지 않았던 부분을 확인한 뒤 사실대로 안내드리겠습니다. ' + i.timeWord + josa(i.timeWord, '을', '를') + ' 알려 주시면 더 정확히 확인하겠습니다.';
+    }else if(reserveIssue){
+      C = apologyWarm + ' 예약·대기 시간과 안내 과정을 확인한 뒤 사실대로 안내드리겠습니다. ' + i.timeWord + josa(i.timeWord, '을', '를') + ' 알려 주시면 더 정확히 확인하겠습니다.';
+    }else if(service){
+      C = apologyWarm + ' 말씀하신 응대는 ' + i.visitTime + ' 시간과 상황을 확인한 뒤 사실대로 안내드리겠습니다. 구체적인 내용을 매장으로 알려 주시면 더 정확히 확인하겠습니다.';
+    }else{
+      C = apologyWarm + ' 말씀하신 내용은 구체적인 상황을 확인한 뒤 사실대로 안내드리겠습니다. 확인되지 않은 부분은 단정하지 않겠습니다.';
+    }
+    if(tone === 'formal') C = C.replace(apologyWarm, apologyFormal);
+    if(tone === 'clean' && service) C = apologyWarm + ' 말씀하신 응대는 ' + i.visitTime + ' 시간과 상황을 확인한 뒤 사실대로 안내드리겠습니다. 구체적인 내용을 매장으로 알려 주시면 더 정확히 확인하겠습니다.';
+    if(tone === 'clean' && deliveryIssue) C = apologyWarm + ' ' + problem + ' 사과드리며, ' + i.actionDelay + josa(i.actionDelay, '을', '를') + ' 확인하겠습니다. ' + i.timeWord + josa(i.timeWord, '을', '를') + ' 알려 주시면 더 정확히 확인할 수 있습니다.';
+
+    var A, B;
+    if(tone === 'warm'){
+      A = problem + ', 기분이 상하셨을 텐데 정말 죄송합니다. ' + action + ' 불편하셨을 마음을 헤아려 더 나은 모습으로 찾아뵙겠습니다.';
+      B = problem + ' 정말 죄송합니다. '
+        + (points.length
+          ? '저희 가게의 약속은 ' + pt + '입니다. 이번에는 그 약속을 지키지 못한 부분을 돌아보고, '
+          : '부족했던 부분을 돌아보고, ')
+        + action + ' 다음에는 더 나은 모습으로 보답하겠습니다.';
+    }else if(tone === 'formal'){
+      A = problem + ' 불편을 드려 송구스럽습니다. ' + action + ' 부족했던 부분을 돌아보고 더 나은 모습으로 보답드리겠습니다.';
+      B = problem + ' 불편을 드려 송구스럽습니다. '
+        + (points.length
+          ? '저희 가게의 약속은 ' + pt + '입니다. 이번에는 그 약속을 지키지 못한 부분을 돌아보고, '
+          : '부족했던 부분을 돌아보고, ')
+        + action + ' 다음에는 기대에 걸맞은 모습으로 보답드리겠습니다.';
+    }else{
+      A = problem + ' 죄송합니다. ' + action + ' 더 나은 모습으로 찾아뵙겠습니다.';
+      B = problem + ' 죄송합니다. '
+        + (points.length ? '저희 약속은 ' + pt + '입니다. ' : '')
+        + '이번 일을 계기로 ' + action + ' 다음에는 더 나은 모습으로 보답하겠습니다.';
+    }
+    return { a: A, b: B, c: C };
+  }
+
+  function buildDefend(ctx){
+    var i = ctx.industry, tone = ctx.tone, points = ctx.points;
+    var pt = points.join(' · ');
+    var topic = defendTopic(ctx);
+    var topicIn = topic.full + josa(topic.full, '으로', '로');
+    var recordIn = i.record + josa(i.record, '을', '를');
+    var qualityIn = i.quality + josa(i.quality, '을', '를');
+    var claimTopic = topic.claim + josa(topic.claim, '은', '는');
+    var contact = tone === 'warm'
+      ? '궁금한 점이 있으시면 편하게 매장으로 연락 주세요.'
+      : tone === 'formal'
+        ? '추가 확인이 필요하시면 매장으로 연락 주시기 바랍니다.'
+        : '추가 확인은 매장으로 문의해 주세요.';
+    var A, B, C;
+
+    if(tone === 'warm'){
+      A = topicIn + ' 놀라셨을 마음을 먼저 헤아립니다. ' + recordIn + ' 다시 확인하고 있으며, 확인되는 대로 사실관계를 투명하게 안내드리겠습니다.'
+        + (topic.refund ? ' 환불 응대가 늦어 답답하셨다면 정말 죄송합니다.' : '');
+      B = topicIn + ' 실망하셨을 텐데 정말 죄송합니다. 저희 가게는 '
+        + (points.length ? pt + ' 등 약속을 지키며 운영하고 있고, ' : '')
+        + '무엇보다 ' + qualityIn + ' 가장 중요하게 생각합니다. 이번 건은 ' + recordIn + ' 끝까지 확인해 원인부터 점검하고, 같은 일이 반복되지 않도록 하겠습니다. 확인 결과는 매장에서 자세히 안내드리겠습니다.';
+      C = claimTopic + ' ' + recordIn + ' 다시 확인한 결과, 저희 쪽에서는 해당 내용이 확인되지 않았습니다. '
+        + (topic.refund ? '환불 응대가 늦어진 점은 사과드립니다. ' : '불편을 드린 점은 사과드립니다. ')
+        + contact;
+    }else if(tone === 'formal'){
+      A = topicIn + ' 불편을 드려 송구스럽습니다. ' + recordIn + ' 다시 확인한 뒤 사실관계를 투명하게 안내드리겠습니다.'
+        + (topic.refund ? ' 환불 응대가 늦어 답답하셨다면 죄송합니다.' : '');
+      B = topicIn + ' 불편을 드려 송구스럽습니다. 저희 가게는 '
+        + (points.length ? pt + ' 등 약속을 지키며 운영하고 있으며, ' : '')
+        + '무엇보다 ' + qualityIn + ' 가장 중요하게 생각합니다. 이번 건은 ' + recordIn + ' 끝까지 확인해 원인부터 점검하고, 같은 일이 반복되지 않도록 하겠습니다. 확인 결과는 매장에서 자세히 안내드리겠습니다.';
+      C = claimTopic + ' ' + recordIn + ' 다시 확인한 결과, 저희 쪽에서는 해당 내용이 확인되지 않았습니다. '
+        + (topic.refund ? '환불 응대가 늦어진 점은 사과드립니다. ' : '불편을 드린 점은 사과드립니다. ')
+        + contact;
+    }else{
+      A = topicIn + ' 불편을 드려 죄송합니다. ' + recordIn + ' 다시 확인해 사실관계를 안내드리겠습니다.'
+        + (topic.refund ? ' 환불 응대가 늦어진 점도 사과드립니다.' : '');
+      B = topicIn + ' 불편을 드려 죄송합니다. 저희 가게는 '
+        + (points.length ? pt + ' 등 약속을 지키며 운영하고 있고, ' : '')
+        + '무엇보다 ' + qualityIn + ' 가장 중요하게 생각합니다. 이번 건은 ' + recordIn + ' 끝까지 확인해 원인부터 점검하겠습니다. 확인 결과는 매장에서 안내드리겠습니다.';
+      C = claimTopic + ' ' + recordIn + ' 다시 확인한 결과, 저희 쪽에서는 해당 내용이 확인되지 않았습니다. '
+        + (topic.refund ? '환불 응대가 늦어진 점은 사과드립니다. ' : '불편을 드린 점은 사과드립니다. ')
+        + contact;
+    }
+    return { a: A, b: B, c: C };
+  }
+
+  function buildReplies(c){
+    if(c.scenario === 'praise') return buildPraise(c);
+    if(c.scenario === 'disappoint') return buildDisappoint(c);
+    if(c.scenario === 'hostile') return buildHostile(c);
+    return buildDefend(c);
+  }
+
+  function makeContext(){
+    var i = INDUSTRY[state.industry] || INDUSTRY.food;
+    var review = String(state.review || '').trim();
+    var issues = detectIssues(review);
+    var posFull = state.scenario === 'praise' ? detectPraise(review) : [];
+    return {
+      industry: i,
+      tone: state.tone,
+      scenario: state.scenario,
+      star: STAR_BY_SCENARIO[state.scenario] || 5,
+      review: review,
+      business: String(state.business || '').trim(),
+      points: parsePoints(state.points),
+      issues: issues,
+      posFull: posFull
+    };
+  }
+
+  /* =========================================================
+     렌더링
+     ========================================================= */
+  function renderResults(){
+    var ctx = makeContext();
+    var raw = buildReplies(ctx);
+    var sigText = sig(ctx.tone, ctx.industry, ctx.business);
+    state.generated = {
+      a: raw.a + sigText,
+      b: raw.b + sigText,
+      c: raw.c + sigText
+    };
+
+    $('#replyA').textContent = state.generated.a;
+    $('#replyB').textContent = state.generated.b;
+    $('#replyC').textContent = state.generated.c;
+
+    $('#charA').textContent = state.generated.a.length + '자';
+    $('#charB').textContent = state.generated.b.length + '자';
+    $('#charC').textContent = state.generated.c.length + '자';
+
+    var starLabel = '★' + ctx.star;
+    $('#contextLine').innerHTML = '<b>' + esc(ctx.industry.label) + '</b><i aria-hidden="true"></i><b>' + starLabel + ' ' + esc(SCENARIO_LABEL[ctx.scenario]) + '</b><i aria-hidden="true"></i><b>' + esc(TONE_LABEL[ctx.tone]) + '</b>';
+    $('#focusText').textContent = focusTerms(ctx).join(' · ');
+
+    var useMap = {
+      praise: { a: '칭찬 리뷰', b: '칭찬·단골 유도', c: '짧은 감사 답글' },
+      disappoint: { a: '아쉬움 리뷰', b: '재방문 유도', c: '간결한 사과' },
+      hostile: { a: '악성·감정 리뷰', b: '장점·약속 강조', c: '사실 확인용' },
+      defend: { a: '허위·오해 방어', b: '신뢰 회복', c: '짧은 사실 정정' }
+    };
+    $('#useA').innerHTML = '추천: <b>' + esc(useMap[ctx.scenario].a) + '</b>';
+    $('#useB').innerHTML = '추천: <b>' + esc(useMap[ctx.scenario].b) + '</b>';
+    $('#useC').innerHTML = '추천: <b>' + esc(useMap[ctx.scenario].c) + '</b>';
+    $('#defendWarn').hidden = ctx.scenario !== 'defend';
+
+    var mode = $('#resultMode');
+    mode.classList.remove('is-done', 'is-stale');
+    if(state.preview){
+      mode.textContent = '예시 미리보기';
+    }else{
+      mode.textContent = '맞춤 생성 완료';
+      mode.classList.add('is-done');
+    }
+    $('#staleNote').hidden = true;
+  }
+
+  function renderPresetExamples(){
+    $$('#presetGrid .r-preset').forEach(function(b){
+      var sc = b.getAttribute('data-scenario');
+      var small = $('small', b);
+      if(small) small.textContent = '“' + exampleFor(state.industry, sc) + '”';
+    });
+  }
+
+  function renderPointChips(){
+    var i = INDUSTRY[state.industry] || INDUSTRY.food;
+    var list = parsePoints(state.points);
+    $('#pointChips').innerHTML = i.suggestions.map(function(p){
+      var on = list.indexOf(p) >= 0;
+      return '<button type="button" class="r-pointchip' + (on ? ' is-on' : '') + '" data-point="' + esc(p) + '" aria-pressed="' + (on ? 'true' : 'false') + '">+ ' + esc(p) + '</button>';
+    }).join('');
+  }
+
+  function syncPointChips(){
+    var list = parsePoints(state.points);
+    $$('.r-pointchip').forEach(function(b){
+      var on = list.indexOf(b.getAttribute('data-point')) >= 0;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function syncUI(){
+    $$('#industryGrid .r-ind').forEach(function(b){
+      var on = b.getAttribute('data-industry') === state.industry;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#toneTabs .r-tone-btn').forEach(function(b){
+      var on = b.getAttribute('data-tone') === state.tone;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#presetGrid .r-preset').forEach(function(b){
+      var on = b.getAttribute('data-scenario') === state.activePreset;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('#scenarioSelect').value = state.scenario;
+  }
+
+  function syncTrial(){
+    var r = remaining();
+    var out = r <= 0;
+    $('#ribbonRemain').textContent = out ? '0' : String(r);
+    $('#remainNum').textContent = String(r);
+    $('#remainMobile').textContent = String(r);
+
+    var btn = $('#generateBtn');
+    btn.classList.toggle('is-out', out);
+    btn.innerHTML = out
+      ? '<span aria-hidden="true">✓</span> 오늘 무료 체험 소진 <small>내일 다시 충전</small>'
+      : '<span aria-hidden="true">✦</span> 3초 만에 3가지 답글 만들기 <small>무료 1건 사용</small>';
+
+    var mb = $('#mbGenerate');
+    mb.classList.toggle('is-out', out);
+    mb.textContent = out ? '무료 체험 소진' : '3초 답글 만들기';
+  }
+
+  function updateReviewMeta(){
+    var len = $('#reviewText').value.length;
+    $('#reviewLen').textContent = len + '자';
+  }
+
+  function markStale(){
+    var note = $('#staleNote');
+    note.hidden = false;
+    var mode = $('#resultMode');
+    mode.classList.remove('is-done');
+    mode.classList.add('is-stale');
+    mode.textContent = '다시 생성 필요';
+  }
+
+  /* =========================================================
+     생성 / 복사 / 모달
+     ========================================================= */
+  function openModal(){
+    var modal = $('#payModal');
+    modal.hidden = false;
+    document.body.classList.add('r-no-scroll');
+    var closeBtn = $('.r-modal-close', modal);
+    if(closeBtn) closeBtn.focus();
+  }
+
+  function closeModal(){
+    var modal = $('#payModal');
+    modal.hidden = true;
+    document.body.classList.remove('r-no-scroll');
+  }
+
+  function handleGenerate(){
+    var text = $('#reviewText').value.trim();
+    if(!text){
+      toast('리뷰를 먼저 붙여넣거나 예시를 눌러 주세요');
+      $('#reviewText').focus();
+      return;
+    }
+    if(remaining() <= 0){
+      openModal();
+      return;
+    }
+
+    trial.used = Math.min(LIMIT, trial.used + 1);
+    saveTrial();
+    syncTrial();
+
+    state.review = text;
+    state.business = $('#storeName').value.trim();
+    state.points = $('#pointsInput').value.trim();
+    state.preview = false;
+
+    var btn = $('#generateBtn');
+    btn.classList.add('is-busy');
+    btn.setAttribute('aria-busy', 'true');
+    window.setTimeout(function(){
+      renderResults();
+      btn.classList.remove('is-busy');
+      btn.removeAttribute('aria-busy');
+
+      var rc = $('#resultCol');
+      rc.classList.remove('is-fresh');
+      void rc.offsetWidth;
+      rc.classList.add('is-fresh');
+      setTimeout(function(){ rc.classList.remove('is-fresh'); }, 500);
+
+      var left = remaining();
+      $('#liveStatus').textContent = '맞춤 답글 3종을 생성했어요. 오늘 남은 무료 체험은 ' + left + '건입니다.';
+      toast(left > 0
+        ? '3가지 답글을 만들었어요 · 오늘 ' + left + '건 남음'
+        : '3가지 답글을 만들었어요 · 오늘 무료 체험을 모두 사용했어요');
+
+      if(window.matchMedia('(max-width: 1080px)').matches){
+        setTimeout(function(){
+          $('#resultCol').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+    }, 240);
+  }
+
+  function handleCopy(kind, btn){
+    var text = state.generated[kind];
+    if(!text) return;
+    copyText(text).then(function(ok){
+      if(ok){
+        toast(kind.toUpperCase() + '안 답글을 복사했어요 — 리뷰 답글란에 붙여넣으면 끝!');
+        if(btn){
+          if(!btn.getAttribute('data-old')) btn.setAttribute('data-old', btn.textContent);
+          btn.textContent = '복사됐어요 ✓';
+          btn.classList.add('is-done');
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function(){
+            btn.textContent = btn.getAttribute('data-old') || '답글 복사';
+            btn.classList.remove('is-done');
+          }, 1600);
+        }
+      }else{
+        toast('복사가 안 됐어요 — 답글을 길게 눌러 직접 복사해 주세요');
+      }
+    });
+  }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  function setScenario(scenario, fromPreset){
+    state.scenario = scenario;
+    state.activePreset = fromPreset ? scenario : null;
+    state.typeManual = !fromPreset;
+    syncUI();
+  }
+
+  function bind(){
+    /* industry */
+    $('#industryGrid').addEventListener('click', function(e){
+      var b = e.target.closest('.r-ind');
+      if(!b) return;
+      var next = b.getAttribute('data-industry');
+      if(!INDUSTRY[next] || next === state.industry) return;
+      state.industry = next;
+      if(!state.pointsTouched){
+        state.points = INDUSTRY[next].defaults;
+        $('#pointsInput').value = state.points;
+      }
+      if(state.activePreset){
+        var ex = exampleFor(next, state.activePreset);
+        $('#reviewText').value = ex;
+        state.review = ex;
+        updateReviewMeta();
+      }
+      renderPresetExamples();
+      renderPointChips();
+      syncUI();
+      markStale();
+    });
+
+    /* points input */
+    $('#pointsInput').addEventListener('input', function(e){
+      state.points = e.target.value;
+      state.pointsTouched = true;
+      syncPointChips();
+      markStale();
+    });
+
+    /* point suggestion chips */
+    $('#pointChips').addEventListener('click', function(e){
+      var b = e.target.closest('.r-pointchip');
+      if(!b) return;
+      var p = b.getAttribute('data-point');
+      var list = parsePoints($('#pointsInput').value);
+      var idx = list.indexOf(p);
+      if(idx >= 0){
+        list.splice(idx, 1);
+      }else{
+        if(list.length >= 3){
+          toast('강조 포인트는 최대 3개까지 넣을 수 있어요');
+          return;
+        }
+        list.push(p);
+      }
+      state.pointsTouched = true;
+      state.points = list.join(', ');
+      $('#pointsInput').value = state.points;
+      syncPointChips();
+      markStale();
+    });
+
+    /* business name */
+    $('#storeName').addEventListener('input', function(e){
+      state.business = e.target.value;
+      markStale();
+    });
+
+    /* tone */
+    $('#toneTabs').addEventListener('click', function(e){
+      var b = e.target.closest('.r-tone-btn');
+      if(!b) return;
+      state.tone = b.getAttribute('data-tone');
+      syncUI();
+      markStale();
+    });
+
+    /* presets */
+    $('#presetGrid').addEventListener('click', function(e){
+      var b = e.target.closest('.r-preset');
+      if(!b) return;
+      var sc = b.getAttribute('data-scenario');
+      var ex = exampleFor(state.industry, sc);
+      $('#reviewText').value = ex;
+      state.review = ex;
+      setScenario(sc, true);
+      updateReviewMeta();
+      markStale();
+    });
+
+    /* scenario select */
+    $('#scenarioSelect').addEventListener('change', function(e){
+      var sc = e.target.value;
+      if(!SCENARIO_LABEL[sc]) return;
+      setScenario(sc, false);
+      markStale();
+    });
+
+    /* review textarea */
+    $('#reviewText').addEventListener('input', function(e){
+      var v = e.target.value;
+      state.review = v;
+      if(state.activePreset && v !== exampleFor(state.industry, state.activePreset)){
+        state.activePreset = null;
+        syncUI();
+      }
+      if(!state.typeManual && v.trim()){
+        var detected = detectScenario(v);
+        if(detected !== state.scenario){
+          state.scenario = detected;
+          syncUI();
+        }
+      }
+      updateReviewMeta();
+      markStale();
+    });
+
+    $('#clearReview').addEventListener('click', function(){
+      $('#reviewText').value = '';
+      state.review = '';
+      state.activePreset = null;
+      syncUI();
+      updateReviewMeta();
+      markStale();
+      $('#reviewText').focus();
+    });
+
+    /* generate */
+    $('#generateBtn').addEventListener('click', handleGenerate);
+    $('#mbGenerate').addEventListener('click', handleGenerate);
+
+    /* copy */
+    $('#replies').addEventListener('click', function(e){
+      var b = e.target.closest('.r-copy');
+      if(!b) return;
+      handleCopy(b.getAttribute('data-copy'), b);
+    });
+
+    /* reset trial */
+    $('#resetTrial').addEventListener('click', function(){
+      trial = { date: todayKey(), used: 0 };
+      saveTrial();
+      syncTrial();
+      toast('체험 횟수를 3건으로 초기화했어요');
+    });
+
+    /* modal close */
+    $('#payModal').addEventListener('click', function(e){
+      if(e.target.closest('[data-close-modal]')) closeModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !$('#payModal').hidden) closeModal();
+    });
+  }
+
+  /* =========================================================
+     초기화
+     ========================================================= */
+  function init(){
+    trial = loadTrial();
+    state.business = $('#storeName').value.trim();
+    state.points = $('#pointsInput').value.trim();
+    state.review = $('#reviewText').value;
+    renderPresetExamples();
+    renderPointChips();
+    syncUI();
+    syncTrial();
+    updateReviewMeta();
+    bind();
+    renderResults();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
