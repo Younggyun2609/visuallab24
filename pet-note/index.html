@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5초 보호자 알림장 — 애견미용·펫호텔 알림·재방문 안내 | 비주얼랩24</title>
+<meta name="description" content="강아지 이름과 오늘 케어를 톡톡 누르면 5초 만에 다정한 보호자 알림장이 완성됩니다. 말투 3종, 다음 미용·케어 권장일 자동 계산, 카톡 복사·보호자용 모바일 링크까지 무료 체험. 정식 플랜 월 19,000원.">
+<meta name="theme-color" content="#070709">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5초 보호자 알림장 | 비주얼랩24 펫노트">
+<meta property="og:description" content="누르면 끝나는 보호자 알림장. 말투 3종·재방문 권장일 자동 계산·카톡 복사·보호자용 모바일 링크. 무료 체험.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* =========================================================
+   비주얼랩24 펫노트 — 5초 보호자 알림장 (무료 체험 MVP, 단일 파일)
+   · 서버 없음: 알림장 링크(?n=)에 내용이 Base64url 로 담김
+   ========================================================= */
+:root{
+  --bg:#070709;--bg-2:#0C0C10;--panel:#111116;
+  --line:rgba(255,255,255,.10);--line-2:rgba(255,255,255,.19);
+  --text:#F5F5F7;--mute:#9A9AA3;--dim:#6C6C76;
+  --gold:#E5C158;--gold-2:#C9A63E;--gold-soft:rgba(229,193,88,.12);
+  --good:#6FCB97;--ok:#F2C35A;--warn:#FF8A76;
+  --cream:#FBF4E8;--cream-2:#F4E9D4;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Instrument Serif",Garamond,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{
+  margin:0;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip;
+  background:radial-gradient(900px 520px at 82% -6%,rgba(229,193,88,.08),transparent 60%),var(--bg);
+}
+body.mode-guardian{background:var(--cream)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,dl,dd,dt,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+[hidden]{display:none!important}
+::selection{background:rgba(229,193,88,.24);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.p-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.p-wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3.4vw,40px)}
+
+/* ---------- ribbon ---------- */
+.p-ribbon{background:#0B0B0F;border-bottom:1px solid rgba(229,193,88,.22);font-size:11.5px;color:#C9C4B5}
+.p-ribbon-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px;padding-block:5px;max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3.4vw,40px)}
+.p-ribbon-tag{display:inline-flex;align-items:center;height:19px;padding:0 8px;border-radius:999px;background:var(--gold);color:#17140A;font-weight:800;font-size:10px;letter-spacing:.02em;flex:none}
+.p-ribbon-txt{flex:1;min-width:0;color:#CFC9B9;letter-spacing:-.005em}
+.p-ribbon-txt b{color:#fff;font-weight:700}
+.p-ribbon-link{color:#EDD9A8;font-weight:600;white-space:nowrap}
+.p-ribbon-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.p-ribbon-dot{width:3px;height:3px;border-radius:50%;background:#5A5446;flex:none}
+
+/* ---------- header ---------- */
+.p-head{position:sticky;top:0;z-index:60;background:rgba(8,8,11,.86);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);border-bottom:1px solid var(--line)}
+.p-head-in{display:flex;align-items:center;justify-content:space-between;height:56px;gap:14px}
+.p-brand{display:flex;flex-direction:column;gap:2px;line-height:1.05;flex:none}
+.p-brand b{display:flex;align-items:baseline;gap:6px;font-size:16px;font-weight:700;letter-spacing:-.03em;color:#fff}
+.p-brand b i{font-style:normal;font-weight:600;font-size:11px;color:var(--gold);letter-spacing:-.01em}
+.p-brand span{font-size:8.5px;letter-spacing:.16em;color:var(--dim)}
+.p-nav{display:flex;align-items:center;gap:20px}
+.p-nav a{font-size:12.5px;color:#B8B8C0;font-weight:500;transition:color .2s}
+.p-nav a:hover{color:#fff}
+.p-nav-cta{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid rgba(229,193,88,.4);border-radius:9px;color:#F2D88E!important;font-weight:700;background:rgba(229,193,88,.06);transition:background .2s,border-color .2s}
+.p-nav-cta:hover{background:rgba(229,193,88,.14);border-color:var(--gold)}
+
+/* ---------- hero ---------- */
+.p-hero{padding:26px 0 14px}
+.p-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:8px}
+.p-eyebrow::before{content:"";width:18px;height:1px;background:currentColor;flex:none}
+.p-hero h1{margin-top:10px;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.045em;font-weight:800;color:#FAF8F2}
+.p-hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);letter-spacing:-.01em}
+.p-sub{margin-top:10px;max-width:66ch;font-size:13.5px;line-height:1.7;color:var(--mute)}
+.p-hero-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.p-hero-pills li{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;font-size:11px;color:#D5D2C7}
+.p-hero-pills i{width:4px;height:4px;border-radius:50%;background:var(--gold);flex:none}
+
+/* ---------- studio grid ---------- */
+.p-studio{padding-top:8px}
+.p-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:18px;align-items:start}
+.p-editor-col{display:grid;gap:12px;min-width:0}
+.p-card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:18px;padding:15px 16px 16px;min-width:0}
+.p-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.p-card-head h2{font-size:13.5px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#F3F1EA}
+.p-card-head h2 span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(229,193,88,.4);padding:2px 6px;border-radius:5px;font-weight:600}
+.p-card-head p{font-size:10.5px;color:var(--dim);margin-left:auto;text-align:right}
+
+/* fields */
+.p-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p-field{display:grid;gap:5px;min-width:0}
+.p-field + .p-field{margin-top:10px}
+.p-two .p-field + .p-field{margin-top:0}
+.p-field label,.p-label{font-size:11.5px;font-weight:600;color:#D6D3C8;letter-spacing:-.01em;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.p-field label em{font-style:normal;color:var(--gold)}
+.p-label small{font-weight:500;font-size:10px;color:var(--dim)}
+.p-in{width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid var(--line-2);border-radius:10px;background:rgba(255,255,255,.035);color:#F5F3EC;font:inherit;font-size:13px;letter-spacing:-.01em;transition:border-color .18s,background .18s}
+.p-in::placeholder{color:#6A6A72}
+.p-in:hover{border-color:rgba(255,255,255,.28)}
+.p-in:focus{outline:none;border-color:var(--gold);background:rgba(229,193,88,.05)}
+.p-hint{margin-top:2px;font-size:10px;line-height:1.55;color:var(--dim);letter-spacing:-.005em}
+
+/* care chips */
+.p-care-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.p-care{position:relative;display:flex;align-items:center;gap:7px;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);font-size:12.5px;font-weight:600;color:#D9D6CC;text-align:left;letter-spacing:-.02em;transition:border-color .18s,background .18s,color .18s;min-width:0}
+.p-care span{font-size:17px;line-height:1;flex:none}
+.p-care:hover{border-color:var(--line-2)}
+.p-care.is-on{border-color:var(--gold);background:linear-gradient(180deg,rgba(229,193,88,.14),rgba(229,193,88,.04));color:#FFF7E2;box-shadow:0 0 0 1px rgba(229,193,88,.18)}
+.p-care.is-on::after{content:"✓";position:absolute;right:8px;top:6px;font-size:9px;font-weight:800;color:var(--gold)}
+
+/* status segmented */
+.p-stat-rows{display:grid;gap:8px}
+.p-stat-row{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:8px}
+#intervalSeg{grid-template-columns:repeat(5,minmax(0,1fr))}
+.p-stat-name{font-size:12px;font-weight:600;color:#CFCCC2;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.p-stat-name span{font-size:14px;line-height:1}
+.p-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.02);min-width:0}
+.p-seg button{height:34px;border-radius:8px;font-size:12px;font-weight:600;color:var(--mute);transition:background .18s,color .18s;letter-spacing:-.01em;min-width:0;white-space:nowrap}
+.p-seg button:hover{color:#E8E5DA}
+.p-seg button.is-on[data-val="good"]{background:rgba(111,203,151,.18);color:#A9EBC6;box-shadow:inset 0 0 0 1px rgba(111,203,151,.45)}
+.p-seg button.is-on[data-val="ok"]{background:rgba(242,195,90,.18);color:#F7D68C;box-shadow:inset 0 0 0 1px rgba(242,195,90,.45)}
+.p-seg button.is-on[data-val="warn"]{background:rgba(255,138,118,.18);color:#FFB2A4;box-shadow:inset 0 0 0 1px rgba(255,138,118,.45)}
+
+/* note chips + memo */
+.p-note-chips{display:flex;flex-wrap:wrap;gap:6px}
+.p-note-chip{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:600;color:#C9C6BC;background:rgba(255,255,255,.02);transition:border-color .18s,background .18s,color .18s}
+.p-note-chip::before{content:"+";font-weight:700;color:var(--dim)}
+.p-note-chip:hover{border-color:var(--line-2)}
+.p-note-chip.is-on{border-color:rgba(229,193,88,.65);background:rgba(229,193,88,.13);color:#FBEBC2}
+.p-note-chip.is-on::before{content:"✓";color:var(--gold)}
+.p-memo{width:100%;min-height:66px;margin-top:9px;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:rgba(255,255,255,.035);color:#F5F3EC;font:inherit;font-size:12.5px;line-height:1.6;resize:vertical;transition:border-color .18s}
+.p-memo::placeholder{color:#6A6A72}
+.p-memo:focus{outline:none;border-color:var(--gold);background:rgba(229,193,88,.05)}
+
+/* next date */
+.p-next-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:10px;align-items:end}
+.p-next-out{margin-top:11px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed rgba(229,193,88,.35);border-radius:12px;background:rgba(229,193,88,.05)}
+.p-next-out b{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.02em;flex:none}
+.p-next-out span{font-size:13px;font-weight:700;color:#FAF8F2;letter-spacing:-.02em}
+.p-next-out small{font-size:10.5px;color:var(--mute);margin-left:auto}
+
+/* tone */
+.p-tone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.p-tone-btn{height:40px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);font-size:12.5px;font-weight:600;color:#C9C6BC;transition:border-color .18s,background .18s,color .18s;letter-spacing:-.02em;min-width:0}
+.p-tone-btn:hover{border-color:var(--line-2);color:#fff}
+.p-tone-btn.is-on{border-color:var(--gold);background:linear-gradient(180deg,rgba(229,193,88,.16),rgba(229,193,88,.05));color:#FFF3D2;box-shadow:0 0 0 1px rgba(229,193,88,.2)}
+
+/* actions */
+.p-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p-btn-gold,.p-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;transition:transform .18s,background .18s,border-color .18s,color .18s;white-space:nowrap;min-width:0}
+.p-btn-gold{background:var(--gold);color:#17140A}
+.p-btn-gold:hover{background:#F0D274;transform:translateY(-1px)}
+.p-btn-gold.is-done{background:#8FD3AC;color:#0E2A1C}
+.p-btn-line{border:1px solid rgba(229,193,88,.42);color:#F2D88E;background:rgba(229,193,88,.06)}
+.p-btn-line:hover{background:rgba(229,193,88,.14);border-color:var(--gold);color:#fff}
+.p-btn-line.is-done{background:rgba(143,211,172,.16);border-color:rgba(143,211,172,.55);color:#B4F0CE}
+.p-linkbox{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);display:grid;gap:8px}
+.p-share-url{font-family:var(--mono);font-size:10.5px;height:38px;color:#D8D5CA}
+.p-linkbox-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.p-mini-btn{display:inline-flex;align-items:center;height:32px;padding:0 11px;border:1px solid var(--line-2);border-radius:9px;font-size:11.5px;font-weight:600;color:#E6E3D9;background:rgba(255,255,255,.03);transition:border-color .18s,color .18s}
+.p-mini-btn:hover{border-color:var(--gold);color:#fff}
+.p-open-link{font-size:11.5px;font-weight:600;color:#F2D88E}
+.p-open-link:hover{text-decoration:underline;text-underline-offset:3px}
+.p-hint-inline{font-size:10px;color:var(--dim);margin-left:auto}
+
+/* ---------- preview ---------- */
+.p-preview-col{position:sticky;top:70px;min-width:0}
+.p-pv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.p-pv-title{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+.p-pv-dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(111,203,151,.16);flex:none}
+.p-pv-title b{font-size:12.5px;font-weight:700;color:#F3F1EA;letter-spacing:-.02em}
+.p-pv-sub{font-size:10px;color:var(--dim)}
+.p-pv-flag{font-size:10px;font-weight:700;color:#17140A;background:var(--gold);padding:3px 9px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap}
+.p-phone{border:1px solid var(--line-2);border-radius:22px;background:#0B0B0F;padding:8px;box-shadow:0 30px 60px -34px rgba(0,0,0,.8);overflow:hidden}
+.p-phone-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 8px}
+.p-phone-bar b{font-size:12px;font-weight:700;color:#EDEAE0;letter-spacing:-.02em}
+.p-phone-bar span{font-size:9.5px;font-family:var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.p-chat{height:500px;overflow-y:auto;border-radius:15px;padding:14px 12px 18px;background:#AFC3D4;scrollbar-width:thin}
+.p-chat::-webkit-scrollbar{width:5px}
+.p-chat::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:999px}
+.p-chat-day{width:fit-content;margin:0 auto 12px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.14);color:#fff;font-size:10px;font-weight:600;letter-spacing:-.01em}
+.p-chat-row{display:flex;align-items:flex-start;gap:7px}
+.p-chat-avatar{width:32px;height:32px;border-radius:50%;background:#FFF8E8;display:grid;place-items:center;font-size:17px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.p-chat-col{min-width:0;display:grid;gap:4px;max-width:calc(100% - 42px)}
+.p-chat-name{font-size:10px;font-weight:700;color:#33414F;letter-spacing:-.01em}
+.p-bubble{background:#fff;color:#1F2429;border-radius:4px 14px 14px 14px;padding:11px 12px;font-size:12.5px;line-height:1.62;letter-spacing:-.012em;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.p-pv-note{margin-top:9px;font-size:10.5px;line-height:1.6;color:var(--dim);text-align:center}
+
+/* ---------- plans ---------- */
+.p-plans{padding-block:44px 48px;margin-top:26px;border-top:1px solid var(--line)}
+.p-plans-head{margin-bottom:18px}
+.p-plans-head h2{margin-top:8px;font-size:clamp(22px,3.2vw,32px);letter-spacing:-.04em;line-height:1.25;color:#FAF8F2;font-weight:800}
+.p-plans-head h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
+.p-plans-head p{margin-top:8px;font-size:12.5px;line-height:1.65;color:var(--mute);max-width:64ch}
+.p-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p-plan{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));display:flex;flex-direction:column;min-width:0}
+.p-plan-main{border-color:rgba(229,193,88,.42);background:linear-gradient(180deg,rgba(229,193,88,.09),rgba(229,193,88,.02));box-shadow:0 20px 50px -34px rgba(229,193,88,.4)}
+.p-plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.p-plan-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;font-weight:700}
+.p-plan-tag-alt{color:#B9B6C9}
+.p-plan-free{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--gold);color:#17140A}
+.p-plan-soon{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#D9D6CC}
+.p-plan h3{margin-top:9px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:#F8F6F0}
+.p-plan-price{margin-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.p-plan-price b{font-size:26px;font-weight:800;letter-spacing:-.04em;color:#fff}
+.p-plan-price span{font-size:10.5px;color:var(--mute)}
+.p-plan-list{margin-top:12px;display:grid;gap:6px;flex:1}
+.p-plan-list li{position:relative;padding-left:15px;font-size:11.5px;line-height:1.55;color:#C9C6BC}
+.p-plan-list li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.p-plan .p-btn-gold,.p-plan .p-btn-line{margin-top:14px;height:42px;font-size:12.5px}
+.p-plan-note{margin-top:8px;font-size:9.5px;color:var(--dim);line-height:1.55}
+
+/* footer */
+.p-foot{border-top:1px solid var(--line);padding:20px 0 30px;font-size:10.5px;line-height:1.7;color:var(--dim)}
+.p-foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.p-foot a{color:#C9C6BC}
+.p-foot a:hover{color:var(--gold)}
+.p-foot-note{max-width:78ch;margin-top:4px}
+
+/* mobile bar + toast */
+.p-mobile-bar{display:none}
+.p-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);z-index:120;background:#1E1E24;border:1px solid rgba(229,193,88,.45);color:#F6F1E6;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis}
+.p-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* =========================================================
+   GUARDIAN VIEW (?n=...) — 보호자용 모바일 알림장 카드
+   ========================================================= */
+.g-wrap{max-width:560px;margin-inline:auto;padding:0 16px 40px;color:#2A241C;font-family:var(--sans);letter-spacing:-.012em}
+.g-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 2px 12px}
+.g-brand{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#4A3A22}
+.g-badge{font-size:11px;font-weight:700;color:#7A5A1F;background:#F5E3B8;padding:4px 10px;border-radius:999px}
+.g-date{margin:6px 2px 12px;font-size:13px;font-weight:700;color:#8A6A2E;letter-spacing:-.01em}
+.g-card{background:#FFFDF8;border:1px solid #EADFC8;border-radius:20px;padding:18px;box-shadow:0 18px 40px -30px rgba(90,60,10,.35);margin-bottom:12px}
+.g-hero{text-align:center;padding:24px 18px 22px;background:radial-gradient(220px 140px at 50% 0%,#FFF1CF,transparent 70%),#FFFDF8}
+.g-avatar{width:74px;height:74px;margin:0 auto 10px;border-radius:50%;background:#FFF1CF;display:grid;place-items:center;font-size:38px;border:2px solid #F1D89B;box-shadow:0 8px 18px -10px rgba(160,110,20,.45)}
+.g-hero h1{font-size:28px;font-weight:800;letter-spacing:-.04em;color:#2A241C;line-height:1.2}
+.g-breed{margin-top:3px;font-size:14px;color:#8A7A5E;font-weight:600}
+.g-to{margin-top:10px;font-size:15px;font-weight:700;color:#7A5A1F}
+.g-sec-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#8A6A2E;letter-spacing:-.01em;margin-bottom:10px}
+.g-care-list{display:flex;flex-wrap:wrap;gap:7px}
+.g-care-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#FFF3D9;border:1px solid #F0DDB2;font-size:14px;font-weight:700;color:#4A3A22}
+.g-empty{font-size:14px;color:#8A7A5E}
+.g-status-list{display:grid;gap:8px}
+.g-status-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:13px;background:#FBF6EA;border:1px solid #F0E6D0}
+.g-status-list span{font-size:15px;font-weight:600;color:#4A3A22;display:flex;align-items:center;gap:7px}
+.g-pill{font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px}
+.g-pill.is-good{background:#DDF3E6;color:#1D6B44}
+.g-pill.is-ok{background:#FBEFC8;color:#836009}
+.g-pill.is-warn{background:#FFE1DA;color:#A33A26}
+.g-note-list{display:grid;gap:7px}
+.g-note-list li{position:relative;padding-left:16px;font-size:15px;line-height:1.6;color:#3A2F22}
+.g-note-list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#E0B24E}
+.g-next{background:linear-gradient(160deg,#FFF5DC,#FFE9B8);border:1px solid #EBCF8F;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 18px 40px -30px rgba(90,60,10,.4)}
+.g-next-label{font-size:12px;font-weight:800;color:#8A6A2E;letter-spacing:.02em}
+.g-next-date{margin-top:4px;font-size:26px;font-weight:800;letter-spacing:-.04em;color:#3A2A0C;line-height:1.25}
+.g-next-date span{font-size:15px;font-weight:700;color:#8A6A2E;margin-left:4px}
+.g-next-sub{margin-top:6px;font-size:13.5px;line-height:1.55;color:#6D5522;font-weight:500}
+.g-msg-text{background:#FFF8E8;border:1px solid #F0E1BF;border-radius:14px;padding:14px;font-size:15px;line-height:1.7;white-space:pre-wrap;color:#33291C;word-break:break-word}
+.g-foot{padding:10px 4px 0;font-size:12px;line-height:1.7;color:#8A7A5E;text-align:center}
+.g-foot b{color:#5A4626}
+.g-err{max-width:520px;margin:60px auto;background:#FFFDF8;border:1px solid #EADFC8;border-radius:20px;padding:26px 20px;text-align:center;color:#2A241C}
+.g-err b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.g-err p{font-size:14px;color:#8A7A5E;line-height:1.65}
+.g-err a{display:inline-flex;margin-top:14px;align-items:center;height:42px;padding:0 16px;border-radius:11px;background:#E5C158;color:#17140A;font-weight:800;font-size:14px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .p-grid{grid-template-columns:1fr}
+  .p-preview-col{position:static}
+  .p-chat{height:380px}
+}
+@media (max-width:760px){
+  .p-hero{padding:20px 0 10px}
+  .p-nav a:not(.p-nav-cta){display:none}
+  .p-card{padding:14px 14px 15px;border-radius:16px}
+  .p-plans{padding-block:30px 34px;margin-top:20px}
+  .p-plan-grid{grid-template-columns:1fr}
+  .p-foot{padding-bottom:86px}
+  .p-mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,11,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .p-mb-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;height:46px;border-radius:12px;border:1px solid var(--line-2);font-size:13.5px;font-weight:700;color:#E6E3D9;background:rgba(255,255,255,.04);min-width:0}
+  .p-mb-main{background:var(--gold);color:#17140A;border-color:var(--gold)}
+  .p-mb-btn.is-done{background:#8FD3AC;border-color:#8FD3AC;color:#0E2A1C}
+  .p-toast{bottom:78px}
+  .p-toast.is-on{bottom:78px}
+  .p-card-head p{display:none}
+}
+@media (max-width:520px){
+  .p-two{grid-template-columns:1fr}
+  .p-next-grid{grid-template-columns:1fr}
+  .p-actions-row{grid-template-columns:1fr}
+  .p-stat-row{grid-template-columns:76px minmax(0,1fr)}
+  .p-care{min-height:46px;padding:7px 8px;font-size:12px;gap:6px}
+  .p-care.is-on::after{display:none}
+  .p-chat{height:340px}
+  .p-pv-note{font-size:10px}
+  .p-hero h1{font-size:27px}
+}
+@media (max-width:360px){
+  .p-care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     GUARDIAN VIEW (only when ?n=...)
+     ========================================================= -->
+<div id="guardianView" hidden></div>
+
+<!-- =========================================================
+     APP VIEW — 사장님·선생님 화면
+     ========================================================= -->
+<div id="appView">
+
+  <div class="p-ribbon">
+    <div class="p-ribbon-in">
+      <span class="p-ribbon-tag">무료 체험</span>
+      <span class="p-ribbon-txt">지금은 모든 기능 무료 · 정식 플랜(<b>자동 카톡 발송·고객 DB 관리</b>)은 <b>월 19,000원</b>으로 준비 중</span>
+      <a href="#plans" class="p-ribbon-link">요금 보기</a>
+    </div>
+  </div>
+
+  <header class="p-head">
+    <div class="p-wrap p-head-in">
+      <a class="p-brand" href="../index.html" aria-label="비주얼랩24">
+        <b>비주얼랩24<i>펫노트</i></b><span>VISUAL LAB 24 · PET NOTE</span>
+      </a>
+      <nav class="p-nav" aria-label="바로가기">
+        <a href="#studio">알림장 만들기</a>
+        <a href="#plans">요금</a>
+        <a href="../demos/" class="p-nav-cta">웹스튜디오 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="p-hero">
+    <div class="p-wrap">
+      <p class="p-eyebrow">FREE TRIAL MVP · 5초 보호자 알림장</p>
+      <h1>미용 끝난 우리 아가, 5초면 <em>보호자님께 알림장</em>.</h1>
+      <p class="p-sub">강아지 이름과 오늘 케어를 톡톡 누르면, 카톡에 그대로 붙여넣을 수 있는 다정한 알림장이 완성됩니다. 말투 3종, 다음 미용·케어 권장일 자동 계산, 보호자용 모바일 링크까지.</p>
+      <ul class="p-hero-pills">
+        <li><i aria-hidden="true"></i>지금은 무료 체험 · 정식 플랜 월 19,000원 (준비 중)</li>
+        <li><i aria-hidden="true"></i>케어 6종 · 상태 3종</li>
+        <li><i aria-hidden="true"></i>말투 3종 (다정해요·깔끔해요·사진캡션용)</li>
+        <li><i aria-hidden="true"></i>서버 없이 링크 하나로 공유</li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="p-wrap">
+    <section class="p-studio" id="studio" aria-label="보호자 알림장 만들기">
+      <div class="p-grid">
+
+        <!-- ============ EDITOR COLUMN ============ -->
+        <div class="p-editor-col">
+
+          <!-- STEP 1: dog info -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2><span>STEP 1</span> 우리 아가 정보</h2>
+              <p>예시로 채워 두었어요 — 우리 아이 이름으로 바꿔 보세요</p>
+            </div>
+            <div class="p-two">
+              <div class="p-field">
+                <label for="dogName">강아지 이름 <em>*</em></label>
+                <input id="dogName" class="p-in" type="text" maxlength="12" value="초코" placeholder="예: 초코" autocomplete="off">
+              </div>
+              <div class="p-field">
+                <label for="breed">견종</label>
+                <input id="breed" class="p-in" type="text" maxlength="16" value="말티즈" placeholder="예: 말티즈" autocomplete="off">
+              </div>
+            </div>
+            <div class="p-two" style="margin-top:10px">
+              <div class="p-field">
+                <label for="guardian">보호자 호칭</label>
+                <input id="guardian" class="p-in" type="text" maxlength="14" value="초코 엄마" placeholder="예: 초코 엄마" autocomplete="off">
+              </div>
+              <div class="p-field">
+                <label for="salon">가게 이름 (알림장 서명)</label>
+                <input id="salon" class="p-in" type="text" maxlength="20" value="멍케어 살롱" placeholder="예: 멍케어 살롱" autocomplete="off">
+              </div>
+            </div>
+            <p class="p-hint">보호자 호칭을 비워 두면 ‘초코 보호자님’으로 보내 드려요. 가게 이름을 비우면 서명 없이 나갑니다.</p>
+          </div>
+
+          <!-- STEP 2: today's care -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2><span>STEP 2</span> 오늘 케어</h2>
+              <p>받은 만큼 톡톡 눌러 주세요 (여러 개 선택)</p>
+            </div>
+            <div class="p-care-grid" id="careGrid" role="group" aria-label="오늘 케어 선택">
+              <button type="button" class="p-care" data-care="bath" aria-pressed="false"><span aria-hidden="true">🛁</span>목욕</button>
+              <button type="button" class="p-care is-on" data-care="full" aria-pressed="true"><span aria-hidden="true">✂️</span>전체미용</button>
+              <button type="button" class="p-care" data-care="hyg" aria-pressed="false"><span aria-hidden="true">🐾</span>위생미용</button>
+              <button type="button" class="p-care" data-care="hotel" aria-pressed="false"><span aria-hidden="true">🏨</span>호텔 1박</button>
+              <button type="button" class="p-care" data-care="walk" aria-pressed="false"><span aria-hidden="true">🦮</span>산책</button>
+              <button type="button" class="p-care" data-care="snack" aria-pressed="false"><span aria-hidden="true">🦴</span>간식</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: status -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2><span>STEP 3</span> 오늘 컨디션·식사·배변</h2>
+              <p>좋음 / 보통 / 주의 중 하나를 골라 주세요</p>
+            </div>
+            <div class="p-stat-rows">
+              <div class="p-stat-row" data-stat="k" role="group" aria-label="오늘 컨디션">
+                <span class="p-stat-name"><span aria-hidden="true">🐶</span>컨디션</span>
+                <div class="p-seg">
+                  <button type="button" data-val="good" class="is-on" aria-pressed="true">좋음</button>
+                  <button type="button" data-val="ok" aria-pressed="false">보통</button>
+                  <button type="button" data-val="warn" aria-pressed="false">주의</button>
+                </div>
+              </div>
+              <div class="p-stat-row" data-stat="m" role="group" aria-label="오늘 식사">
+                <span class="p-stat-name"><span aria-hidden="true">🍚</span>식사</span>
+                <div class="p-seg">
+                  <button type="button" data-val="good" class="is-on" aria-pressed="true">좋음</button>
+                  <button type="button" data-val="ok" aria-pressed="false">보통</button>
+                  <button type="button" data-val="warn" aria-pressed="false">주의</button>
+                </div>
+              </div>
+              <div class="p-stat-row" data-stat="p" role="group" aria-label="오늘 배변">
+                <span class="p-stat-name"><span aria-hidden="true">💩</span>배변</span>
+                <div class="p-seg">
+                  <button type="button" data-val="good" class="is-on" aria-pressed="true">좋음</button>
+                  <button type="button" data-val="ok" aria-pressed="false">보통</button>
+                  <button type="button" data-val="warn" aria-pressed="false">주의</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: notes -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2><span>STEP 4</span> 특이사항</h2>
+              <p>해당하는 항목을 누르고, 더 적을 내용은 메모에</p>
+            </div>
+            <div class="p-note-chips" id="noteChips" role="group" aria-label="특이사항 선택">
+              <button type="button" class="p-note-chip" data-note="tangle" aria-pressed="false">엉킴 있음</button>
+              <button type="button" class="p-note-chip" data-note="skin" aria-pressed="false">피부 발적</button>
+              <button type="button" class="p-note-chip" data-note="nail" aria-pressed="false">발톱 길음</button>
+              <button type="button" class="p-note-chip" data-note="ear" aria-pressed="false">귀 냄새</button>
+              <button type="button" class="p-note-chip" data-note="tear" aria-pressed="false">눈물자국</button>
+              <button type="button" class="p-note-chip" data-note="shy" aria-pressed="false">살짝 긴장</button>
+              <button type="button" class="p-note-chip" data-note="teeth" aria-pressed="false">양치 필요</button>
+            </div>
+            <textarea id="memo" class="p-memo" maxlength="120" placeholder="예: 오른쪽 귀를 자꾸 긁어요. 빗질을 꼼꼼히 해 드렸어요. (선택)"></textarea>
+          </div>
+
+          <!-- STEP 5: next visit -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2><span>STEP 5</span> 다음 미용·케어 권장일</h2>
+              <p>재방문 안내 문구가 자동으로 계산돼요</p>
+            </div>
+            <div class="p-next-grid">
+              <div class="p-field">
+                <span class="p-label" id="intervalLabel">권장 주기</span>
+                <div class="p-seg" id="intervalSeg" role="group" aria-labelledby="intervalLabel">
+                  <button type="button" data-weeks="2" aria-pressed="false">2주</button>
+                  <button type="button" data-weeks="3" aria-pressed="false">3주</button>
+                  <button type="button" data-weeks="4" class="is-on" aria-pressed="true">4주</button>
+                  <button type="button" data-weeks="6" aria-pressed="false">6주</button>
+                  <button type="button" data-weeks="8" aria-pressed="false">8주</button>
+                </div>
+              </div>
+              <div class="p-field">
+                <label for="baseDate">기준일 (오늘)</label>
+                <input id="baseDate" class="p-in" type="date">
+              </div>
+            </div>
+            <div class="p-next-out" aria-live="polite">
+              <b>📅 다음 권장일</b>
+              <span id="nextDateText">—</span>
+              <small id="nextDateSub"></small>
+            </div>
+          </div>
+
+          <!-- tone -->
+          <div class="p-card">
+            <div class="p-card-head">
+              <h2>말투 고르기</h2>
+              <p>같은 내용도 말투가 바뀌어요</p>
+            </div>
+            <div class="p-tone" id="toneTabs" role="group" aria-label="말투 선택">
+              <button type="button" class="p-tone-btn is-on" data-tone="warm" aria-pressed="true">다정해요</button>
+              <button type="button" class="p-tone-btn" data-tone="clean" aria-pressed="false">깔끔해요</button>
+              <button type="button" class="p-tone-btn" data-tone="caption" aria-pressed="false">사진캡션용</button>
+            </div>
+            <p class="p-hint">[알림장 복사]와 [보호자용 링크] 모두 지금 고른 말투로 만들어져요.</p>
+          </div>
+
+          <!-- actions -->
+          <div class="p-card">
+            <div class="p-actions-row">
+              <button type="button" class="p-btn-gold" id="copyNote">📋 알림장 복사</button>
+              <button type="button" class="p-btn-line" id="makeLink">🔗 보호자용 링크 생성</button>
+            </div>
+            <div class="p-linkbox" id="linkBox" hidden>
+              <label class="p-sr" for="shareUrl">보호자용 알림장 링크</label>
+              <input id="shareUrl" class="p-in p-share-url" type="text" readonly>
+              <div class="p-linkbox-foot">
+                <button type="button" class="p-mini-btn" id="copyLink">링크 복사</button>
+                <a class="p-open-link" id="openLink" href="#" target="_blank" rel="noopener">보호자 화면 열어보기 ↗</a>
+                <span class="p-hint-inline">내용을 고치면 [링크 다시 만들기]를 눌러 주세요.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ============ PREVIEW COLUMN ============ -->
+        <aside class="p-preview-col" id="previewCol" aria-label="실시간 알림장 미리보기">
+          <div class="p-pv-head">
+            <div class="p-pv-title">
+              <span class="p-pv-dot" aria-hidden="true"></span><b>실시간 미리보기</b><span class="p-pv-sub">보호자 카톡에 이렇게 보여요</span>
+            </div>
+            <span class="p-pv-flag" id="toneFlag">다정해요</span>
+          </div>
+          <div class="p-phone">
+            <div class="p-phone-bar"><b id="chatRoom">초코 엄마</b><span>KAKAO PREVIEW</span></div>
+            <div class="p-chat" id="chatScroll">
+              <div class="p-chat-day" id="chatDay">2026년 12월 18일 금요일</div>
+              <div class="p-chat-row">
+                <div class="p-chat-avatar" aria-hidden="true">🐶</div>
+                <div class="p-chat-col">
+                  <span class="p-chat-name" id="chatName">멍케어 살롱</span>
+                  <div class="p-bubble" id="noteBubble"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="p-pv-note">복사한 알림장을 카톡에 붙여넣으면 이 모습 그대로 전송돼요. [보호자용 링크]를 누르면 보호자 폰에서 알림장 카드가 열려요.</p>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- pricing -->
+    <section class="p-plans" id="plans" aria-labelledby="plansTitle">
+      <div class="p-plans-head">
+        <p class="p-eyebrow">PRICING</p>
+        <h2 id="plansTitle">무료 체험으로 먼저, 매장에는 <em>월 19,000원</em> 정식 플랜.</h2>
+        <p>지금 이 페이지는 가입·결제 없는 무료 체험(MVP)입니다. 아래 정식 플랜은 자동 카톡 발송·고객 DB 관리까지 붙은 유료 플랜으로, 아직 준비 중이며 결제도 연결되어 있지 않습니다.</p>
+      </div>
+      <div class="p-plan-grid">
+        <div class="p-plan">
+          <div class="p-plan-top">
+            <span class="p-plan-tag p-plan-tag-alt">무료 체험 · 지금 이 페이지</span>
+            <span class="p-plan-free">0원 · 결제 없음</span>
+          </div>
+          <h3>지금 바로 쓰는 무료 체험</h3>
+          <p class="p-plan-price"><b>0원</b><span>가입·결제 없이 지금 그대로 사용</span></p>
+          <ul class="p-plan-list">
+            <li>오늘 케어·상태·특이사항을 눌러 5초 만에 알림장 완성</li>
+            <li>말투 3종 (다정해요 · 깔끔해요 · 사진캡션용)</li>
+            <li>다음 미용·케어 권장일 자동 계산 + 재방문 안내 문구</li>
+            <li>알림장 복사 · 보호자용 모바일 알림장 링크(?n=)</li>
+            <li>서버 저장 없음 — 입력 내용은 링크에만 담겨요</li>
+          </ul>
+          <a href="#studio" class="p-btn-gold">위에서 무료로 만들어 보기 ↑</a>
+          <p class="p-plan-note">* 무료 체험은 이 페이지에서 지금 쓰는 모든 기능이 전부이며, 비용이 들지 않습니다.</p>
+        </div>
+        <div class="p-plan p-plan-main">
+          <div class="p-plan-top">
+            <span class="p-plan-tag">정식 플랜 · 준비 중</span>
+            <span class="p-plan-soon">결제 미연결</span>
+          </div>
+          <h3>매장 운영을 자동으로 — 자동 카톡 발송·고객 DB</h3>
+          <p class="p-plan-price"><b>월 19,000원</b><span>정식 출시 시 · 지금은 결제되지 않아요</span></p>
+          <ul class="p-plan-list">
+            <li>보호자 카카오톡(알림톡)으로 알림장 <b>자동 발송</b></li>
+            <li><b>고객 DB 관리</b> — 방문 이력·견종·특이사항·보호자 연락처 저장</li>
+            <li>다음 미용일 <b>재방문 알림</b> 자동 발송</li>
+            <li>미용 사진 첨부 발송 · 단골 고객 관리</li>
+          </ul>
+          <a href="../demos/" class="p-btn-line">도입 문의 · 비주얼랩24 웹스튜디오 ↗</a>
+          <p class="p-plan-note">* 자동 카톡 발송과 고객 DB는 아직 구현 전인 정식 플랜 기능입니다. 현재 페이지에서 결제나 개인정보 저장은 일어나지 않습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="p-foot">
+    <div class="p-wrap p-foot-in">
+      <p>© 2026 비주얼랩24 · <a href="../index.html">홈</a> · <a href="../demos/">데모 허브</a> · <a href="#plans">요금</a></p>
+      <p class="p-foot-note">이 페이지는 브라우저에서만 동작하는 무료 체험 MVP입니다. 입력한 내용은 서버에 저장되지 않고 알림장 링크(?n=)에만 담겨 보호자에게 전달됩니다. 정식 플랜의 자동 카톡 발송·고객 DB 관리는 아직 준비 중입니다.</p>
+    </div>
+  </footer>
+
+  <div class="p-mobile-bar" aria-label="빠른 이동">
+    <a href="#previewCol" class="p-mb-btn">미리보기</a>
+    <button type="button" class="p-mb-btn p-mb-main" id="mbCopy">알림장 복사</button>
+  </div>
+</div>
+
+<div class="p-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= utils ================= */
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  };
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('is-on'); }, 2200);
+  }
+
+  /* ================= base64url (UTF-8) ================= */
+  function b64urlEncode(obj){
+    var json = JSON.stringify(obj);
+    var bytes = new TextEncoder().encode(json);
+    var bin = '';
+    for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+  function b64urlDecode(str){
+    try{
+      var s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+      while(s.length % 4) s += '=';
+      var bin = atob(s);
+      var bytes = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }catch(e){ return null; }
+  }
+
+  /* ================= meta ================= */
+  var CARE_META = {
+    bath:  { label: '목욕',     emoji: '🛁', groom: true },
+    full:  { label: '전체미용', emoji: '✂️', groom: true },
+    hyg:   { label: '위생미용', emoji: '🐾', groom: true },
+    hotel: { label: '호텔 1박', emoji: '🏨' },
+    walk:  { label: '산책',     emoji: '🦮' },
+    snack: { label: '간식',     emoji: '🦴' }
+  };
+  var CARE_ORDER = ['bath', 'full', 'hyg', 'hotel', 'walk', 'snack'];
+
+  var NOTE_META = {
+    tangle: { label: '엉킴 있음',  warm: '엉킴이 조금 있어서 빗질을 꼼꼼히 해 드렸어요', clean: '엉킴 있음 — 빗질 후 정리 완료', cap: '엉킴 정리 끝' },
+    skin:   { label: '피부 발적',  warm: '피부가 살짝 붉어 보이는 곳이 있었어요',       clean: '피부 발적 소견 — 지켜봐 주세요', cap: '피부 체크' },
+    nail:   { label: '발톱 길음',  warm: '발톱이 조금 길어서 깔끔하게 정리해 드렸어요', clean: '발톱 길음 — 짧게 정리 완료', cap: '발톱 정리' },
+    ear:    { label: '귀 냄새',    warm: '귀에서 냄새가 조금 나서 귀 청소를 해 드렸어요', clean: '귀 냄새 — 귀 청소 완료', cap: '귀 청소' },
+    tear:   { label: '눈물자국',   warm: '눈물자국을 부드럽게 닦아 드렸어요',           clean: '눈물자국 — 세정 완료', cap: '눈물자국 케어' },
+    shy:    { label: '살짝 긴장',  warm: '처음이라 조금 긴장했지만 금방 적응했어요',     clean: '살짝 긴장 — 금방 적응함', cap: '용감했어요' },
+    teeth:  { label: '양치 필요',  warm: '치석이 조금 보여서 집에서 양치를 신경 써 주시면 좋아요', clean: '양치 필요 — 집에서 관리 권장', cap: '양치 체크' }
+  };
+  var NOTE_ORDER = ['tangle', 'skin', 'nail', 'ear', 'tear', 'shy', 'teeth'];
+  var STATUS_LABEL = { good: '좋음', ok: '보통', warn: '주의' };
+  var TONE_LABEL = { warm: '다정해요', clean: '깔끔해요', caption: '사진캡션용' };
+
+  /* ================= dates ================= */
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function ymd(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseYMD(str){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ''));
+    if(!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if(isNaN(d.getTime())) return null;
+    d = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return d;
+  }
+  function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function josaI(ch){
+    var code = ch.charCodeAt(0);
+    if(code >= 0xAC00 && code <= 0xD7A3) return ((code - 0xAC00) % 28 === 0) ? '가' : '이';
+    return '이';
+  }
+  function nextInfo(s){
+    var base = parseYMD(s.dt) || parseYMD(ymd(new Date()));
+    var weeks = Number(s.n) || 4;
+    var nd = addDays(base, weeks * 7);
+    var wd = WD[nd.getDay()];
+    var bw = WD[base.getDay()];
+    return {
+      weeks: weeks,
+      baseFull: base.getFullYear() + '년 ' + (base.getMonth() + 1) + '월 ' + base.getDate() + '일 ' + bw + '요일',
+      baseDot: base.getFullYear() + '. ' + (base.getMonth() + 1) + '. ' + base.getDate() + '.(' + bw + ')',
+      short: (nd.getMonth() + 1) + '월 ' + nd.getDate() + '일(' + wd + ')',
+      josa: josaI(wd),
+      full: nd.getFullYear() + '년 ' + (nd.getMonth() + 1) + '월 ' + nd.getDate() + '일 (' + wd + ')',
+      weekday: wd + '요일',
+      dayChar: wd,
+      dot: nd.getFullYear() + '. ' + (nd.getMonth() + 1) + '. ' + nd.getDate() + '.(' + wd + ')'
+    };
+  }
+
+  /* ================= note generation ================= */
+  function statusFlavorWarm(s){
+    if(s.k === 'good' && s.m === 'good' && s.p === 'good'){
+      return '기분 좋게 꼬리도 계속 흔들었어요. 밥도 잘 먹고 배변도 깔끔했어요.';
+    }
+    var out = [];
+    out.push(s.k === 'good' ? '기분 좋게 꼬리도 계속 흔들었어요.' : s.k === 'ok' ? '평소처럼 차분하게 잘 지냈어요.' : '조금 지쳐 보여서 무리하지 않고 부드럽게 케어해 드렸어요.');
+    out.push(s.m === 'good' ? '밥도 잘 먹었어요.' : s.m === 'ok' ? '밥은 평소 양만큼 먹었어요.' : '밥은 평소보다 적게 먹어서 조금 신경 쓰였어요.');
+    out.push(s.p === 'good' ? '배변도 깔끔하게 잘 봤어요.' : s.p === 'ok' ? '배변은 평소와 비슷했어요.' : '배변 상태가 평소와 달라 지켜봐 주시면 좋겠어요.');
+    return out.join(' ');
+  }
+
+  function buildNote(s, tone){
+    var dog = String(s.d || '').trim() || '우리 아가';
+    var breed = String(s.b || '').trim();
+    var guardian = String(s.g || '').trim() || (dog + ' 보호자');
+    var salon = String(s.s || '').trim();
+    var memo = String(s.mm || '').trim();
+    var care = CARE_ORDER.filter(function(k){ return (s.c || []).indexOf(k) >= 0; });
+    var notes = NOTE_ORDER.filter(function(k){ return (s.t || []).indexOf(k) >= 0; });
+    var next = nextInfo(s);
+    var sign = salon ? '— ' + salon : '';
+    var L = function(v){ return STATUS_LABEL[v] || STATUS_LABEL.good; };
+    var gCares = care.filter(function(k){ return CARE_META[k].groom; });
+    var isGroom = gCares.length > 0;
+
+    if(tone === 'clean'){
+      var l = [];
+      l.push('[' + dog + ' 알림장] ' + next.baseDot);
+      if(breed) l.push('견종: ' + breed);
+      l.push('');
+      l.push('■ 오늘 케어: ' + (care.length ? care.map(function(k){ return CARE_META[k].label; }).join(', ') : '없음'));
+      l.push('■ 상태: 컨디션 ' + L(s.k) + ' / 식사 ' + L(s.m) + ' / 배변 ' + L(s.p));
+      var nlines = notes.map(function(k){ return NOTE_META[k].clean; });
+      if(memo) nlines.push('메모: ' + memo);
+      l.push('■ 특이사항: ' + (nlines.length ? nlines.join(' / ') : '없음'));
+      if(s.k === 'warn' || s.m === 'warn' || s.p === 'warn'){
+        var w = [];
+        if(s.k === 'warn') w.push('컨디션 저하');
+        if(s.m === 'warn') w.push('식사량 감소');
+        if(s.p === 'warn') w.push('배변 변화');
+        l.push('※ 참고: ' + w.join(', ') + ' — 집에서 조금 더 지켜봐 주세요.');
+      }
+      l.push('■ 다음 미용 권장일: ' + next.dot + ' (' + next.weeks + '주 뒤)');
+      l.push('  예약은 미리 말씀해 주시면 원하는 시간에 잡아 드릴게요.');
+      if(sign){ l.push(''); l.push(sign); }
+      return l.join('\n');
+    }
+
+    if(tone === 'caption'){
+      var c = [];
+      c.push('🐶 오늘의 ' + dog + (breed ? ' (' + breed + ')' : ''));
+      if(care.length){
+        c.push(care.map(function(k){ return CARE_META[k].label; }).join('·') + (isGroom ? ' 완료! ' + CARE_META[gCares[0]].emoji : ' 다녀왔어요! 🐾'));
+      } else {
+        c.push('오늘은 편안하게 보내다 갔어요 🐾');
+      }
+      c.push('컨디션 ' + L(s.k) + ' · 식사 ' + L(s.m) + ' · 배변 ' + L(s.p) + ' 🐾');
+      var capNotes = notes.map(function(k){ return NOTE_META[k].cap; });
+      var tail = '다음 미용은 ' + next.short + '에 만나요 💛';
+      if(capNotes.length) c.push(capNotes.join(' · ') + ' — ' + tail);
+      else c.push(tail);
+      if(memo) c.push('💬 ' + memo);
+      var tags = ['#' + dog.replace(/\s+/g, '')];
+      tags.push('#반려견');
+      if(isGroom) tags.push('#애견미용');
+      if(care.indexOf('hotel') >= 0) tags.push('#펫호텔');
+      if(care.indexOf('walk') >= 0) tags.push('#산책');
+      if(salon) tags.push('#' + salon.replace(/\s+/g, ''));
+      c.push(tags.join(' '));
+      return c.join('\n');
+    }
+
+    /* warm (default) */
+    var lines = [];
+    lines.push('🐾 ' + guardian + '님께');
+    lines.push('');
+    lines.push('오늘 ' + dog + (breed ? ' (' + breed + ')' : '') + (salon ? ', ' + salon + '에' : '에') + ' 다녀갔어요!');
+    if(gCares.length){
+      lines.push('✂️ 오늘은 ' + gCares.map(function(k){ return CARE_META[k].label; }).join('·') + '을 받고 한층 더 예뻐졌어요 🐶');
+    }
+    if(care.indexOf('hotel') >= 0) lines.push('🏨 호텔에서 1박 푹 쉬다 갔어요.');
+    if(care.indexOf('walk') >= 0) lines.push('🦮 산책도 신나게 다녀왔어요.');
+    if(care.indexOf('snack') >= 0) lines.push('🦴 간식도 맛있게 잘 먹었어요.');
+    if(!care.length) lines.push('오늘은 따로 케어 없이 편안하게 보내다 갔어요.');
+    lines.push('');
+    lines.push('🌿 컨디션 ' + L(s.k) + ' · 🍚 식사 ' + L(s.m) + ' · 💩 배변 ' + L(s.p));
+    lines.push(statusFlavorWarm(s));
+    lines.push('');
+    if(notes.length || memo){
+      notes.forEach(function(k){ lines.push('• ' + NOTE_META[k].warm); });
+      if(memo) lines.push('• ' + memo);
+    } else {
+      lines.push('• 특이사항 없이 아주 순했어요 😊');
+    }
+    lines.push('');
+    lines.push('📅 다음 미용은 ' + next.weeks + '주 뒤, ' + next.short + next.josa + ' 좋아요.');
+    lines.push('그날 다시 뵙면 더 예쁜 모습으로 맞아 드릴게요!');
+    lines.push('');
+    lines.push('궁금한 점은 편하게 연락 주세요 💛');
+    if(sign) lines.push(sign);
+    return lines.join('\n');
+  }
+
+  /* ================= state ================= */
+  var state = {
+    d: '초코', b: '말티즈', g: '초코 엄마', s: '멍케어 살롱',
+    c: ['full'],
+    k: 'good', m: 'good', p: 'good',
+    t: [], mm: '',
+    n: 4, dt: ymd(new Date()),
+    to: 'warm'
+  };
+
+  var appView = $('#appView');
+  var guardianView = $('#guardianView');
+
+  function currentNote(){ return buildNote(state, state.to); }
+
+  /* ================= preview ================= */
+  function renderPreview(){
+    var dog = String(state.d || '').trim() || '우리 아가';
+    var guardian = String(state.g || '').trim() || (dog + ' 보호자');
+    var salon = String(state.s || '').trim() || '우리 가게';
+    var next = nextInfo(state);
+
+    var bubble = $('#noteBubble');
+    bubble.textContent = currentNote();
+
+    $('#toneFlag').textContent = TONE_LABEL[state.to] || TONE_LABEL.warm;
+    $('#chatName').textContent = salon;
+    $('#chatRoom').textContent = guardian;
+    $('#chatDay').textContent = next.baseFull;
+
+    $('#nextDateText').textContent = next.full;
+    $('#nextDateSub').textContent = state.n + '주 뒤 · 기준일 ' + next.baseDot;
+
+    var chat = $('#chatScroll');
+    if(chat) chat.scrollTop = 0;
+
+    if(!$('#linkBox').hidden){
+      updateLink(false);
+    }
+  }
+
+  /* ================= sync UI ================= */
+  function syncUI(){
+    $$('.p-care').forEach(function(b){
+      var on = state.c.indexOf(b.getAttribute('data-care')) >= 0;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('.p-stat-row').forEach(function(row){
+      var key = row.getAttribute('data-stat');
+      $$('.p-seg button', row).forEach(function(b){
+        var on = b.getAttribute('data-val') === state[key];
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+    $$('.p-note-chip').forEach(function(b){
+      var on = state.t.indexOf(b.getAttribute('data-note')) >= 0;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#intervalSeg button').forEach(function(b){
+      var on = +b.getAttribute('data-weeks') === state.n;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#toneTabs .p-tone-btn').forEach(function(b){
+      var on = b.getAttribute('data-tone') === state.to;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ================= links ================= */
+  function buildLinkUrl(){
+    return location.origin + location.pathname + '?n=' + b64urlEncode(state);
+  }
+  function updateLink(showToast){
+    var url = buildLinkUrl();
+    $('#shareUrl').value = url;
+    $('#openLink').href = url;
+    if(showToast){
+      copyText(url).then(function(ok){
+        toast(ok ? '보호자용 링크를 만들어 복사했어요' : '링크를 만들었어요 — 주소창에서 복사해 주세요');
+      });
+    }
+    return url;
+  }
+
+  /* ================= events ================= */
+  function bindApp(){
+    $('#dogName').addEventListener('input', function(e){ state.d = e.target.value; renderPreview(); });
+    $('#breed').addEventListener('input', function(e){ state.b = e.target.value; renderPreview(); });
+    $('#guardian').addEventListener('input', function(e){ state.g = e.target.value; renderPreview(); });
+    $('#salon').addEventListener('input', function(e){ state.s = e.target.value; renderPreview(); });
+
+    $('#careGrid').addEventListener('click', function(e){
+      var b = e.target.closest('.p-care');
+      if(!b) return;
+      var k = b.getAttribute('data-care');
+      var i = state.c.indexOf(k);
+      if(i >= 0) state.c.splice(i, 1); else state.c.push(k);
+      syncUI(); renderPreview();
+    });
+
+    $$('.p-stat-row').forEach(function(row){
+      row.addEventListener('click', function(e){
+        var b = e.target.closest('button[data-val]');
+        if(!b) return;
+        state[row.getAttribute('data-stat')] = b.getAttribute('data-val');
+        syncUI(); renderPreview();
+      });
+    });
+
+    $('#noteChips').addEventListener('click', function(e){
+      var b = e.target.closest('.p-note-chip');
+      if(!b) return;
+      var k = b.getAttribute('data-note');
+      var i = state.t.indexOf(k);
+      if(i >= 0) state.t.splice(i, 1); else state.t.push(k);
+      syncUI(); renderPreview();
+    });
+
+    $('#memo').addEventListener('input', function(e){ state.mm = e.target.value; renderPreview(); });
+
+    $('#intervalSeg').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-weeks]');
+      if(!b) return;
+      state.n = +b.getAttribute('data-weeks');
+      syncUI(); renderPreview();
+    });
+
+    $('#baseDate').addEventListener('input', function(e){
+      state.dt = e.target.value || ymd(new Date());
+      renderPreview();
+    });
+
+    $('#toneTabs').addEventListener('click', function(e){
+      var b = e.target.closest('.p-tone-btn');
+      if(!b) return;
+      state.to = b.getAttribute('data-tone');
+      syncUI(); renderPreview();
+    });
+
+    function doCopyNote(btn){
+      copyText(currentNote()).then(function(ok){
+        if(ok){
+          toast('알림장을 복사했어요 — 카톡에 붙여넣으면 끝!');
+          if(btn){
+            var old = btn.getAttribute('data-old') || btn.textContent;
+            btn.setAttribute('data-old', old);
+            btn.textContent = '복사됐어요 ✓';
+            btn.classList.add('is-done');
+            setTimeout(function(){ btn.textContent = old; btn.classList.remove('is-done'); }, 1600);
+          }
+        } else {
+          toast('복사가 안 됐어요 — 알림장을 길게 눌러 직접 복사해 주세요');
+        }
+      });
+    }
+
+    $('#copyNote').addEventListener('click', function(){ doCopyNote($('#copyNote')); });
+    $('#mbCopy').addEventListener('click', function(){ doCopyNote($('#mbCopy')); });
+
+    $('#makeLink').addEventListener('click', function(){
+      var box = $('#linkBox');
+      box.hidden = false;
+      updateLink(true);
+    });
+
+    $('#copyLink').addEventListener('click', function(){
+      copyText($('#shareUrl').value).then(function(ok){
+        toast(ok ? '링크를 복사했어요' : '링크를 복사하지 못했어요 — 직접 선택해서 복사해 주세요');
+      });
+    });
+    $('#shareUrl').addEventListener('focus', function(e){ e.target.select(); });
+    $('#shareUrl').addEventListener('click', function(e){ e.target.select(); });
+  }
+
+  /* ================= guardian view (?n=) ================= */
+  function renderGuardian(payload){
+    var s = {
+      d: String(payload.d || '').slice(0, 12),
+      b: String(payload.b || '').slice(0, 16),
+      g: String(payload.g || '').slice(0, 14),
+      s: String(payload.s || '').slice(0, 20),
+      c: Array.isArray(payload.c) ? payload.c.filter(function(k){ return CARE_META[k]; }) : [],
+      k: STATUS_LABEL[payload.k] ? payload.k : 'good',
+      m: STATUS_LABEL[payload.m] ? payload.m : 'good',
+      p: STATUS_LABEL[payload.p] ? payload.p : 'good',
+      t: Array.isArray(payload.t) ? payload.t.filter(function(k){ return NOTE_META[k]; }) : [],
+      mm: String(payload.mm || '').slice(0, 160),
+      n: [2, 3, 4, 6, 8].indexOf(+payload.n) >= 0 ? +payload.n : 4,
+      dt: payload.dt || ymd(new Date()),
+      to: TONE_LABEL[payload.to] ? payload.to : 'warm'
+    };
+    var dog = s.d.trim() || '우리 아가';
+    var guardian = s.g.trim() || (dog + ' 보호자');
+    var salon = s.s.trim();
+    var next = nextInfo(s);
+    var memo = s.mm.trim();
+    var noteText = buildNote(s, s.to);
+
+    var careHtml = s.c.length
+      ? '<div class="g-care-list">' + s.c.map(function(k){
+          return '<span class="g-care-chip"><span aria-hidden="true">' + CARE_META[k].emoji + '</span>' + esc(CARE_META[k].label) + '</span>';
+        }).join('') + '</div>'
+      : '<p class="g-empty">오늘은 따로 받은 케어 없이 편안하게 보내다 갔어요.</p>';
+
+    function pill(v){
+      return '<b class="g-pill is-' + v + '">' + STATUS_LABEL[v] + '</b>';
+    }
+    var noteItems = s.t.map(function(k){ return '<li>' + esc(NOTE_META[k].warm) + '</li>'; });
+    if(memo) noteItems.push('<li>' + esc(memo) + '</li>');
+    var noteHtml = noteItems.length
+      ? '<ul class="g-note-list">' + noteItems.join('') + '</ul>'
+      : '<p class="g-empty">특이사항 없이 아주 순했어요 😊</p>';
+
+    var html =
+      '<div class="g-wrap">' +
+        '<header class="g-top">' +
+          '<span class="g-brand">🐾 비주얼랩24 펫노트</span>' +
+          '<span class="g-badge">보호자용 알림장</span>' +
+        '</header>' +
+        '<main>' +
+          '<p class="g-date">' + esc(next.baseFull) + ' · 오늘의 알림장</p>' +
+          '<section class="g-card g-hero">' +
+            '<div class="g-avatar" aria-hidden="true">🐶</div>' +
+            '<h1>' + esc(dog) + '</h1>' +
+            (s.b.trim() ? '<p class="g-breed">' + esc(s.b.trim()) + '</p>' : '') +
+            '<p class="g-to">' + esc(guardian) + '님께</p>' +
+          '</section>' +
+          '<section class="g-card">' +
+            '<h2 class="g-sec-title">✂️ 오늘 받은 케어</h2>' + careHtml +
+          '</section>' +
+          '<section class="g-card">' +
+            '<h2 class="g-sec-title">🐶 오늘 컨디션</h2>' +
+            '<ul class="g-status-list">' +
+              '<li><span><span aria-hidden="true">🐶</span>컨디션</span>' + pill(s.k) + '</li>' +
+              '<li><span><span aria-hidden="true">🍚</span>식사</span>' + pill(s.m) + '</li>' +
+              '<li><span><span aria-hidden="true">💩</span>배변</span>' + pill(s.p) + '</li>' +
+            '</ul>' +
+          '</section>' +
+          '<section class="g-card">' +
+            '<h2 class="g-sec-title">💬 선생님 한마디</h2>' + noteHtml +
+          '</section>' +
+          '<section class="g-next">' +
+            '<p class="g-next-label">📅 다음 미용·케어 권장일</p>' +
+            '<p class="g-next-date">' + (next.full.split(' (')[0]) + ' <span>' + next.weekday + '</span></p>' +
+            '<p class="g-next-sub">' + next.weeks + '주 뒤 · 미리 말씀해 주시면 원하시는 시간에 모실 수 있어요.</p>' +
+          '</section>' +
+          '<section class="g-card">' +
+            '<h2 class="g-sec-title">💌 알림장 전문</h2>' +
+            '<p class="g-msg-text">' + esc(noteText) + '</p>' +
+          '</section>' +
+        '</main>' +
+        '<footer class="g-foot">' +
+          (salon ? '<p>보낸 곳 · <b>' + esc(salon) + '</b></p>' : '') +
+          '<p>이 페이지는 알림장 링크로 열리는 보호자용 화면이에요.<br>무료 체험 MVP · 비주얼랩24 펫노트</p>' +
+        '</footer>' +
+      '</div>';
+
+    guardianView.innerHTML = html;
+    guardianView.hidden = false;
+    appView.hidden = true;
+    document.body.classList.add('mode-guardian');
+    document.title = dog + ' · 오늘의 알림장 · 비주얼랩24 펫노트';
+  }
+
+  function renderGuardianError(){
+    document.body.classList.add('mode-guardian');
+    appView.hidden = true;
+    guardianView.hidden = false;
+    document.title = '알림장을 불러올 수 없어요 · 비주얼랩24 펫노트';
+    guardianView.innerHTML =
+      '<div class="g-err">' +
+        '<b>알림장 링크를 불러올 수 없어요</b>' +
+        '<p>링크가 중간에 잘렸거나 올바르지 않아요.<br>보낸 분께 알림장 링크를 다시 받아 주세요.</p>' +
+        '<a href="./">알림장 만들기로 가기</a>' +
+      '</div>';
+  }
+
+  /* ================= init ================= */
+  function init(){
+    var params = new URLSearchParams(location.search);
+    var n = params.get('n');
+    if(n !== null){
+      var payload = b64urlDecode(n);
+      if(payload && typeof payload === 'object') renderGuardian(payload);
+      else renderGuardianError();
+      return;
+    }
+
+    $('#baseDate').value = state.dt;
+    bindApp();
+    syncUI();
+    renderPreview();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
