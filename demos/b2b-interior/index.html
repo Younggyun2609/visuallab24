@@ -449,8 +449,55 @@ body.chat-open .fab{opacity:0;pointer-events:none}
 .chat-send svg{width:17px;height:17px}
 .chat-foot{padding:4px 12px 10px;font-size:9.5px;color:#958875;text-align:center;flex:none}
 
+/* ---------- v2: 대표님 화면 미리보기 · 가견적 숫자 공개/숨김 ---------- */
+.nav .nav-pv{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(166,107,63,.42);background:rgba(166,107,63,.08);font-size:12.5px;font-weight:700;color:var(--bronze-2);letter-spacing:-.01em;white-space:nowrap;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.nav .nav-pv::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bronze);flex:none}
+.nav .nav-pv:hover{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.head-pv{display:none;align-items:center;justify-content:center;height:38px;padding:0 12px;font-size:12px;font-weight:700;border-radius:9px;border:1px solid rgba(166,107,63,.42);background:rgba(166,107,63,.08);color:var(--bronze-2);white-space:nowrap;flex:none}
+.hp-short{display:none}
+.btn-preview{background:var(--bronze);color:#fff;height:50px;padding:0 20px;font-size:14.5px;border-radius:12px;border:1px solid rgba(255,255,255,.16)}
+.btn-preview:hover{background:var(--bronze-2);transform:translateY(-1px)}
+
+.calc-top{display:grid;gap:10px;margin-bottom:20px}
+.calc-mode{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:10px 12px 10px 14px;border:1px solid var(--line);border-radius:14px;background:#FBF9F5}
+.calc-mode-label{font-size:12.5px;font-weight:800;color:#3E3831;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:7px}
+.calc-mode-label i{width:7px;height:7px;border-radius:50%;background:var(--bronze);flex:none}
+.mode-seg{display:inline-flex;gap:3px;margin-left:auto;padding:3px;border:1px solid var(--line-2);border-radius:11px;background:#fff}
+.mode-btn{height:32px;padding:0 13px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:-.01em;color:#5C554B;transition:background .2s var(--ease),color .2s var(--ease)}
+.mode-btn.is-on{background:var(--ink);color:var(--paper)}
+.mode-hint{flex-basis:100%;font-size:11.5px;line-height:1.55;color:var(--mute)}
+.mode-hint .mh-hide{display:none}
+body.mode-hide .mode-hint .mh-open{display:none}
+body.mode-hide .mode-hint .mh-hide{display:inline}
+.calc-assure{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.calc-assure li{display:flex;gap:9px;align-items:flex-start;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:#FBF9F5}
+.calc-assure li > b{font-family:var(--mono);font-size:10px;color:var(--bronze);border:1px solid rgba(166,107,63,.4);border-radius:5px;padding:2px 5px;flex:none;margin-top:1px}
+.calc-assure strong{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.calc-assure span{display:block;margin-top:3px;font-size:11px;line-height:1.55;color:var(--mute)}
+.calc-assure .assure-promise{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:-2px;padding:8px 11px;border-color:transparent;border-radius:10px;background:var(--bronze-soft);color:#6D5A46;font-size:11.5px;line-height:1.5;font-weight:600}
+.calc-assure .assure-promise::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--bronze);flex:none}
+body.mode-hide .result-price{font-size:clamp(24px,2.5vw,31px);letter-spacing:-.025em}
+body.mode-hide .vattag{display:none}
+.mode-only-hide{display:none}
+body.mode-hide .mode-only-hide{display:list-item}
+.mode-hide-inline{display:none}
+body.mode-hide .mode-hide-inline{display:inline}
+body.mode-hide .mode-open-inline{display:none}
+
+.lead-pv-note{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px dashed rgba(228,188,143,.45);border-radius:12px;background:rgba(166,107,63,.14);font-size:11px;line-height:1.55;color:#D9C7AE}
+.lead-pv-note b{color:#F1D4AC;white-space:nowrap}
+.lead-col.is-preview .kakao-card,.lead-col.is-preview .sheet-card,.lead-col.is-preview .report-card{border-color:rgba(228,188,143,.42)}
+.lead-col.is-pv-flash{animation:leadFlash 1.5s var(--ease)}
+@keyframes leadFlash{0%{box-shadow:0 0 0 0 rgba(228,188,143,.65)}35%{box-shadow:0 0 0 6px rgba(228,188,143,.22)}100%{box-shadow:0 0 0 0 rgba(228,188,143,0)}}
+#leadPreview{scroll-margin-top:82px;border-radius:22px}
+.report-stats-2{margin-top:8px}
+.report-drop{margin-top:11px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);font-size:10.5px;line-height:1.6;color:#B4A897}
+.report-drop b{color:#E9C9A1;margin-right:6px}
+.report-src{margin-top:8px;font-size:9.5px;color:#7F7466}
+
 /* ---------- responsive ---------- */
 @media (max-width:920px){
+  .head-pv{display:inline-flex}
   .nav{display:none}
   .calc-grid{grid-template-columns:1fr}
   .calc-result{position:static}
@@ -473,6 +520,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
   .steps li:last-child{padding-bottom:0}
   .step-no{font-size:22px}
   .booking-grid{grid-template-columns:1fr}
+  .calc-assure{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
@@ -502,6 +550,12 @@ body.chat-open .fab{opacity:0;pointer-events:none}
   .head-acts .btn-dark{height:36px;padding:0 12px}
   .brand-txt b{font-size:18px}
   .brand-mark{width:31px;height:31px;font-size:18px}
+  .hp-long{display:none}
+  .hp-short{display:inline}
+  .head-pv{height:34px;padding:0 9px;font-size:11px}
+  .mode-seg{margin-left:0}
+  .mode-btn{height:30px;padding:0 10px;font-size:11.5px}
+  .calc-mode{padding:9px 10px}
   .opt{padding:11px 9px;min-height:72px}
   .opt b{font-size:12.5px}
   .opt small{font-size:10px}
@@ -544,8 +598,10 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       <a href="#cases">시공 사례</a>
       <a href="#process">진행 과정</a>
       <a href="#faq">FAQ</a>
+      <button type="button" class="nav-pv js-preview-lead">대표님 화면 미리보기</button>
     </nav>
     <div class="head-acts">
+      <button type="button" class="head-pv js-preview-lead" aria-label="대표님 화면 미리보기"><span class="hp-long">대표님 화면 미리보기</span><span class="hp-short">대표 화면</span></button>
       <button class="btn-line js-open-chat" type="button">AI 상담</button>
       <a class="btn-dark" href="#booking">실측 예약</a>
     </div>
@@ -562,13 +618,14 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       <p class="hero-sub">평수·공간 유형·공사 범위·마감 등급을 고르면 30초 만에 예상 금액 범위와 공정별 예산, 공사 기간이 나옵니다. 마음에 드는 조건은 그대로 무료 실측 예약까지 이어집니다.</p>
       <div class="hero-cta">
         <a class="btn-sand" href="#estimate">30초 견적 계산하기 <span aria-hidden="true">↓</span></a>
+        <button class="btn-preview js-preview-lead" type="button">대표님 화면 미리보기 <span aria-hidden="true">→</span></button>
         <button class="btn-outline-light js-open-chat" type="button"><span class="dot-live" aria-hidden="true"></span> AI 상담 시작</button>
       </div>
       <ul class="hero-meta">
         <li>무료 방문 실측</li>
         <li>설계·시공 통합 1팀</li>
         <li>5년 하자 보증</li>
-        <li>24시간 AI 상담</li>
+        <li>야간·주말 문의도 놓치지 않음</li>
       </ul>
       <p class="hero-note">※ 이 페이지는 B2B 시연용 샘플입니다. 아르테 스튜디오 마곡은 가상 업체이며 모든 수치는 예시입니다.</p>
     </div>
@@ -592,7 +649,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       <div class="sec-head">
         <p class="sec-eyebrow">ESTIMATE — 30초 자동 가견적</p>
         <h2 class="sec-title" id="estimate-title">평수와 마감 등급을 고르면, <span class="hl-dark">예상 금액</span>이 바로.</h2>
-        <p class="sec-sub">선택할 때마다 예상 범위·공정별 예산 비중·공사 기간이 실시간으로 바뀝니다. 모든 금액은 VAT 별도 예시입니다.</p>
+        <p class="sec-sub">선택할 때마다 예상 범위·공정별 예산 비중·공사 기간이 실시간으로 바뀝니다. 모든 금액은 VAT 별도 가상 예시이며, 제작 시 대표님의 단가표로 교체됩니다.</p>
       </div>
 
       <!-- 모바일에서만 보이는 실시간 결과 바 -->
@@ -602,6 +659,24 @@ body.chat-open .fab{opacity:0;pointer-events:none}
           <strong class="live-bar-price" id="livePrice">3,500만 ~ 4,110만 원</strong>
         </div>
         <span class="live-bar-period" id="livePeriod">약 6~8주</span>
+      </div>
+
+      <!-- 가견적 숫자 공개/숨김 토글 + 공개 불안 해소 3종 -->
+      <div class="calc-top">
+        <div class="calc-mode">
+          <span class="calc-mode-label" id="priceModeLabel"><i aria-hidden="true"></i>손님 화면 가견적 표시</span>
+          <div class="mode-seg" role="group" aria-labelledby="priceModeLabel">
+            <button type="button" class="mode-btn is-on" data-price-mode="open" aria-pressed="true">숫자 공개</button>
+            <button type="button" class="mode-btn" data-price-mode="hide" aria-pressed="false">상담 후 안내 (숨김 모드)</button>
+          </div>
+          <p class="mode-hint"><span class="mh-open">손님 화면에 예상 금액 범위와 공정별 금액이 보입니다.</span><span class="mh-hide">손님 화면에는 금액 대신 ‘상담 후 안내’만 보입니다. 접수된 조건과 예상 범위는 대표님 카톡·시트에만 정리됩니다.</span></p>
+        </div>
+        <ul class="calc-assure">
+          <li><b>01</b><div><strong>귀사 단가표·범위로 직접 교체</strong><span>지금 보이는 평당 단가(84·112·150만)는 가상 예시입니다. 대표님이 주신 단가표·공사 범위·문구로 그대로 바꿔 드립니다.</span></div></li>
+          <li><b>02</b><div><strong>가견적은 현장 실측 후 확정</strong><span>화면의 금액은 참고용 가견적입니다. 현장 실측 후 자재와 상태에 따라 상세 견적으로 확정됩니다.</span></div></li>
+          <li><b>03</b><div><strong>숫자 숨김 모드 (상담 후 안내)</strong><span>경쟁사에 단가가 보이는 게 걱정되면 위 토글로 ‘상담 후 안내’로 바꿀 수 있습니다. 손님은 조건만 남기고, 대표님이 먼저 연락합니다.</span></div></li>
+          <li class="assure-promise">야간·주말에 들어온 문의를 놓치지 않도록, 조건이 정리된 접수만 대표님 카톡으로 바로 보내드립니다.</li>
+        </ul>
       </div>
 
       <div class="calc-grid">
@@ -671,7 +746,8 @@ body.chat-open .fab{opacity:0;pointer-events:none}
 
           <ul class="result-notes">
             <li>실측 후 현장 상태·자재 선택에 따라 확정됩니다.</li>
-            <li>예상 범위 ±8% · 가상 업체 예시 단가</li>
+            <li>예상 범위 ±8% · 가상 업체 예시 단가 (귀사 단가표로 교체)</li>
+            <li class="mode-only-hide">숫자 숨김 모드 — 손님 화면에는 금액 대신 ‘상담 후 안내’만 표시됩니다.</li>
           </ul>
 
           <a class="result-cta" id="resultBook" href="#booking">이 조건으로 실측 예약하기 <span aria-hidden="true">→</span></a>
@@ -687,7 +763,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       <div class="ai-copy">
         <p class="sec-eyebrow">24H AI CONCIERGE — 야간·주말 무중단</p>
         <h2 class="sec-title" id="ai-title">밤 10시에도, 일요일에도<br><span class="hl">AI가 먼저 받습니다.</span></h2>
-        <p class="sec-sub">상담원이 없는 시간에 들어온 문의는 다음 날로 밀리기 쉽습니다. 아르테의 AI 상담 위젯은 지금 보고 있는 견적 조건을 기억한 채로 자주 묻는 질문에 즉시 답하고, 실측 예약까지 이어 줍니다.</p>
+        <p class="sec-sub">상담원이 없는 밤·주말에 들어온 문의도 놓치지 않도록, 아르테의 AI 상담 위젯이 지금 보고 있는 견적 조건을 기억한 채로 자주 묻는 질문에 즉시 답하고 실측 예약까지 이어 줍니다.</p>
         <ul class="ai-points">
           <li><b>01</b><span>평수·범위·등급·현재 견적 금액을 맥락으로 답변</span></li>
           <li><b>02</b><span>자주 묻는 질문 칩 + 자유 입력 모두 즉시 응답</span></li>
@@ -703,7 +779,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
           </div>
           <div class="mini-body">
             <p class="mini-chip">32평 전체 리모델링 기간</p>
-            <div class="bub bot">32평 전체 리모델링(프리미엄 기준)은 <b>약 6~8주</b>가 걸립니다. 예상 금액은 <b>3,300만~3,870만 원</b>이에요.</div>
+            <div class="bub bot">32평 전체 리모델링(프리미엄 기준)은 <b>약 6~8주</b>가 걸립니다. <span class="mode-open-inline">예상 금액은 <b>3,300만~3,870만 원</b>이에요.</span><span class="mode-hide-inline">예상 금액은 <b>상담 후 안내</b>드려요.</span></div>
             <p class="mini-chip">방문 실측 비용</p>
             <div class="bub bot">방문 실측은 <b>무료</b>입니다. 마곡·강서 인근은 평일·토요일 예약제로 방문하고, 실측 후 2영업일 안에 정리된 견적을 보내드려요.</div>
             <div class="bub bot cta">실측 예약 잡아드릴까요? <span>예약하기 →</span></div>
@@ -831,7 +907,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
         </details>
         <details class="faq-item">
           <summary>부분 시공도 가능한가요?<span class="faq-ic" aria-hidden="true"></span></summary>
-          <p>가능합니다. 도배·바닥·필름·문 교체 같은 부분 시공은 500만 원대부터, 주방·욕실만 올수리는 34평 프리미엄 기준 약 1,610만~1,890만 원입니다. 계산기에서 ‘주방·욕실’이나 ‘부분 시공’을 눌러 바로 확인해 보세요. (VAT 별도 · 가상 예시)</p>
+          <p>가능합니다. <span class="mode-open-inline">도배·바닥·필름·문 교체 같은 부분 시공은 500만 원대부터, 주방·욕실만 올수리는 34평 프리미엄 기준 약 1,610만~1,890만 원입니다.</span><span class="mode-hide-inline">규모와 자재에 따라 달라서 상담 후 안내해 드립니다.</span> 계산기에서 ‘주방·욕실’이나 ‘부분 시공’을 눌러 바로 확인해 보세요. (VAT 별도 · 가상 예시)</p>
         </details>
         <details class="faq-item">
           <summary>방문 실측 비용은 있나요?<span class="faq-ic" aria-hidden="true"></span></summary>
@@ -860,7 +936,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       <div class="sec-head sec-head-light">
         <p class="sec-eyebrow">BOOKING — 실측 예약 &amp; 리드 알림</p>
         <h2 class="sec-title" id="booking-title">예약을 누르는 순간, 대표님 카톡과 시트에 <span class="hl">이렇게 도착합니다.</span></h2>
-        <p class="sec-sub">이름·연락처·희망일·주소를 남겨 보세요. 실제 전송 없이, 방금 접수된 리드가 카카오톡 알림과 구글 시트에 도착하는 화면을 바로 확인하실 수 있습니다.</p>
+        <p class="sec-sub">이름·연락처·희망일·주소를 남겨 보세요. 야간·주말에 들어온 문의를 놓치지 않도록, 실제 전송 없이 방금 접수된 리드가 카카오톡 알림과 구글 시트에 도착하는 화면을 바로 확인하실 수 있습니다.</p>
       </div>
 
       <div class="booking-grid">
@@ -953,6 +1029,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
 
         <!-- 대표님 알림 미리보기 -->
         <div class="lead-col" id="leadPreview">
+          <p class="lead-pv-note" id="leadPvNote" hidden><b>미리보기 모드</b><span>폼을 제출하기 전에 보는 예시 화면입니다. 아래 카톡·구글 시트·월간 리포트는 예시 데이터이며, 실측 예약을 접수해 보시면 방금 들어온 접수로 바뀝니다.</span></p>
           <div class="lead-head">
             <div>
               <p class="lead-kicker">대표님 화면 미리보기</p>
@@ -972,7 +1049,21 @@ body.chat-open .fab{opacity:0;pointer-events:none}
               <span class="kakao-time" id="kakaoTime">—</span>
             </div>
             <div class="kakao-body">
-              <div class="kakao-empty" id="kakaoEmpty">아직 도착한 리드가 없습니다.<br>왼쪽에서 실측 예약을 접수하면 이곳에 바로 표시됩니다.</div>
+              <div class="kakao-empty" id="kakaoEmpty">아직 도착한 접수가 없습니다.<br>‘대표님 화면 미리보기’를 누르거나 왼쪽에서 실측 예약을 접수하면 이곳에 바로 표시됩니다.</div>
+              <div class="kakao-bubble kakao-sample" id="kakaoSample" hidden>
+                <p class="k-tag">새 상담 신청 <span>예시 · #L-1218-0148</span></p>
+                <p class="k-hello">아르테 스튜디오 홈페이지에서 <b>새 접수</b>가 도착했어요.</p>
+                <dl class="k-list">
+                  <div><dt>고객</dt><dd>김*연 님</dd></div>
+                  <div><dt>연락처</dt><dd>010-2468-1357</dd></div>
+                  <div><dt>희망 실측일</dt><dd>12월 22일 (화) 오전</dd></div>
+                  <div><dt>주소</dt><dd>서울 강서구 마곡동 아르테빌 102동 1502호</dd></div>
+                  <div><dt>조건</dt><dd>34평 · 아파트 · 전체 리모델링 · 프리미엄</dd></div>
+                  <div><dt>예상 금액</dt><dd>3,500만 ~ 4,110만 원</dd></div>
+                  <div><dt>궁금한 점</dt><dd>주방 확장과 욕실 건식 분리 가능할까요?</dd></div>
+                </dl>
+                <div class="k-actions"><span>대화로 답장하기</span><span>접수 상세 보기</span></div>
+              </div>
               <div class="kakao-bubble" id="kakaoBubble" hidden>
                 <p class="k-tag">새 상담 신청 <span id="kLeadId">#L-1218-0148</span></p>
                 <p class="k-hello">아르테 스튜디오 홈페이지에서 <b>새 리드</b>가 도착했어요.</p>
@@ -1024,7 +1115,14 @@ body.chat-open .fab{opacity:0;pointer-events:none}
               <div><b id="repLeads">24</b><span>실측 접수</span></div>
               <div><b id="repRate">18.8%</b><span>접수 전환</span></div>
             </div>
+            <div class="report-stats report-stats-2">
+              <div><b id="repResp">38초</b><span>평균 응답 시간</span></div>
+              <div><b id="repNight">11건</b><span>야간·주말 접수</span></div>
+              <div><b id="repDrop">24%</b><span>이탈 구간</span></div>
+            </div>
+            <p class="report-drop"><b>이탈 구간</b>가견적 입력 중 ‘마감 등급’ 단계에서 24%가 이탈했습니다. 다음 달 문구·배치 개선안을 함께 제안드립니다.</p>
             <p class="report-faq">자주 묻는 질문 TOP 3 · ① 32평 전체 리모델링 기간 ② 부분 시공 가능 여부 ③ 방문 실측 비용</p>
+            <p class="report-src">※ 예시 데이터 · 응답 시간은 첫 응답 기준, 이탈 구간은 유입 대비 가장 많이 빠진 단계</p>
           </div>
         </div>
       </div>
@@ -1038,10 +1136,10 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       <h2>이 한 페이지에 담긴 5가지</h2>
       <ul class="df-list">
         <li><b>01</b> 업종 맞춤 랜딩</li>
-        <li><b>02</b> 30초 자동 가견적</li>
+        <li><b>02</b> 30초 자동 가견적 (숫자 공개·숨김 모드)</li>
         <li><b>03</b> 24시간 AI 상담 위젯</li>
-        <li><b>04</b> 실시간 리드 알림 (카카오톡 · 구글 시트)</li>
-        <li><b>05</b> 월간 리포트</li>
+        <li><b>04</b> 실시간 접수 알림 (카카오톡 · 구글 시트)</li>
+        <li><b>05</b> 월간 리포트 (응답 시간·야간·주말 접수·이탈 구간)</li>
       </ul>
       <p class="df-note">실제 제작 시에는 업체의 사진·단가표·FAQ를 넣어 이 구조 그대로 만들어 드립니다. 제작 문의는 <a href="../index.html">비주얼랩24 웹스튜디오 데모 허브</a>에서 확인하실 수 있습니다.</p>
     </div>
@@ -1161,6 +1259,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
   var COLORS = ['#2B2925','#6B5B47','#A66F45','#C9A77E','#DDCDB4','#B9B2A4'];
 
   var state = { pyeong:34, space:'apartment', scope:'full', grade:'premium' };
+  var priceMode = 'open'; // 'open' = 숫자 공개 · 'hide' = 상담 후 안내 (숨김 모드)
   var currentQuote = null;
 
   function tierOf(p){ return p < 30 ? '20' : (p < 40 ? '30' : '40'); }
@@ -1179,11 +1278,16 @@ body.chat-open .fab{opacity:0;pointer-events:none}
     var shares = sc.weights.map(function(w, i){
       return { name:w[0], pct:w[1], amt: roundAmt(mid * w[1] / 100), color: COLORS[i] };
     });
+    var openText = fmt(low) + '만 ~ ' + fmt(high) + '만 원';
+    var openShort = fmt(low) + '~' + fmt(high) + '만';
+    var hidden = priceMode === 'hide';
     return {
       low: low, high: high, mid: mid, wLow: wLow, wHigh: wHigh, shares: shares,
       shortCond: s.pyeong + '평 · ' + sp.label + ' · ' + sc.label + ' · ' + gr.label,
-      priceText: fmt(low) + '만 ~ ' + fmt(high) + '만 원',
-      priceShort: fmt(low) + '~' + fmt(high) + '만',
+      priceText: hidden ? '상담 후 안내' : openText,
+      priceShort: hidden ? '상담 후 안내' : openShort,
+      priceTextOpen: openText,
+      priceShortOpen: openShort,
       periodText: '약 ' + wLow + '~' + wHigh + '주',
       condShort: s.pyeong + '평 · ' + sc.short + ' · ' + gr.short
     };
@@ -1201,6 +1305,12 @@ body.chat-open .fab{opacity:0;pointer-events:none}
     repChats: $('#repChats'), repLeads: $('#repLeads'), repRate: $('#repRate'), sheetCount: $('#sheetCount')
   };
 
+  // 등급 버튼의 평당 단가를 숫자 공개/숨김 모드에 따라 바꾸기 위해 원래 문구 저장
+  $$('[data-grade]').forEach(function(b){
+    var i = b.querySelector('i');
+    if (i) b.setAttribute('data-price-open', i.textContent.trim());
+  });
+
   function bump(node){
     if (!node) return;
     node.classList.remove('bump');
@@ -1211,6 +1321,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
   function render(animate){
     currentQuote = quoteFor(state);
     var q = currentQuote;
+    var hidden = priceMode === 'hide';
 
     el.pyeongValue.textContent = state.pyeong + '평';
     el.pyeongRange.value = state.pyeong;
@@ -1231,12 +1342,14 @@ body.chat-open .fab{opacity:0;pointer-events:none}
     $$('[data-grade]').forEach(function(b){
       var on = b.getAttribute('data-grade') === state.grade;
       b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var priceEl = b.querySelector('i');
+      if (priceEl) priceEl.textContent = hidden ? '단가 상담 후' : b.getAttribute('data-price-open');
     });
 
     el.resultPrice.textContent = q.priceText;
     el.resultCond.textContent = q.shortCond;
     el.resultPeriod.textContent = q.periodText;
-    el.shareTotal.textContent = '총 예상 ' + fmt(round10(q.mid)) + '만 원 기준';
+    el.shareTotal.textContent = hidden ? '금액은 상담 후 안내' : '총 예상 ' + fmt(round10(q.mid)) + '만 원 기준';
 
     el.shareBar.innerHTML = '';
     el.shareList.innerHTML = '';
@@ -1250,7 +1363,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       li.innerHTML = '<span class="share-dot" style="background:' + sh.color + '"></span>' +
         '<span class="share-name">' + sh.name + '</span>' +
         '<span class="share-pct">' + sh.pct + '%</span>' +
-        '<span class="share-amt">약 ' + fmt(sh.amt) + '만</span>';
+        '<span class="share-amt">' + (hidden ? '상담 후' : '약 ' + fmt(sh.amt) + '만') + '</span>';
       el.shareList.appendChild(li);
     });
 
@@ -1262,8 +1375,8 @@ body.chat-open .fab{opacity:0;pointer-events:none}
     el.livePrice.textContent = q.priceText;
     el.livePeriod.textContent = q.periodText;
     el.ctxCond.textContent = q.shortCond;
-    el.ctxEst.textContent = '예상 금액 ' + q.priceText + ' · ' + q.periodText;
-    el.chatCtx.innerHTML = '현재 견적 · ' + esc(q.shortCond) + ' · <b>' + esc(q.priceShort) + ' 원</b>';
+    el.ctxEst.textContent = (hidden ? q.priceText : '예상 금액 ' + q.priceText) + ' · ' + q.periodText;
+    el.chatCtx.innerHTML = '현재 견적 · ' + esc(q.shortCond) + ' · <b>' + esc(hidden ? '상담 후 안내' : (q.priceShort + ' 원')) + '</b>';
 
     if (chatSeen) scheduleChatContextNote();
   }
@@ -1491,7 +1604,10 @@ body.chat-open .fab{opacity:0;pointer-events:none}
 
     // materials / grade
     if (/(자재|브랜드|친환경|가구|수납|에어컨|시스템|창호|조명|마감재|벽지|장판|강마루)/.test(t)){
-      return { html:'<p>마감 등급은 평당 단가로 정리돼 있어요. <b>스탠다드 84만 원</b>(실용 자재·기본 수납), <b>프리미엄 112만 원</b>(인기 자재·맞춤 수납·조명), <b>하이엔드 150만 원</b>(수입 자재·맞춤 목공)입니다. (VAT 별도 · 예시 단가)</p><p>지금 선택한 등급은 <b>' + GRADES[state.grade].label + '</b>이고, 예상 금액은 <b>' + esc(q.priceText) + '</b>입니다. 원하는 자재 브랜드가 있으면 실측 때 함께 정리해 드려요.</p>', actions:[{ label:'실측 예약 남기기', type:'book' }] };
+      var gradeLine = priceMode === 'hide'
+        ? '마감 등급별 평당 단가는 <b>상담 후 안내</b>해 드립니다. (스탠다드·프리미엄·하이엔드)'
+        : '마감 등급은 평당 단가로 정리돼 있어요. <b>스탠다드 84만 원</b>(실용 자재·기본 수납), <b>프리미엄 112만 원</b>(인기 자재·맞춤 수납·조명), <b>하이엔드 150만 원</b>(수입 자재·맞춤 목공)입니다. (VAT 별도 · 예시 단가)';
+      return { html:'<p>' + gradeLine + '</p><p>지금 선택한 등급은 <b>' + GRADES[state.grade].label + '</b>이고, 예상 금액은 <b>' + esc(q.priceText) + '</b>입니다. 원하는 자재 브랜드가 있으면 실측 때 함께 정리해 드려요.</p>', actions:[{ label:'실측 예약 남기기', type:'book' }] };
     }
 
     // pets / kids
@@ -1674,7 +1790,11 @@ body.chat-open .fab{opacity:0;pointer-events:none}
   }
 
   function renderLead(lead){
+    hasRealLead = true;
     $('#kakaoEmpty').hidden = true;
+    var sample = $('#kakaoSample'); if (sample) sample.hidden = true;
+    var pvNote = $('#leadPvNote'); if (pvNote) pvNote.hidden = true;
+    var lp = $('#leadPreview'); if (lp) lp.classList.remove('is-preview');
     var bub = $('#kakaoBubble');
     bub.hidden = false;
     bub.style.animation = 'none'; void bub.offsetWidth; bub.style.animation = '';
@@ -1738,7 +1858,7 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       id: leadId, masked: maskName(name), phone: phone,
       dateKr: dateKr, dateSheet: dateSheet, addr: addr, memo: memo,
       cond: q.shortCond, condShort: q.condShort,
-      priceText: q.priceText, priceShort: q.priceShort, periodText: q.periodText,
+      priceText: q.priceTextOpen, priceShort: q.priceShortOpen, periodText: q.periodText,
       time: nowHM(), sheetTime: nowMDHM()
     };
     showSuccess(lead);
@@ -1783,6 +1903,54 @@ body.chat-open .fab{opacity:0;pointer-events:none}
       if (d.open){
         $$('.faq-item').forEach(function(o){ if (o !== d) o.open = false; });
       }
+    });
+  });
+
+  /* ================= 가견적 숫자 공개 / 상담 후 안내(숨김 모드) 토글 ================= */
+  $$('.mode-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      priceMode = b.getAttribute('data-price-mode') === 'hide' ? 'hide' : 'open';
+      $$('.mode-btn').forEach(function(x){
+        var on = x.getAttribute('data-price-mode') === priceMode;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.body.classList.toggle('mode-hide', priceMode === 'hide');
+      render(true);
+      if (chatOpen && chatSeen){
+        addNote(priceMode === 'hide' ? '숫자 숨김 모드 · 손님 화면에 금액 대신 ‘상담 후 안내’만 표시' : '숫자 공개 모드 · 손님 화면에 예상 금액 표시');
+      }
+    });
+  });
+
+  /* ================= 대표님 화면 미리보기 (폼 제출 전에도 예시로 바로 보여주기) ================= */
+  var leadPreview = $('#leadPreview'), leadLive = $('#leadLive');
+  var hasRealLead = false;
+
+  function showPreviewLead(scroll){
+    if (!leadPreview) return;
+    if (!hasRealLead){
+      $('#kakaoEmpty').hidden = true;
+      $('#kakaoBubble').hidden = true;
+      var sample = $('#kakaoSample'); if (sample) sample.hidden = false;
+      $('#kakaoTime').textContent = '22:41';
+      leadLive.classList.remove('is-new');
+      leadLive.innerHTML = '<i></i> 예시 미리보기';
+      leadPreview.classList.add('is-preview');
+      var pvNote = $('#leadPvNote'); if (pvNote) pvNote.hidden = false;
+    }
+    leadPreview.classList.remove('is-pv-flash');
+    void leadPreview.offsetWidth;
+    leadPreview.classList.add('is-pv-flash');
+    if (scroll !== false){
+      leadPreview.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  }
+
+  $$('.js-preview-lead').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (chatOpen) closeChat();
+      showPreviewLead(true);
     });
   });
 
