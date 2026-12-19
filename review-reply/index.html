@@ -1845,6 +1845,13 @@ ul,ol{padding:0;list-style:none}
     $('#defendWarn').hidden = ctx.scenario !== 'defend';
   }
 
+  function cleanAiText(t){
+    var s = String(t || '').trim();
+    s = s.replace(/\*\*/g, '');
+    s = s.replace(/\n+—[^\n]*$/, '').trim();
+    return s;
+  }
+
   function applyAiResult(norm){
     var ctx = makeContext();
     var sigText = sig(ctx.tone, ctx.industry, ctx.business);
@@ -1853,7 +1860,7 @@ ul,ol{padding:0;list-style:none}
     state.generated = { a: '', b: '', c: '' };
     norm.replies.forEach(function(r, i){
       var k = keys[i];
-      state.generated[k] = String(r.text || '').trim() + sigText;
+      state.generated[k] = cleanAiText(r.text) + sigText;
       titles[k] = r.label;
     });
     $('#replyA').textContent = state.generated.a;
